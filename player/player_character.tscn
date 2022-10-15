@@ -1,8 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://bcgvuv0p8ks1j"]
+[gd_scene load_steps=9 format=3 uid="uid://dfs7j7tvnvchg"]
 
 [ext_resource type="Script" path="res://player/first_person_character.gd" id="1_hfbky"]
 [ext_resource type="Script" path="res://player/weapon_container.gd" id="2_msjxy"]
-[ext_resource type="PackedScene" uid="uid://bv37hxgyfmyvv" path="res://weapons/Gun.tscn" id="3_qryiv"]
+[ext_resource type="PackedScene" uid="uid://c7rfgayig00i2" path="res://weapons/gun.tscn" id="3_qryiv"]
 [ext_resource type="Script" path="res://player/subviewport_camera.gd" id="4_67ao8"]
 [ext_resource type="Texture2D" uid="uid://qg4fl31boxhd" path="res://ui/dotsight.png" id="5_ub4vr"]
 [ext_resource type="AudioStream" path="res://weapons/gunshots.tres" id="6_pp6mo"]

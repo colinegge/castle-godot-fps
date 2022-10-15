@@ -15,6 +15,11 @@ _global_script_classes=[{
 "path": "res://player/first_person_character.gd"
 }, {
 "base": "Node",
+"class": &"GlobalSignals",
+"language": &"GDScript",
+"path": "res://autoload/global_signals.gd"
+}, {
+"base": "Node",
 "class": &"GodotStateMachine",
 "language": &"GDScript",
 "path": "res://common/statemachine/GodotStateMachine.gd"
@@ -43,15 +48,28 @@ _global_script_classes=[{
 "class": &"Weapon",
 "language": &"GDScript",
 "path": "res://weapons/weapon.gd"
+}, {
+"base": "Node",
+"class": &"WeaponEffectsHandler",
+"language": &"GDScript",
+"path": "res://weapons/weapon_effects_handler.gd"
+}, {
+"base": "AudioStreamPlayer",
+"class": &"WeaponSoundHandler",
+"language": &"GDScript",
+"path": "res://weapons/weapon_sound_handler.gd"
 }]
 _global_script_class_icons={
 "FirstPersonCharacter": "",
+"GlobalSignals": "",
 "GodotStateMachine": "",
 "HitscanWeapon": "",
 "State": "",
 "StateMachine": "",
 "TBPlugin": "",
-"Weapon": ""
+"Weapon": "",
+"WeaponEffectsHandler": "",
+"WeaponSoundHandler": ""
 }
 
 [application]

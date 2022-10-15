@@ -1,7 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://bv37hxgyfmyvv"]
+[gd_scene load_steps=12 format=3 uid="uid://c7rfgayig00i2"]
 
-[ext_resource type="Script" path="res://weapons/hitscan_weapon.gd" id="1_wgvnq"]
-[ext_resource type="AudioStream" path="res://weapons/gunshots.tres" id="2_4w38a"]
+[ext_resource type="Script" path="res://weapons/hitscan_weapon.gd" id="1_qte32"]
+[ext_resource type="Script" path="res://weapons/weapon_sound_handler.gd" id="2_p4lss"]
+[ext_resource type="AudioStream" path="res://weapons/gunshots.tres" id="3_vixpi"]
+[ext_resource type="Script" path="res://weapons/weapon_effects_handler.gd" id="4_20ln6"]
+[ext_resource type="PackedScene" uid="uid://c1116ibf8r7p8" path="res://effects/BulletImpact.tscn" id="5_jj2mn"]
+[ext_resource type="PackedScene" path="res://effects/BloodImpact.tscn" id="6_8ihyq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mfmwq"]
 albedo_color = Color(0.196078, 0.196078, 0.196078, 1)
@@ -10,11 +14,73 @@ albedo_color = Color(0.196078, 0.196078, 0.196078, 1)
 material = SubResource("StandardMaterial3D_mfmwq")
 size = Vector3(0.1, 0.1, 1)
 
+[sub_resource type="Animation" id="Animation_yefwb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mm4ax"]
+resource_name = "GunFire"
+length = 0.5
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array()
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0496029, 0.201436),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.000678713, -0.000593547, 0.313911), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l7ji6"]
+_data = {
+"RESET": SubResource("Animation_yefwb"),
+"fire": SubResource("Animation_mm4ax")
+}
+
 [node name="Gun" type="Node3D"]
 transform = Transform3D(0.999992, 0.00346998, -0.00215554, -0.0034659, 0.999992, 0.00189829, 0.0021621, -0.0018908, 0.999996, 0, 0, 0)
-script = ExtResource("1_wgvnq")
-sfx = ExtResource("2_4w38a")
+script = ExtResource("1_qte32")
 
 [node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 2.71802e-09, -2.32831e-10, 2.72757e-09, 1, -1.16415e-10, -2.79397e-09, 0, 1, 0, 0, 0)
 layers = 2
 mesh = SubResource("BoxMesh_01hhu")
+
+[node name="WeaponSoundPlayer" type="AudioStreamPlayer" parent="."]
+script = ExtResource("2_p4lss")
+firing_sounds = ExtResource("3_vixpi")
+
+[node name="WeaponEffects" type="Node" parent="."]
+script = ExtResource("4_20ln6")
+impact = ExtResource("5_jj2mn")
+bloodimpact = ExtResource("6_8ihyq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_l7ji6")
+}
+
+[connection signal="fired" from="." to="." method="_on_gun_fired"]
+[connection signal="fired" from="." to="WeaponSoundPlayer" method="_on_weapon_fired"]
+[connection signal="hit" from="." to="WeaponEffects" method="_on_weapon_hit"]

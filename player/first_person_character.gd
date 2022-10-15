@@ -60,6 +60,4 @@ func _physics_process(delta):
 func _process(delta):
 	
 	if Input.is_action_just_pressed("fire"):
-		active_weapon.fire(aimcast)
-		sound.set_stream(active_weapon.sfx)
-		sound.play()
+		active_weapon.fire()
