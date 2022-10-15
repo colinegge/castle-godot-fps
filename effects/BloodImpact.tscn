@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" uid="uid://by1rg3t0sxyu8" path="res://effects/Particles_Blood.tscn" id="1_e0b5b"]
+[ext_resource type="Material" path="res://effects/assets/bloodpoof.tres" id="2_7cwml"]
+[ext_resource type="Material" path="res://effects/assets/mat_blood.tres" id="3_7ek24"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_b5ykv"]
+material = ExtResource("3_7ek24")
+radius = 0.05
+height = 0.01
+radial_segments = 12
+rings = 24
+is_hemisphere = true
+
+[node name="BloodImpact" type="Node3D"]
+
+[node name="Particles_Poof_Simple" parent="." instance=ExtResource("1_e0b5b")]
+transform = Transform3D(1, 0, 0, 0, 1.31134e-07, 1, 0, -1, 1.31134e-07, 0, 0, 0)
+explosiveness = 1.0
+process_material = ExtResource("2_7cwml")
+
+[node name="MeshInstance3d" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.00301, 0, 0, 0, -1.19239e-07, 1.00301, 0, -2.72787, -4.38429e-08, 0, 0, 0)
+mesh = SubResource("SphereMesh_b5ykv")

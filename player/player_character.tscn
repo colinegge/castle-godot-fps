@@ -1,0 +1,83 @@
+[gd_scene load_steps=9 format=3 uid="uid://bcgvuv0p8ks1j"]
+
+[ext_resource type="Script" path="res://player/first_person_character.gd" id="1_hfbky"]
+[ext_resource type="Script" path="res://player/weapon_container.gd" id="2_msjxy"]
+[ext_resource type="PackedScene" uid="uid://bv37hxgyfmyvv" path="res://weapons/Gun.tscn" id="3_qryiv"]
+[ext_resource type="Script" path="res://player/subviewport_camera.gd" id="4_67ao8"]
+[ext_resource type="Texture2D" uid="uid://qg4fl31boxhd" path="res://ui/dotsight.png" id="5_ub4vr"]
+[ext_resource type="AudioStream" path="res://weapons/gunshots.tres" id="6_pp6mo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wkc7r"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_q3lvh"]
+
+[node name="PlayerCharacter" type="CharacterBody3D"]
+script = ExtResource("1_hfbky")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_wkc7r")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_q3lvh")
+
+[node name="Weapons" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, 1.275, -0.75)
+script = ExtResource("2_msjxy")
+speed = 15
+
+[node name="Gun" parent="Weapons" instance=ExtResource("3_qryiv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0927567, 0, 0)
+damage = 3.0
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+
+[node name="Camera" type="Camera3D" parent="Head"]
+cull_mask = 1048573
+current = true
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Head/Camera"]
+offset_right = 2560.0
+offset_bottom = 1440.0
+
+[node name="SubViewport" type="SubViewport" parent="Head/Camera/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(2560, 1440)
+render_target_update_mode = 4
+
+[node name="SubCamera" type="Camera3D" parent="Head/Camera/SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+cull_mask = 2
+script = ExtResource("4_67ao8")
+
+[node name="TextureRect" type="TextureRect" parent="Head/Camera"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.0933545, 0.0933545)
+pivot_offset = Vector2(32, 32)
+mouse_filter = 2
+texture = ExtResource("5_ub4vr")
+
+[node name="AimCast" type="RayCast3D" parent="Head/Camera"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+target_position = Vector3(0, -100, 0)
+
+[node name="HandPosition" type="Node3D" parent="Head/Camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -0.75)
+
+[node name="PlayerSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_pp6mo")
+
+[connection signal="ready" from="." to="Weapons/Gun" method="_on_first_person_character_ready"]

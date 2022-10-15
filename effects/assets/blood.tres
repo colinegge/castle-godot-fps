@@ -1,0 +1,23 @@
+[gd_resource type="ParticleProcessMaterial" load_steps=3 format=3 uid="uid://cbmx5dwa2dlxf"]
+
+[sub_resource type="Curve" id="Curve_83ks3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.686486, 1), -0.0945801, -0.0945801, 0, 0, Vector2(1, 0), -3.71444, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_21l7s"]
+curve = SubResource("Curve_83ks3")
+
+[resource]
+direction = Vector3(0, 0, 0)
+spread = 180.0
+flatness = 0.47
+initial_velocity_min = 3.0
+initial_velocity_max = 4.0
+scale_min = 0.1
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_21l7s")
+hue_variation_min = 0.01
+hue_variation_max = 0.05
+collision_mode = 1
+collision_friction = 0.7
+collision_bounce = 0.0

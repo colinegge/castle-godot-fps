@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://bv37hxgyfmyvv"]
+
+[ext_resource type="Script" path="res://weapons/hitscan_weapon.gd" id="1_wgvnq"]
+[ext_resource type="AudioStream" path="res://weapons/gunshots.tres" id="2_4w38a"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mfmwq"]
+albedo_color = Color(0.196078, 0.196078, 0.196078, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_01hhu"]
+material = SubResource("StandardMaterial3D_mfmwq")
+size = Vector3(0.1, 0.1, 1)
+
+[node name="Gun" type="Node3D"]
+transform = Transform3D(0.999992, 0.00346998, -0.00215554, -0.0034659, 0.999992, 0.00189829, 0.0021621, -0.0018908, 0.999996, 0, 0, 0)
+script = ExtResource("1_wgvnq")
+sfx = ExtResource("2_4w38a")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+layers = 2
+mesh = SubResource("BoxMesh_01hhu")
