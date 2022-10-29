@@ -1,11 +1,12 @@
-[gd_scene load_steps=12 format=3 uid="uid://c7rfgayig00i2"]
+[gd_scene load_steps=13 format=3 uid="uid://wxs1tpvq12uh"]
 
-[ext_resource type="Script" path="res://weapons/hitscan_weapon.gd" id="1_qte32"]
-[ext_resource type="Script" path="res://weapons/weapon_sound_handler.gd" id="2_p4lss"]
-[ext_resource type="AudioStream" path="res://weapons/gunshots.tres" id="3_vixpi"]
-[ext_resource type="Script" path="res://weapons/weapon_effects_handler.gd" id="4_20ln6"]
+[ext_resource type="Script" path="res://weapons/weapon.gd" id="1_1rq67"]
+[ext_resource type="Script" path="res://weapons/hitscan.gd" id="2_lohuc"]
+[ext_resource type="PackedScene" uid="uid://dlle8clnyh4c7" path="res://effects/muzzle_flash.tscn" id="3_83ruq"]
 [ext_resource type="PackedScene" uid="uid://c1116ibf8r7p8" path="res://effects/BulletImpact.tscn" id="5_jj2mn"]
 [ext_resource type="PackedScene" path="res://effects/BloodImpact.tscn" id="6_8ihyq"]
+[ext_resource type="PackedScene" uid="uid://blfky51s3jnox" path="res://weapons/WeaponSounds.tscn" id="6_esw81"]
+[ext_resource type="AudioStream" path="res://weapons/pistol_shots.tres" id="7_n4xbt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mfmwq"]
 albedo_color = Color(0.196078, 0.196078, 0.196078, 1)
@@ -58,29 +59,40 @@ _data = {
 "fire": SubResource("Animation_mm4ax")
 }
 
-[node name="Gun" type="Node3D"]
+[node name="Pistol" type="Node3D" node_paths=PackedStringArray("caster")]
 transform = Transform3D(0.999992, 0.00346998, -0.00215554, -0.0034659, 0.999992, 0.00189829, 0.0021621, -0.0018908, 0.999996, 0, 0, 0)
-script = ExtResource("1_qte32")
+script = ExtResource("1_1rq67")
+damage = 2.0
+attack_rate = 0.01
+caster = NodePath("Hitscan")
+
+[node name="Hitscan" type="Node3D" parent="."]
+transform = Transform3D(1, 1.56888e-10, 0, 1.66892e-10, 1, 0, -2.32831e-10, 0, 1, 0, 0, 0)
+script = ExtResource("2_lohuc")
+muzzle_flash = ExtResource("3_83ruq")
+impact = ExtResource("5_jj2mn")
+blood_impact = ExtResource("6_8ihyq")
+
+[node name="Muzzle" type="Node3D" parent="Hitscan"]
+transform = Transform3D(1, -0.000600153, 0.000680486, 0.000598629, 0.999998, 0.00223132, -0.000681838, -0.00223091, 0.999999, -0.000421974, 0.000690968, -0.364763)
 
 [node name="Body" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 2.71802e-09, -2.32831e-10, 2.72757e-09, 1, -1.16415e-10, -2.79397e-09, 0, 1, 0, 0, 0)
+transform = Transform3D(0.999992, -0.00346589, 0.000954397, 0.00347, 0.999994, -0.000834636, -0.00215554, 0.00189829, 0.441417, 0, 0, 0)
 layers = 2
 mesh = SubResource("BoxMesh_01hhu")
 
-[node name="WeaponSoundPlayer" type="AudioStreamPlayer" parent="."]
-script = ExtResource("2_p4lss")
-firing_sounds = ExtResource("3_vixpi")
-
-[node name="WeaponEffects" type="Node" parent="."]
-script = ExtResource("4_20ln6")
-impact = ExtResource("5_jj2mn")
-bloodimpact = ExtResource("6_8ihyq")
+[node name="Body2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.999508, -0.00106907, -0.000985082, 0.00346829, -0.2306, 0.243639, -0.00488088, -1.96451, -0.146772, -1.04442e-09, -0.143457, 0.390342)
+layers = 2
+mesh = SubResource("BoxMesh_01hhu")
+skeleton = NodePath("../..")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 "": SubResource("AnimationLibrary_l7ji6")
 }
 
-[connection signal="fired" from="." to="." method="_on_gun_fired"]
-[connection signal="fired" from="." to="WeaponSoundPlayer" method="_on_weapon_fired"]
-[connection signal="hit" from="." to="WeaponEffects" method="_on_weapon_hit"]
+[node name="WeaponSounds" parent="." instance=ExtResource("6_esw81")]
+firing_sounds = ExtResource("7_n4xbt")
+
+[connection signal="fired" from="." to="WeaponSounds" method="on_fired"]

@@ -24,10 +24,10 @@ _global_script_classes=[{
 "language": &"GDScript",
 "path": "res://common/statemachine/GodotStateMachine.gd"
 }, {
-"base": "Weapon",
-"class": &"HitscanWeapon",
+"base": "Node3D",
+"class": &"Hitscan",
 "language": &"GDScript",
-"path": "res://weapons/hitscan_weapon.gd"
+"path": "res://weapons/hitscan.gd"
 }, {
 "base": "Node",
 "class": &"State",
@@ -49,27 +49,33 @@ _global_script_classes=[{
 "language": &"GDScript",
 "path": "res://weapons/weapon.gd"
 }, {
-"base": "Node",
-"class": &"WeaponEffectsHandler",
+"base": "Node3D",
+"class": &"WeaponEffects",
 "language": &"GDScript",
-"path": "res://weapons/weapon_effects_handler.gd"
+"path": "res://weapons/weapon_effects.gd"
+}, {
+"base": "Node",
+"class": &"WeaponManager",
+"language": &"GDScript",
+"path": "res://weapons/weapon_manager.gd"
 }, {
 "base": "AudioStreamPlayer",
-"class": &"WeaponSoundHandler",
+"class": &"WeaponSounds",
 "language": &"GDScript",
-"path": "res://weapons/weapon_sound_handler.gd"
+"path": "res://weapons/weapon_sounds.gd"
 }]
 _global_script_class_icons={
 "FirstPersonCharacter": "",
 "GlobalSignals": "",
 "GodotStateMachine": "",
-"HitscanWeapon": "",
+"Hitscan": "",
 "State": "",
 "StateMachine": "",
 "TBPlugin": "",
 "Weapon": "",
-"WeaponEffectsHandler": "",
-"WeaponSoundHandler": ""
+"WeaponEffects": "",
+"WeaponManager": "",
+"WeaponSounds": ""
 }
 
 [application]

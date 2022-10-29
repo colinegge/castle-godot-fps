@@ -1,15 +1,22 @@
-class_name WeaponEffectsHandler
-extends Node
+class_name WeaponEffects
+extends Node3D
 
+@export var muzzle_flash : PackedScene
 @export var impact : PackedScene #= preload("res://effects/BulletImpact.tscn")
-@export var bloodimpact : PackedScene #= preload("res://effects/BloodImpact.tscn")
+@export var blood_impact : PackedScene #= preload("res://effects/BloodImpact.tscn")
 
-func _on_weapon_hit(isenemy, hitposition, hitnormal, collider):
-	
+@onready var muzzle = $Muzzle
+
+func on_fired():
+	var new_flash = muzzle_flash.instantiate()
+	add_child(new_flash)
+	new_flash.global_transform.origin = muzzle.global_transform.origin
+
+func on_hit(isenemy, hitposition, hitnormal, collider):
 	var impact_select
 	
 	if(isenemy):
-		impact_select = bloodimpact
+		impact_select = blood_impact
 	else:
 		impact_select = impact
 	

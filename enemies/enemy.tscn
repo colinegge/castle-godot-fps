@@ -1,7 +1,7 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=7 format=3 uid="uid://c3df0kb30esr4"]
 
 [ext_resource type="Script" path="res://enemies/enemy.gd" id="1_iwyku"]
-[ext_resource type="Material" path="res://enemies/assets/enemy.tres" id="2_rptb0"]
+[ext_resource type="Material" uid="uid://b4v05jn8ti00e" path="res://enemies/assets/enemy.tres" id="2_rptb0"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rsquf"]
 

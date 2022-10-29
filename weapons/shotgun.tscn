@@ -1,0 +1,114 @@
+[gd_scene load_steps=13 format=3 uid="uid://buemnbye4o4xv"]
+
+[ext_resource type="Script" path="res://weapons/weapon.gd" id="1_1rq67"]
+[ext_resource type="Script" path="res://weapons/hitscan.gd" id="2_lohuc"]
+[ext_resource type="PackedScene" uid="uid://dlle8clnyh4c7" path="res://effects/muzzle_flash.tscn" id="3_83ruq"]
+[ext_resource type="PackedScene" uid="uid://c1116ibf8r7p8" path="res://effects/BulletImpact.tscn" id="5_jj2mn"]
+[ext_resource type="PackedScene" path="res://effects/BloodImpact.tscn" id="6_8ihyq"]
+[ext_resource type="PackedScene" uid="uid://blfky51s3jnox" path="res://weapons/WeaponSounds.tscn" id="6_wxr38"]
+[ext_resource type="AudioStream" uid="uid://drkrlalp4v5mb" path="res://weapons/shotgun_firing.tres" id="7_nbomp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mfmwq"]
+albedo_color = Color(0.196078, 0.196078, 0.196078, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_01hhu"]
+material = SubResource("StandardMaterial3D_mfmwq")
+size = Vector3(0.1, 0.1, 1)
+
+[sub_resource type="Animation" id="Animation_yefwb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mm4ax"]
+resource_name = "GunFire"
+length = 0.5
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array()
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0496029, 0.201436),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.000678713, -0.000593547, 0.313911), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l7ji6"]
+_data = {
+"RESET": SubResource("Animation_yefwb"),
+"fire": SubResource("Animation_mm4ax")
+}
+
+[node name="ShotGun" type="Node3D" node_paths=PackedStringArray("caster")]
+transform = Transform3D(0.999992, 0.00346998, -0.00215554, -0.0034659, 0.999992, 0.00189829, 0.0021621, -0.0018908, 0.999996, 0, 0, 0)
+script = ExtResource("1_1rq67")
+damage = 1.0
+attack_rate = 0.3
+automatic = true
+casts_per_attack = 5
+spread = 0.03
+caster = NodePath("Hitscan")
+
+[node name="Hitscan" type="Node3D" parent="."]
+transform = Transform3D(1, 1.56888e-10, 0, 1.66892e-10, 1, 0, -2.32831e-10, 0, 1, 0, 0, 0)
+script = ExtResource("2_lohuc")
+muzzle_flash = ExtResource("3_83ruq")
+impact = ExtResource("5_jj2mn")
+blood_impact = ExtResource("6_8ihyq")
+
+[node name="Muzzle" type="Node3D" parent="Hitscan"]
+transform = Transform3D(1, -0.000600152, 0.000680485, 0.000598628, 0.999997, 0.00223132, -0.000681837, -0.00223091, 0.999999, -0.000902109, 0.000788911, -0.417235)
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.00077, -0.00693252, 0.00262438, 0.0069496, 1.00068, -0.00228705, -0.00430792, 0.00380671, 0.605979, 0, 0, 0)
+layers = 2
+mesh = SubResource("BoxMesh_01hhu")
+
+[node name="Body2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.736403, -0.00107645, -0.00111229, 0.00255557, -0.232219, 0.275126, -0.00262159, -1.44207, -0.120815, -0.00150175, -0.134707, 0.375259)
+layers = 2
+mesh = SubResource("BoxMesh_01hhu")
+skeleton = NodePath("../..")
+
+[node name="Body4" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.607003, -0.00342232, 0.00320152, 0.00210367, 0.993885, -0.00280521, -0.00497225, 0.00718215, 1.06277, -0.0494803, 0.0212385, -0.170641)
+layers = 2
+mesh = SubResource("BoxMesh_01hhu")
+skeleton = NodePath("../..")
+
+[node name="Body5" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.607003, -0.00342232, 0.00320152, 0.00210367, 0.993885, -0.00280521, -0.00497225, 0.00718215, 1.06277, 0.0290773, 0.0209662, -0.170361)
+layers = 2
+mesh = SubResource("BoxMesh_01hhu")
+skeleton = NodePath("../..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_l7ji6")
+}
+
+[node name="WeaponSounds" parent="." instance=ExtResource("6_wxr38")]
+stream = ExtResource("7_nbomp")
+firing_sounds = ExtResource("7_nbomp")
+
+[connection signal="fired" from="." to="WeaponSounds" method="on_fired"]

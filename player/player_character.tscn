@@ -1,11 +1,14 @@
-[gd_scene load_steps=9 format=3 uid="uid://dfs7j7tvnvchg"]
+[gd_scene load_steps=12 format=3 uid="uid://dlt4h5hjpbjnl"]
 
 [ext_resource type="Script" path="res://player/first_person_character.gd" id="1_hfbky"]
-[ext_resource type="Script" path="res://player/weapon_container.gd" id="2_msjxy"]
-[ext_resource type="PackedScene" uid="uid://c7rfgayig00i2" path="res://weapons/gun.tscn" id="3_qryiv"]
+[ext_resource type="Script" path="res://player/lerp_container.gd" id="2_msjxy"]
+[ext_resource type="Script" path="res://weapons/weapon_manager.gd" id="2_q6m58"]
+[ext_resource type="PackedScene" uid="uid://wxs1tpvq12uh" path="res://weapons/pistol.tscn" id="3_qryiv"]
 [ext_resource type="Script" path="res://player/subviewport_camera.gd" id="4_67ao8"]
+[ext_resource type="PackedScene" uid="uid://cvho6357sr0pl" path="res://weapons/machine_gun.tscn" id="5_flrvb"]
 [ext_resource type="Texture2D" uid="uid://qg4fl31boxhd" path="res://ui/dotsight.png" id="5_ub4vr"]
-[ext_resource type="AudioStream" path="res://weapons/gunshots.tres" id="6_pp6mo"]
+[ext_resource type="PackedScene" uid="uid://buemnbye4o4xv" path="res://weapons/shotgun.tscn" id="6_6jk8n"]
+[ext_resource type="AudioStream" path="res://weapons/pistol_shots.tres" id="9_pqu64"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wkc7r"]
 
@@ -22,14 +25,23 @@ shape = SubResource("CapsuleShape3D_wkc7r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_q3lvh")
 
-[node name="Weapons" type="Node3D" parent="."]
+[node name="WeaponManager" type="Node3D" parent="."]
+script = ExtResource("2_q6m58")
+default_weapon = 1
+
+[node name="Weapons" type="Node3D" parent="WeaponManager" node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, 1.275, -0.75)
 script = ExtResource("2_msjxy")
 speed = 15
+target = NodePath("../../Head/Camera/HandPosition")
 
-[node name="Gun" parent="Weapons" instance=ExtResource("3_qryiv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0927567, 0, 0)
-damage = 3.0
+[node name="Pistol" parent="WeaponManager/Weapons" instance=ExtResource("3_qryiv")]
+
+[node name="MachineGun" parent="WeaponManager/Weapons" instance=ExtResource("5_flrvb")]
+
+[node name="Shotgun" parent="WeaponManager/Weapons" instance=ExtResource("6_6jk8n")]
+casts_per_attack = 10
+spread = 0.05
 
 [node name="Head" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
@@ -70,14 +82,10 @@ pivot_offset = Vector2(32, 32)
 mouse_filter = 2
 texture = ExtResource("5_ub4vr")
 
-[node name="AimCast" type="RayCast3D" parent="Head/Camera"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
-target_position = Vector3(0, -100, 0)
+[node name="FirePoint" type="Node3D" parent="Head/Camera"]
 
 [node name="HandPosition" type="Node3D" parent="Head/Camera"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -1.07221)
 
 [node name="PlayerSound" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("6_pp6mo")
-
-[connection signal="ready" from="." to="Weapons/Gun" method="_on_first_person_character_ready"]
+stream = ExtResource("9_pqu64")

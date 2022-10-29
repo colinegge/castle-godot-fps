@@ -1,6 +1,19 @@
 class_name FirstPersonCharacter
 extends CharacterBody3D
 
+var hotkeys = {
+	KEY_1: 0,
+	KEY_2: 1,
+	KEY_3: 2,
+	KEY_4: 3,
+	KEY_5: 4,
+	KEY_6: 5,
+	KEY_7: 6,
+	KEY_8: 7,
+	KEY_9: 8,
+	KEY_0: 9,
+}
+
 #settings
 @export var move_speed : float = 10.0;
 @export var acceleration_ground = 7.0
@@ -12,16 +25,18 @@ extends CharacterBody3D
 #references
 @onready var head := $Head
 @onready var camera := $Head/Camera
-@onready var aimcast := $"Head/Camera/AimCast"
+@onready var aim_position := $Head/Camera/FirePoint
 
+@onready var weapon_manager := $WeaponManager as WeaponManager
 @onready var sound := $PlayerSound
-
-@onready var active_weapon := $"Weapons/Gun" as HitscanWeapon
 
 #movement status
 @onready var accel = acceleration_ground
 var direction = Vector3()
 var gravity_vector = Vector3()
+
+func _ready():
+	weapon_manager.init(aim_position, [self])
 
 #MOVEMENT
 func _unhandled_input(event):
@@ -29,11 +44,16 @@ func _unhandled_input(event):
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	elif event.is_action_pressed("ui_cancel"):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		
 	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventMouseMotion:
 			head.rotate_y(-event.relative.x * mouse_sensitivity * .0001)
 			camera.rotate_x(-event.relative.y * mouse_sensitivity * .0001)
 			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+	
+	if event is InputEventKey and event.pressed:
+		if event.keycode in hotkeys:
+			weapon_manager.switch_to_weapon(hotkeys[event.keycode])
 
 func _physics_process(delta):
 	# Get the input direction and handle the movement/deceleration.
@@ -58,6 +78,4 @@ func _physics_process(delta):
 	move_and_slide()
 	
 func _process(delta):
-	
-	if Input.is_action_just_pressed("fire"):
-		active_weapon.fire()
+	weapon_manager.attack(Input.is_action_just_pressed("fire"), Input.is_action_pressed("fire"))

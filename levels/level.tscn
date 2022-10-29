@@ -1,12 +1,10 @@
-[gd_scene load_steps=36 format=3 uid="uid://b8g1h7o4ogjft"]
+[gd_scene load_steps=34 format=3 uid="uid://b8g1h7o4ogjft"]
 
 [ext_resource type="VoxelGIData" uid="uid://dkonmwprkhnfm" path="res://levels/lightmaps/scene.VoxelGi_data.res" id="1_us5i7"]
-[ext_resource type="PackedScene" uid="uid://dfs7j7tvnvchg" path="res://player/player_character.tscn" id="2_ql8hu"]
+[ext_resource type="PackedScene" uid="uid://dlt4h5hjpbjnl" path="res://player/player_character.tscn" id="2_ql8hu"]
 [ext_resource type="Texture2D" uid="uid://bsp5ix3pqblhk" path="res://prototyping/textures/dark_checker.png" id="3_1l7v0"]
 [ext_resource type="Texture2D" uid="uid://crfeic3jgvesl" path="res://prototyping/textures/orange_checker_grid.png" id="4_05dn4"]
-[ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="5_mvdvj"]
-[ext_resource type="AudioStream" uid="uid://bi1qw07elbimp" path="res://prototyping/audio/half_life/weapons/xbow_hitbod1.wav" id="6_pgq7j"]
-[ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="7_a4th1"]
+[ext_resource type="PackedScene" uid="uid://c3df0kb30esr4" path="res://enemies/enemy.tscn" id="5_mvdvj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ru6d8"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -362,9 +360,3 @@ nav_target = NodePath("../PlayerCharacter")
 [node name="Enemy4" parent="." node_paths=PackedStringArray("nav_target") instance=ExtResource("5_mvdvj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2656, 0, 3.5976)
 nav_target = NodePath("../PlayerCharacter")
-
-[node name="HitSound" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("6_pgq7j")
-
-[node name="GibSound" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("7_a4th1")

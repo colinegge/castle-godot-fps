@@ -7,8 +7,6 @@ func _ready():
 	visible = false
 	set_emitting(true)
 	
-
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if frame > 0:
@@ -16,7 +14,5 @@ func _process(delta):
 	else:
 		frame+=1
 	
-
-
 func _on_timer_timeout():
 	queue_free()

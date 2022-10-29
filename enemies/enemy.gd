@@ -34,16 +34,21 @@ func hit(damage):
 	var tween = create_tween()
 	tween.tween_property(material,"emission", Color(0,0,0,1),0.2).from(Color(1,0,0,1))
 	
-	$"../HitSound".play()
+	$HitSound.play()
 	
 	health -= damage
-	if health <= 0:
+	if health <= 0 && alive:
 		die()
 		
 func die():
+	alive = false
 	var new_particles = particles.instantiate() as GPUParticles3D
 	new_particles.set_position(position + Vector3(0,1.5,0))
 	scene.add_child(new_particles)
-	$"../GibSound".play()
+	
+	var gibsfx := $GibSound
+	remove_child(gibsfx)
+	scene.add_child(gibsfx)
+	gibsfx.play()
 	queue_free()
 
