@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://jxx1cd74j32w"]
+
+[ext_resource type="PackedScene" uid="uid://dlt4h5hjpbjnl" path="res://player/player_character.tscn" id="1_7i2oe"]
+[ext_resource type="Environment" path="res://addons/mrminimal_flipbook_particles/demo/default_env.tres" id="1_n14gc"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+use_collision = true
+size = Vector3(13.9438, 0.281704, 13.5409)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="CSGBox3D"]
+environment = ExtResource("1_n14gc")
+
+[node name="PlayerCharacter" parent="." instance=ExtResource("1_7i2oe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.472271, 0.34702, 1.64502)

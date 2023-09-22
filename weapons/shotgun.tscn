@@ -59,12 +59,12 @@ _data = {
 "fire": SubResource("Animation_mm4ax")
 }
 
-[node name="ShotGun" type="Node3D" node_paths=PackedStringArray("caster")]
+[node name="Shotgun" type="Node3D" node_paths=PackedStringArray("caster")]
 transform = Transform3D(0.999992, 0.00346998, -0.00215554, -0.0034659, 0.999992, 0.00189829, 0.0021621, -0.0018908, 0.999996, 0, 0, 0)
 script = ExtResource("1_1rq67")
 damage = 1.0
 attack_rate = 0.3
-automatic = true
+automatic = false
 casts_per_attack = 5
 spread = 0.03
 caster = NodePath("Hitscan")

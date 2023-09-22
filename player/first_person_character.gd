@@ -15,12 +15,12 @@ var hotkeys = {
 }
 
 #settings
-@export var move_speed : float = 10.0;
-@export var acceleration_ground = 7.0
-@export var acceleration_air = 1.0
-@export var gravity = 30.0
-@export var jump_velocity = 5.0
-@export var mouse_sensitivity = 50
+@export var move_speed := 10.0
+@export var acceleration_ground := 7.0
+@export var acceleration_air := 1.0
+@export var gravity := 30.0
+@export var jump_velocity := 5.0
+@export var mouse_sensitivity := 50
 
 #references
 @onready var head := $Head
@@ -31,9 +31,11 @@ var hotkeys = {
 @onready var sound := $PlayerSound
 
 #movement status
-@onready var accel = acceleration_ground
-var direction = Vector3()
-var gravity_vector = Vector3()
+@onready var accel := acceleration_ground
+var direction := Vector3()
+var gravity_vector := Vector3()
+var jump_queued := false
+
 
 func _ready():
 	weapon_manager.init(aim_position, [self])
@@ -55,6 +57,10 @@ func _unhandled_input(event):
 		if event.keycode in hotkeys:
 			weapon_manager.switch_to_weapon(hotkeys[event.keycode])
 
+		if event.is_action_pressed("jump"):
+			jump_queued = true
+
+
 func _physics_process(delta):
 	# Get the input direction and handle the movement/deceleration.
 	var input_dir = Input.get_vector("left", "right", "forward", "back")
@@ -68,8 +74,9 @@ func _physics_process(delta):
 		accel = acceleration_air
 		gravity_vector += Vector3.DOWN * gravity * delta
 		
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if jump_queued and is_on_floor():
 		gravity_vector = Vector3.UP * jump_velocity
+		jump_queued = false
 	
 	#move
 	velocity = velocity.lerp(direction * move_speed, accel * delta)

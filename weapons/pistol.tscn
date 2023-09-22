@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://weapons/hitscan.gd" id="2_lohuc"]
 [ext_resource type="PackedScene" uid="uid://dlle8clnyh4c7" path="res://effects/muzzle_flash.tscn" id="3_83ruq"]
 [ext_resource type="PackedScene" uid="uid://c1116ibf8r7p8" path="res://effects/BulletImpact.tscn" id="5_jj2mn"]
-[ext_resource type="PackedScene" path="res://effects/BloodImpact.tscn" id="6_8ihyq"]
+[ext_resource type="PackedScene" uid="uid://b78ndks4v25tv" path="res://effects/BloodImpact.tscn" id="6_8ihyq"]
 [ext_resource type="PackedScene" uid="uid://blfky51s3jnox" path="res://weapons/WeaponSounds.tscn" id="6_esw81"]
 [ext_resource type="AudioStream" path="res://weapons/pistol_shots.tres" id="7_n4xbt"]
 

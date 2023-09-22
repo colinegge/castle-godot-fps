@@ -1,0 +1,61 @@
+[gd_scene load_steps=10 format=3 uid="uid://bm74rqbv7is6r"]
+
+[ext_resource type="Script" path="res://pixel_art_manager.gd" id="1_kjy7i"]
+[ext_resource type="Script" path="res://camera.gd" id="2_1akg1"]
+[ext_resource type="Script" path="res://pixel_node.gd" id="2_57nqj"]
+[ext_resource type="Material" uid="uid://btmkx1bg38kit" path="res://enemies/skeleton/MonsterMaterial.tres" id="4_p0e8t"]
+[ext_resource type="ArrayMesh" uid="uid://bdfum3bobsd5h" path="res://skeleton.obj" id="5_08tjn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g2ipx"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_52wqc"]
+
+[sub_resource type="Sky" id="Sky_6islm"]
+sky_material = SubResource("ProceduralSkyMaterial_52wqc")
+
+[sub_resource type="Environment" id="Environment_8qglh"]
+background_mode = 2
+sky = SubResource("Sky_6islm")
+
+[node name="Main" type="Node3D"]
+
+[node name="PixelArtManager" type="Node" parent="." node_paths=PackedStringArray("pixel_nodes", "lighting_node")]
+script = ExtResource("1_kjy7i")
+pixel_nodes = [NodePath("../Scenery/Box"), NodePath("../Scenery/Skeleton")]
+lighting_node = NodePath("../Lighting")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.980371, -0.0576892, 0.18853, 0.0153532, 0.975669, 0.218712, -0.19656, -0.211524, 0.957404, 1.46153, 2.59858, 4.27434)
+fov = 60.0
+script = ExtResource("2_1akg1")
+
+[node name="Scenery" type="Node" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Scenery"]
+transform = Transform3D(16.6263, 0, 0, 0, 0.209421, 0, 0, 0, 10.8942, 0, 0, 0)
+mesh = SubResource("BoxMesh_g2ipx")
+skeleton = NodePath("../../..")
+
+[node name="Box" type="MeshInstance3D" parent="Scenery"]
+transform = Transform3D(0.778909, 0.621742, -0.0820862, -0.436407, 0.443356, -0.782933, -0.450389, 0.645656, 0.616667, -1.42356, 2.0085, -0.00678968)
+mesh = SubResource("BoxMesh_g2ipx")
+skeleton = NodePath("../../..")
+script = ExtResource("2_57nqj")
+sprite_size = Vector2(2, 2)
+
+[node name="Skeleton" type="MeshInstance3D" parent="Scenery"]
+transform = Transform3D(0.963069, 0, -0.269256, 0, 1, 0, 0.269256, 0, 0.963069, 0.879759, 0.105875, 0.322894)
+material_override = ExtResource("4_p0e8t")
+mesh = ExtResource("5_08tjn")
+skeleton = NodePath("../..")
+script = ExtResource("2_57nqj")
+sprite_size = Vector2(3, 3)
+
+[node name="Lighting" type="Node" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="Lighting"]
+transform = Transform3D(0.112847, 0.858063, 0.500992, -0.165642, -0.480911, 0.860981, 0.979708, -0.180145, 0.0878622, 0, 4.61127, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_8qglh")

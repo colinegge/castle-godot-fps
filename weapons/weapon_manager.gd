@@ -26,6 +26,7 @@ func init(_position:Node3D, _mask:Array):
 	for weapon in weapons:
 		if weapon.has_method("init"):
 			weapon.init(aim_position,collision_mask)
+
 			
 	switch_to_weapon(default_weapon)
 

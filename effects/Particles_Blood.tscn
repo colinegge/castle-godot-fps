@@ -1,7 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=5 format=3 uid="uid://dnanokmoojesj"]
 
-[ext_resource type="Material" path="res://effects/assets/poof.tres" id="1_oo2ol"]
-[ext_resource type="Material" path="res://effects/assets/mat_blood_particles.tres" id="2_itg54"]
+[ext_resource type="Material" uid="uid://0q8kxyfrth44" path="res://effects/assets/poof.tres" id="1_oo2ol"]
+[ext_resource type="Material" uid="uid://uxwhao2ccygk" path="res://effects/assets/mat_blood_particles.tres" id="2_itg54"]
 [ext_resource type="Script" path="res://effects/fx_particle.gd" id="3_21aop"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_n61bj"]

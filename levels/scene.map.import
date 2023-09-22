@@ -1,0 +1,14 @@
+[remap]
+
+importer="qodot.map"
+type="Resource"
+uid="uid://bgd634m2loyjk"
+path="res://.godot/imported/scene.map-b5298e61fb55fb7c955290220befc958.tres"
+
+[deps]
+
+source_file="res://levels/scene.map"
+dest_files=["res://.godot/imported/scene.map-b5298e61fb55fb7c955290220befc958.tres"]
+
+[params]
+

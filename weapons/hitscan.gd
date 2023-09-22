@@ -1,7 +1,6 @@
 class_name Hitscan
 extends Node3D
 
-
 @export var muzzle_flash : PackedScene
 @export var impact : PackedScene #= preload("res://effects/BulletImpact.tscn")
 @export var blood_impact : PackedScene #= preload("res://effects/BloodImpact.tscn")
@@ -26,19 +25,20 @@ func fire(_casts: int, _spread: float):
 	fired.emit()
 	spawn_muzzle_flash()
 	
-	var transform := cast_origin.get_global_transform()
-	var space_state := get_world_3d().get_direct_space_state()
+	var t = cast_origin.get_global_transform()
+	var space_state = get_world_3d().direct_space_state
 	
 	for i in _casts:
 		var spread = Vector3(randf_range(-_spread,_spread),randf_range(-_spread,_spread),randf_range(-_spread,_spread))
-		var offset_basis = transform.basis.z + spread;
+		var offset_basis = t.basis.z + spread;
 		
 		var params := PhysicsRayQueryParameters3D.new()
-		params.from = transform.origin
-		params.to = transform.origin + offset_basis * -1000
+		params.from = t.origin
+		params.to = t.origin + offset_basis * -1000
 		params.exclude = collision_mask
-		
-		var result = space_state.intersect_ray(params)
+
+		var result := space_state.intersect_ray(params)
+		var angle := params.to.angle_to(params.from)
 
 		if result:	
 			if result.collider.has_method("hit"):
