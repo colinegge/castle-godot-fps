@@ -14,22 +14,20 @@ var weapon_slots:Dictionary = {
 @onready var weapons:Array = $Weapons.get_children()
 
 var aim_position:Node3D
-var collision_mask:Array
 
 var current_slot := 0
 var current_weapon = null
 	
-func init(_position:Node3D, _mask:Array):
+func init(_position:Node3D):
 	aim_position = _position
-	collision_mask = _mask
 
 	for weapon in weapons:
-		if weapon.has_method("init"):
-			weapon.init(aim_position,collision_mask)
+		if(weapon is Weapon):
+			weapon.init(aim_position)
 
 			
 	switch_to_weapon(default_weapon)
-
+	
 func switch_to_weapon(slot_index:int):
 	if slot_index < 0 or slot_index >= weapon_slots.size():
 		return

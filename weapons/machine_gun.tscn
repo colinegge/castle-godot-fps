@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://weapons/hitscan.gd" id="2_lohuc"]
 [ext_resource type="PackedScene" uid="uid://dlle8clnyh4c7" path="res://effects/muzzle_flash.tscn" id="3_83ruq"]
 [ext_resource type="PackedScene" uid="uid://c1116ibf8r7p8" path="res://effects/BulletImpact.tscn" id="5_jj2mn"]
-[ext_resource type="PackedScene" path="res://effects/BloodImpact.tscn" id="6_8ihyq"]
+[ext_resource type="PackedScene" uid="uid://b78ndks4v25tv" path="res://effects/BloodImpact.tscn" id="6_8ihyq"]
 [ext_resource type="PackedScene" uid="uid://blfky51s3jnox" path="res://weapons/WeaponSounds.tscn" id="6_bkfjc"]
 [ext_resource type="AudioStream" uid="uid://dwkh8akfq8fsw" path="res://weapons/machinegun_firing.tres" id="7_dater"]
 [ext_resource type="AudioStream" path="res://weapons/pistol_shots.tres" id="8_cqu7j"]
@@ -75,6 +75,7 @@ script = ExtResource("2_lohuc")
 muzzle_flash = ExtResource("3_83ruq")
 impact = ExtResource("5_jj2mn")
 blood_impact = ExtResource("6_8ihyq")
+physics_layer = 257
 
 [node name="Muzzle" type="Node3D" parent="Hitscan"]
 transform = Transform3D(1, -0.000600152, 0.000680485, 0.000598628, 0.999997, 0.00223132, -0.000681837, -0.00223091, 0.999999, -0.000902109, 0.000788911, -0.417235)

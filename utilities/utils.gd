@@ -1,6 +1,4 @@
 class_name Utils
-extends Node
-
 
 static func align_up(node_basis, normal):
 	var result = Basis()
@@ -17,7 +15,7 @@ static func align_up(node_basis, normal):
 
 	return result
 	
-static func add_impact(position, normal, collider):
+#static func add_impact(position, normal, collider):
 #	var newimpact
 #	if collider.has_method("hit"):
 #		collider.hit()

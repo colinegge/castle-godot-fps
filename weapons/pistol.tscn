@@ -62,7 +62,7 @@ _data = {
 [node name="Pistol" type="Node3D" node_paths=PackedStringArray("caster")]
 transform = Transform3D(0.999992, 0.00346998, -0.00215554, -0.0034659, 0.999992, 0.00189829, 0.0021621, -0.0018908, 0.999996, 0, 0, 0)
 script = ExtResource("1_1rq67")
-damage = 2.0
+damage = 20.0
 attack_rate = 0.01
 caster = NodePath("Hitscan")
 
@@ -72,6 +72,7 @@ script = ExtResource("2_lohuc")
 muzzle_flash = ExtResource("3_83ruq")
 impact = ExtResource("5_jj2mn")
 blood_impact = ExtResource("6_8ihyq")
+physics_layer = 257
 
 [node name="Muzzle" type="Node3D" parent="Hitscan"]
 transform = Transform3D(1, -0.000600153, 0.000680486, 0.000598629, 0.999998, 0.00223132, -0.000681838, -0.00223091, 0.999999, -0.000421974, 0.000690968, -0.364763)

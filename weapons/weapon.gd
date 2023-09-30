@@ -1,5 +1,5 @@
-class_name Weapon
 extends Node3D
+class_name Weapon
 
 @export var capacity : int
 @export var ammo : int
@@ -11,7 +11,6 @@ extends Node3D
 @export var caster : Node3D
 
 var aim_position : Node3D
-var collision_mask : Array
 
 var attack_timer : Timer
 var can_attack := true
@@ -32,12 +31,10 @@ func _ready():
 func _process(delta):
 	pass
 
-func init(_aimcast:Node3D, _mask: Array):
+func init(_aimcast:Node3D):
 	aim_position = _aimcast
-	collision_mask = _mask;
 	caster.set_cast_origin(aim_position)
 	caster.set_damage(damage)
-	print("init")
 
 func attack(attack_input_just_pressed: bool, attack_input_held: bool):
 	
@@ -47,8 +44,6 @@ func attack(attack_input_just_pressed: bool, attack_input_held: bool):
 		return
 	elif !automatic and !attack_input_just_pressed:
 		return
-		
-	print("fire")
 
 	caster.fire(casts_per_attack, spread)
 

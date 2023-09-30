@@ -4,11 +4,11 @@ extends Node3D
 @export var muzzle_flash : PackedScene
 @export var impact : PackedScene #= preload("res://effects/BulletImpact.tscn")
 @export var blood_impact : PackedScene #= preload("res://effects/BloodImpact.tscn")
+@export_flags_3d_physics var physics_layer
 
 @onready var cast_origin = self
 @onready var muzzle = $Muzzle
 
-var collision_mask : Array
 var damage : float
 
 signal fired()
@@ -33,15 +33,18 @@ func fire(_casts: int, _spread: float):
 		var offset_basis = t.basis.z + spread;
 		
 		var params := PhysicsRayQueryParameters3D.new()
+		
+		params.collide_with_areas = true
+		params.collision_mask = physics_layer
+		
 		params.from = t.origin
 		params.to = t.origin + offset_basis * -1000
-		params.exclude = collision_mask
 
 		var result := space_state.intersect_ray(params)
 		var angle := params.to.angle_to(params.from)
 
 		if result:	
-			if result.collider.has_method("hit"):
+			if result.collider is Hitbox:
 				result.collider.hit(damage)
 				hit.emit(true, result.position, result.normal, result.collider)
 				spawn_impact_effect(true, result.position, result.normal, result.collider)
