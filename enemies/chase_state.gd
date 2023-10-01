@@ -8,7 +8,7 @@ func tick(_delta: float) -> void:
 
 			enemy.set_direction(dir)
 		
-		enemy.rotate_towards_velocity()
+		enemy.rotate_towards_velocity(_delta)
 
 func enter() -> void:
 	enemy.animation_player.play("Run")

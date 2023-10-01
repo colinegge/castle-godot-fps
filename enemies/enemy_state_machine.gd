@@ -18,7 +18,7 @@ func initialize(_enemy : Enemy) -> void:
 	state = initial_state
 	state.enter()
 
-func _process(delta):
+func _physics_process(delta):
 	if state:
 		evaluate_transitions(state)
 		state.tick(delta)

@@ -12,7 +12,7 @@ func _ready():
 	add_child(attack_timer)
 
 func tick(_delta: float) -> void:
-	enemy.rotate_towards(enemy.aggro_target.global_position)
+	enemy.rotate_towards(enemy.aggro_target.global_position, _delta)
 	
 func enter() -> void:
 	enemy.set_direction(Vector3.ZERO)

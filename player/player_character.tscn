@@ -24,6 +24,7 @@ shape = SubResource("CapsuleShape3D_wkc7r")
 
 [node name="Body" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
 mesh = SubResource("CapsuleMesh_q3lvh")
 
 [node name="WeaponManager" type="Node3D" parent="."]

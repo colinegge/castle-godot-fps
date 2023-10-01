@@ -80,11 +80,13 @@ transform = Transform3D(1, -0.000600153, 0.000680486, 0.000598629, 0.999998, 0.0
 [node name="Body" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.999992, -0.00346589, 0.000954397, 0.00347, 0.999994, -0.000834636, -0.00215554, 0.00189829, 0.441417, 0, 0, 0)
 layers = 2
+cast_shadow = 0
 mesh = SubResource("BoxMesh_01hhu")
 
 [node name="Body2" type="MeshInstance3D" parent="Body"]
 transform = Transform3D(0.999508, -0.00106907, -0.000985082, 0.00346829, -0.2306, 0.243639, -0.00488088, -1.96451, -0.146772, -1.04442e-09, -0.143457, 0.390342)
 layers = 2
+cast_shadow = 0
 mesh = SubResource("BoxMesh_01hhu")
 skeleton = NodePath("../..")
 
