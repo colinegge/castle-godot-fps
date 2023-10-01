@@ -33,7 +33,7 @@ project/assembly_name="Castle"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/beehave/plugin.cfg", "res://addons/qodot/plugin.cfg", "res://addons/rebuild_cs_on_focus/plugin.cfg")
+enabled=PackedStringArray("res://addons/qodot/plugin.cfg", "res://addons/rebuild_cs_on_focus/plugin.cfg")
 
 [input]
 
