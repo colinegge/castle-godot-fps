@@ -1,6 +1,7 @@
 extends CharacterMotor
 class_name PlayerCharacter
 
+@export var health : Health
 @export var mouse_sensitivity := 50
 
 #references

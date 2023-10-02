@@ -4,7 +4,7 @@ func tick(_delta: float) -> void:
 	pass
 
 func enter() -> void:
-	enemy.set_direction(Vector3.ZERO)
+	enemy.character_velocity.decelerate();
 	enemy.animation_player.play("Idle")
 
 func exit() -> void:

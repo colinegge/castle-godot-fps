@@ -1,8 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://dlt4h5hjpbjnl"]
+[gd_scene load_steps=13 format=3 uid="uid://dlt4h5hjpbjnl"]
 
 [ext_resource type="Script" path="res://player/player_character.gd" id="1_lqsa3"]
 [ext_resource type="Script" path="res://player/lerp_container.gd" id="2_msjxy"]
 [ext_resource type="Script" path="res://weapons/weapon_manager.gd" id="2_q6m58"]
+[ext_resource type="Script" path="res://enemies/health.gd" id="2_ql7ik"]
 [ext_resource type="PackedScene" uid="uid://wxs1tpvq12uh" path="res://weapons/pistol.tscn" id="3_qryiv"]
 [ext_resource type="Script" path="res://player/subviewport_camera.gd" id="4_67ao8"]
 [ext_resource type="PackedScene" uid="uid://cvho6357sr0pl" path="res://weapons/machine_gun.tscn" id="5_flrvb"]
@@ -17,6 +18,9 @@
 [node name="PlayerCharacter" type="CharacterBody3D" groups=["Player"]]
 script = ExtResource("1_lqsa3")
 jump_velocity = 10.0
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_ql7ik")
 
 [node name="CollisionShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

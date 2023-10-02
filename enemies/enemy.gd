@@ -1,5 +1,8 @@
-extends CharacterMotor
+extends CharacterBody3D
 class_name Enemy
+
+#const Pathfinding = preload("res://enemies/Pathfinding.cs")
+#const CharacterVelocity = preload("res://enemies/CharacterVelocity.cs")
 
 signal took_damage
 signal died
@@ -7,8 +10,11 @@ signal died
 @export var melee_attack_distance : float = 8.0
 @export var ranged_attack_distance : float = 2.0
 
+@export var turn_speed := 0.1
+
+@export var pathfinding : GDPathfinding
+@export var character_velocity : GDCharacterVelocity
 @export var ai : EnemyStateMachine
-@export var nav_agent : NavigationAgent3D
 @export var health : Health
 @export var vfx : EnemyVisualEffects
 @export var sfx : EnemySoundEffects
@@ -16,6 +22,8 @@ signal died
 
 @onready var alive := true
 @onready var aggro_target : PlayerCharacter
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -35,3 +43,15 @@ func die():
 	alive = false
 	ai.transition_to("Dead")
 	health.health_depleted.disconnect(die)
+	
+func rotate_towards_velocity(_delta):
+	rotate_towards(transform.origin + velocity, _delta)
+
+#i don't know how this works yet
+func rotate_towards(_target : Vector3, _delta):
+	var global_pos = global_transform.origin
+	var player_pos = _target
+	var rotation_speed = turn_speed
+	var wtransform = global_transform.looking_at(Vector3(player_pos.x,global_pos.y,player_pos.z),Vector3(0,1,0))
+	var wrotation = Quaternion(global_transform.basis).slerp(Quaternion(wtransform.basis), rotation_speed)
+	global_transform = Transform3D(Basis(wrotation), global_transform.origin)

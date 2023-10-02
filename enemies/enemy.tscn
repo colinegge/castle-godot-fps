@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://c3df0kb30esr4"]
+[gd_scene load_steps=24 format=3 uid="uid://c3df0kb30esr4"]
 
 [ext_resource type="Script" path="res://enemies/enemy.gd" id="1_iwyku"]
 [ext_resource type="PackedScene" uid="uid://db46s13fnhxwu" path="res://enemies/skeleton/skeleton.tscn" id="2_l4igy"]
@@ -10,7 +10,9 @@
 [ext_resource type="Script" path="res://enemies/chase_state.gd" id="7_r2b2v"]
 [ext_resource type="Script" path="res://enemies/attack_state.gd" id="8_3jskq"]
 [ext_resource type="Script" path="res://enemies/transition_outside_range.gd" id="8_5h628"]
+[ext_resource type="Script" path="res://enemies/gd_pathfinding.gd" id="9_m6ygl"]
 [ext_resource type="Script" path="res://enemies/dead_state.gd" id="9_va7yy"]
+[ext_resource type="Script" path="res://enemies/gd_character_velocity.gd" id="10_v7xqg"]
 [ext_resource type="Script" path="res://enemies/damage_effects.gd" id="12_csyo5"]
 [ext_resource type="Script" path="res://enemies/enemy_sound_effects.gd" id="12_ixmhm"]
 [ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="13_gjn2d"]
@@ -32,20 +34,18 @@ mix_rate = 22050
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_3t58g"]
 
-[node name="Enemy" type="CharacterBody3D" node_paths=PackedStringArray("ai", "nav_agent", "health", "vfx", "sfx", "animation_player")]
+[node name="Enemy" type="CharacterBody3D" node_paths=PackedStringArray("pathfinding", "character_velocity", "ai", "health", "vfx", "sfx", "animation_player")]
 collision_layer = 4
 script = ExtResource("1_iwyku")
 melee_attack_distance = 2.0
 ranged_attack_distance = 7.0
+pathfinding = NodePath("Pathfinding")
+character_velocity = NodePath("CharacterVelocity")
 ai = NodePath("AIStateMachine")
-nav_agent = NodePath("NavigationAgent3d")
 health = NodePath("Health")
 vfx = NodePath("VisualEffects")
 sfx = NodePath("SoundEffects")
 animation_player = NodePath("Body/AnimationPlayer")
-move_speed = 4.0
-acceleration_ground = 10.0
-jump_velocity = 10.0
 
 [node name="AIStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
 script = ExtResource("5_td7ac")
@@ -79,10 +79,17 @@ to_state = NodePath("../../Chase")
 [node name="Dead" type="Node" parent="AIStateMachine"]
 script = ExtResource("9_va7yy")
 
-[node name="NavigationAgent3d" type="NavigationAgent3D" parent="."]
+[node name="Pathfinding" type="Node3D" parent="." node_paths=PackedStringArray("character_velocity")]
+script = ExtResource("9_m6ygl")
+character_velocity = NodePath("../CharacterVelocity")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Pathfinding"]
 path_height_offset = 0.5
 avoidance_enabled = true
 radius = 1.0
+
+[node name="CharacterVelocity" type="Node" parent="."]
+script = ExtResource("10_v7xqg")
 
 [node name="Health" parent="." instance=ExtResource("3_iijlb")]
 start_hp = 50.0

@@ -30,19 +30,12 @@ func rotate_towards(_target : Vector3,_delta):
 	var wtransform = global_transform.looking_at(Vector3(player_pos.x,global_pos.y,player_pos.z),Vector3(0,1,0))
 	var wrotation = Quaternion(global_transform.basis).slerp(Quaternion(wtransform.basis), rotation_speed)
 	global_transform = Transform3D(Basis(wrotation), global_transform.origin)
-	
-	
-#func rotate_towards(_target : Vector3):
-#	var look_target := _target
-#	look_target.y = global_position.y
-#	look_at(look_target, Vector3.UP)
 
 func try_jump():
 	jump_queued = true
 	
 func add_velocity(_vector : Vector3):
 	added_velocity += _vector
-
 
 func _physics_process(delta):
 	

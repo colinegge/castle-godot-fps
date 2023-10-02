@@ -40,8 +40,6 @@ func add_transitions(_state:EnemyState) -> void:
 		
 		transitions_dictionary[_state.name] = transitions
 	
-
-
 func transition_to(state_name: String, msg: Dictionary = {}) -> void:
 	if not has_node(state_name):
 		return
