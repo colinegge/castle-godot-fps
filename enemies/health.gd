@@ -19,10 +19,11 @@ func _process(delta):
 	pass
 	
 func take_damage(damage):
-	hp -= damage
-	
-	if(hp <= 0):
+	if(hp > 0):
+		hp -= damage
+		health_changed.emit()
+	else:
 		health_depleted.emit()
 		
-	health_changed.emit()
+
 

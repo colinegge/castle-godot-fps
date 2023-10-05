@@ -1,28 +1,26 @@
 extends CharacterBody3D
 class_name Enemy
 
-#const Pathfinding = preload("res://enemies/Pathfinding.cs")
-#const CharacterVelocity = preload("res://enemies/CharacterVelocity.cs")
-
 signal took_damage
 signal died
 
+#@export_category("Settings")
 @export var melee_attack_distance : float = 8.0
 @export var ranged_attack_distance : float = 2.0
-
 @export var turn_speed := 0.1
 
+@export_category("References")
+@export var ai : EnemyStateMachine
 @export var pathfinding : GDPathfinding
 @export var character_velocity : GDCharacterVelocity
-@export var ai : EnemyStateMachine
 @export var health : Health
+@export var attack_zone : Area3D
 @export var vfx : EnemyVisualEffects
 @export var sfx : EnemySoundEffects
 @export var animation_player : AnimationPlayer
 
 @onready var alive := true
 @onready var aggro_target : PlayerCharacter
-
 
 
 # Called when the node enters the scene tree for the first time.
@@ -38,6 +36,15 @@ func hit():
 	vfx.on_hit()
 	if(alive):
 		sfx.on_hit()
+		
+func attack():
+	animation_player.play("Attack1")
+	
+func _on_animation_attackmethod(_name):
+	for area in attack_zone.get_overlapping_areas():
+		if area is Hitbox:
+			area.hit(5.0)
+
 
 func die():
 	alive = false

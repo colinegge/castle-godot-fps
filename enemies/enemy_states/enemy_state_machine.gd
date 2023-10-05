@@ -44,7 +44,6 @@ func transition_to(state_name: String, msg: Dictionary = {}) -> void:
 	if not has_node(state_name):
 		return
 		
-	print_debug("transitioned to: " + state.name )
 	state.exit()
 	state = get_node(state_name) as EnemyState
 	state.enter()
@@ -58,9 +57,8 @@ func evaluate_transitions(_state : EnemyState) -> void:
 			if to_state:
 				transition_to(to_state.name)
 	
-#	for child in _state.get_children():
-#			if child is EnemyStateTransition:
-#				var to_state = child.evaluate()
-#				if to_state != null:
-#					transition_to(to_state.name)
-				
+	for child in _state.get_children():
+			if child is EnemyStateTransition:
+				var to_state = child.evaluate()
+				if to_state != null:
+					transition_to(to_state.name)

@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://b4v05jn8ti00e"]
-
-[resource]
-diffuse_mode = 3
-specular_mode = 1
-albedo_color = Color(0.306317, 0.699272, 7.70092e-07, 1)
-emission_enabled = true
-emission = Color(0, 0.580392, 0.611765, 1)
-emission_operator = 1

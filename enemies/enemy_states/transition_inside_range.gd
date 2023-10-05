@@ -9,8 +9,3 @@ func evaluate() -> EnemyState:
 		return to_state
 	
 	return null
-			
-enum comp {
-	inside,
-	outside
-}

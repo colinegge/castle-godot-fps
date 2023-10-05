@@ -27,6 +27,16 @@ var hotkeys = {
 
 func _ready():
 	weapon_manager.init(aim_position)
+	health.health_changed.connect(took_damage)
+	health.health_depleted.connect(die)
+
+func took_damage():
+	$SoundEffects.on_hit()
+	print_debug("you got hit!")
+	
+func die():
+	$SoundEffects.on_die()
+	print_debug("you died :(")
 
 func _unhandled_input(event):
 	if event is InputEventMouseButton:

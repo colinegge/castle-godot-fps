@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://xk4aklkbhhqf"]
+
+[ext_resource type="Script" path="res://enemies/enemy_states/enemy_state_machine.gd" id="1_y53at"]
+[ext_resource type="Script" path="res://enemies/enemy_states/idle_state.gd" id="2_w7iqf"]
+[ext_resource type="Script" path="res://enemies/enemy_states/transition_check_range.gd" id="3_ogoet"]
+[ext_resource type="Script" path="res://enemies/enemy_states/chase_state.gd" id="4_0twa8"]
+[ext_resource type="Script" path="res://enemies/enemy_states/attack_state.gd" id="5_ovl32"]
+[ext_resource type="Script" path="res://enemies/enemy_states/dead_state.gd" id="6_uiryo"]
+
+[node name="SkeletonBehavior" type="Node" node_paths=PackedStringArray("initial_state")]
+script = ExtResource("1_y53at")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="."]
+script = ExtResource("2_w7iqf")
+
+[node name="InsideChaseRange" type="Node" parent="Idle" node_paths=PackedStringArray("to_state")]
+script = ExtResource("3_ogoet")
+range = 8.0
+to_state = NodePath("../../Chase")
+
+[node name="Chase" type="Node" parent="."]
+script = ExtResource("4_0twa8")
+
+[node name="InsideAttackRange" type="Node" parent="Chase" node_paths=PackedStringArray("to_state")]
+script = ExtResource("3_ogoet")
+range = 2.5
+to_state = NodePath("../../Attack")
+
+[node name="Attack" type="Node" parent="."]
+script = ExtResource("5_ovl32")
+attack_range = 3.0
+
+[node name="OutsideAttackRange" type="Node" parent="Attack" node_paths=PackedStringArray("to_state")]
+script = ExtResource("3_ogoet")
+comparison = 1
+range = 3.0
+to_state = NodePath("../../Chase")
+
+[node name="Dead" type="Node" parent="."]
+script = ExtResource("6_uiryo")
