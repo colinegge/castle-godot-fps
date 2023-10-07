@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dlt4h5hjpbjnl"]
+[gd_scene load_steps=19 format=3 uid="uid://dlt4h5hjpbjnl"]
 
 [ext_resource type="Script" path="res://player/player_character.gd" id="1_lqsa3"]
 [ext_resource type="Script" path="res://player/lerp_container.gd" id="2_msjxy"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://enemies/enemy_sound_effects.gd" id="12_iejsq"]
 [ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="13_odgc3"]
 [ext_resource type="AudioStream" uid="uid://wdx7omhsqvyw" path="res://prototyping/audio/half_life/agrunt/ag_pain1.wav" id="14_8wh2o"]
+[ext_resource type="PackedScene" uid="uid://dwygvieydbisf" path="res://ui/pause_menu.tscn" id="15_8ka00"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wkc7r"]
 
@@ -28,8 +29,67 @@ script = ExtResource("1_lqsa3")
 health = NodePath("Health")
 jump_velocity = 10.0
 
+[node name="Head" type="Node3D" parent="."]
+
+[node name="Camera" type="Camera3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+cull_mask = 1048573
+current = true
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Head/Camera"]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="WeaponViewport" type="SubViewport" parent="Head/Camera/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(2560, 1440)
+render_target_update_mode = 4
+
+[node name="WeaponCamera" type="Camera3D" parent="Head/Camera/SubViewportContainer/WeaponViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+cull_mask = 2
+script = ExtResource("4_67ao8")
+
+[node name="FirePoint" type="Node3D" parent="Head/Camera"]
+
+[node name="HandPosition" type="Node3D" parent="Head/Camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -1.07221)
+
+[node name="TextureRect" type="TextureRect" parent="Head/Camera"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.0933545, 0.0933545)
+pivot_offset = Vector2(32, 32)
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("5_ub4vr")
+
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2_ql7ik")
+
+[node name="Hitbox" type="Area3D" parent="."]
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("11_rfr05")
+
+[node name="HitBoxShape" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_wkc7r")
 
 [node name="CollisionShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -61,64 +121,6 @@ spread = 0.05
 [node name="PlayerSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("9_pqu64")
 
-[node name="Head" type="Node3D" parent="."]
-
-[node name="Camera" type="Camera3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-cull_mask = 1048573
-current = true
-
-[node name="SubViewportContainer" type="SubViewportContainer" parent="Head/Camera"]
-texture_filter = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-stretch = true
-
-[node name="WeaponViewport" type="SubViewport" parent="Head/Camera/SubViewportContainer"]
-transparent_bg = true
-handle_input_locally = false
-size = Vector2i(2560, 1440)
-render_target_update_mode = 4
-
-[node name="WeaponCamera" type="Camera3D" parent="Head/Camera/SubViewportContainer/WeaponViewport"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-cull_mask = 2
-script = ExtResource("4_67ao8")
-
-[node name="TextureRect" type="TextureRect" parent="Head/Camera"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 32.0
-offset_bottom = 32.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.0933545, 0.0933545)
-pivot_offset = Vector2(32, 32)
-mouse_filter = 2
-texture = ExtResource("5_ub4vr")
-
-[node name="FirePoint" type="Node3D" parent="Head/Camera"]
-
-[node name="HandPosition" type="Node3D" parent="Head/Camera"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -1.07221)
-
-[node name="Hitbox" type="Area3D" parent="."]
-collision_layer = 7
-collision_mask = 7
-script = ExtResource("11_rfr05")
-
-[node name="HitBoxShape" type="CollisionShape3D" parent="Hitbox"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_wkc7r")
-
 [node name="SoundEffects" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamWAV_dlefa")
 max_polyphony = 16
@@ -126,5 +128,7 @@ script = ExtResource("12_iejsq")
 hit_sound = SubResource("AudioStreamWAV_dlefa")
 death_sound = ExtResource("13_odgc3")
 yell_sound = ExtResource("14_8wh2o")
+
+[node name="PauseMenu" parent="." instance=ExtResource("15_8ka00")]
 
 [connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]
