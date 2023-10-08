@@ -1,0 +1,53 @@
+[gd_scene load_steps=10 format=3 uid="uid://2v78tc6h8rhd"]
+
+[ext_resource type="Script" path="res://managers/game_manager.gd" id="1_guw7a"]
+[ext_resource type="Script" path="res://managers/menu_manager.gd" id="2_0bpmo"]
+[ext_resource type="PackedScene" uid="uid://dlt4h5hjpbjnl" path="res://player/player_character.tscn" id="2_0eqbm"]
+[ext_resource type="PackedScene" uid="uid://dwygvieydbisf" path="res://ui/pause_menu.tscn" id="2_jsh6r"]
+[ext_resource type="PackedScene" uid="uid://btxhx4sl07dxk" path="res://ui/main_menu.tscn" id="2_otpqp"]
+[ext_resource type="Script" path="res://autoload/global.gd" id="3_ofvk5"]
+[ext_resource type="PackedScene" uid="uid://dwi81671kemvf" path="res://ui/dead_menu.tscn" id="4_641ks"]
+[ext_resource type="Script" path="res://managers/world_manager.gd" id="5_wd03b"]
+[ext_resource type="PackedScene" uid="uid://cacuyqlj7vjih" path="res://levels/mainlevel.tscn" id="8_i24uj"]
+
+[node name="GameManager" type="Node" node_paths=PackedStringArray("menu_manager", "world_manager")]
+process_mode = 3
+script = ExtResource("1_guw7a")
+menu_manager = NodePath("Menus")
+world_manager = NodePath("World")
+player_scene = ExtResource("2_0eqbm")
+levels = Array[String](["mainlevel"])
+
+[node name="Global" type="Node" parent="."]
+script = ExtResource("3_ofvk5")
+
+[node name="World" type="Node3D" parent="."]
+process_mode = 1
+script = ExtResource("5_wd03b")
+
+[node name="Level" parent="World" instance=ExtResource("8_i24uj")]
+
+[node name="Menus" type="Control" parent="." node_paths=PackedStringArray("main_menu", "pause_menu", "dead_menu")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("2_0bpmo")
+main_menu = NodePath("MainMenu")
+pause_menu = NodePath("PauseMenu")
+dead_menu = NodePath("DeadMenu")
+
+[node name="DeadMenu" parent="Menus" instance=ExtResource("4_641ks")]
+visible = false
+layout_mode = 1
+
+[node name="PauseMenu" parent="Menus" instance=ExtResource("2_jsh6r")]
+visible = false
+layout_mode = 1
+
+[node name="MainMenu" parent="Menus" instance=ExtResource("2_otpqp")]
+visible = false
+layout_mode = 1

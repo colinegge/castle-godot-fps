@@ -1,0 +1,40 @@
+extends Node
+class_name PlayerInput
+
+signal input_direction(direction : Vector2)
+signal input_look(motion : Vector2)
+signal input_try_jump
+signal input_try_attack
+signal input_switch_to_weapon(weapon_index : int)
+
+@export var mouse_sensitivity := 50
+
+var hotkeys = {
+	KEY_1: 0,
+	KEY_2: 1,
+	KEY_3: 2,
+	KEY_4: 3,
+	KEY_5: 4,
+	KEY_6: 5,
+	KEY_7: 6,
+	KEY_8: 7,
+	KEY_9: 8,
+	KEY_0: 9,
+}
+
+func _unhandled_input(event) -> void:
+	if event is InputEventMouseMotion:
+		input_look.emit(event.relative)
+		print_debug(event.relative)
+	
+	if event is InputEventKey and event.pressed:
+		if event.keycode in hotkeys:
+			input_switch_to_weapon.emit(hotkeys[event.keycode])
+
+		if event.is_action_pressed("jump"):
+			input_try_jump.emit()
+
+	input_direction.emit(Input.get_vector("left", "right", "forward", "back"))
+	
+func _process(delta) -> void:
+	input_try_attack.emit(Input.is_action_just_pressed("fire"), Input.is_action_pressed("fire"))

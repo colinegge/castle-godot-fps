@@ -16,7 +16,7 @@ var weapon_slots:Dictionary = {
 var aim_position:Node3D
 
 var current_slot := 0
-var current_weapon = null
+var current_weapon : Weapon
 	
 func init(_position:Node3D):
 	aim_position = _position
@@ -47,5 +47,5 @@ func disable_all_weapons():
 		weapon.hide()
 
 	
-func attack(attack_input_just_pressed: bool, attack_input_held: bool):
+func try_attack(attack_input_just_pressed: bool, attack_input_held: bool):
 	current_weapon.attack(attack_input_just_pressed, attack_input_held)
