@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Castle"
-run/main_scene="res://managers/game_manager.tscn"
+run/main_scene="res://levels/mainlevel.tscn"
 config/features=PackedStringArray("4.1", "C#")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Game="*res://managers/game_manager.tscn"
 
 [display]
 

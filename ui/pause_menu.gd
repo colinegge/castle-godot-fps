@@ -5,5 +5,5 @@ class_name PauseMenu
 @export var quit_button : Button
 
 func _ready() -> void:
-	play_button.pressed.connect(Global.game_manager.play)
-	quit_button.pressed.connect(Global.game_manager.quit_to_main)
+	play_button.pressed.connect(Game.play)
+	quit_button.pressed.connect(Game.quit_to_main)

@@ -1,6 +1,8 @@
 extends CharacterMotor
 class_name PlayerCharacter
 
+signal player_died
+
 @export var health : Health
 @export var player_input : PlayerInput
 @export var weapon_manager : WeaponManager
@@ -12,8 +14,6 @@ class_name PlayerCharacter
 @onready var aim_position := $Head/Camera/FirePoint
 
 func _ready() -> void:
-	Global.player = self
-	
 	weapon_manager.init(aim_position)
 	health.health_changed.connect(took_damage)
 	health.health_depleted.connect(die)
@@ -35,8 +35,14 @@ func update_camera(motion : Vector2) -> void:
 
 func took_damage() -> void:
 	sound.on_hit()
-	print_debug("you got hit!")
 	
 func die() -> void:
+	Game.on_player_died()
 	sound.on_die()
-	print_debug("you died :(")
+	player_died.emit()
+	
+	player_input.input_direction.disconnect(update_direction)
+	player_input.input_look.disconnect(update_camera)
+	player_input.input_try_jump.disconnect(try_jump)
+	player_input.input_try_attack.disconnect(weapon_manager.try_attack)
+	player_input.input_switch_to_weapon.disconnect(weapon_manager.switch_to_weapon)

@@ -3,7 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://btxhx4sl07dxk" path="res://ui/main_menu.tscn" id="1_e7cdx"]
 
 [node name="DeadMenu" instance=ExtResource("1_e7cdx")]
-color = Color(0.623529, 0.0980392, 0, 1)
+color = Color(0.623529, 0.0980392, 0, 0.54902)
 
 [node name="Label" parent="CenterContainer/VBoxContainer" index="0"]
 text = "DEAD"
+
+[node name="PlayButton" parent="CenterContainer/VBoxContainer" index="1"]
+text = "RESTART"

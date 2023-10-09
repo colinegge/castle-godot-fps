@@ -32,37 +32,16 @@ weapon_manager = NodePath("WeaponManager")
 sound = NodePath("SoundEffects")
 jump_velocity = 10.0
 
+[node name="PlayerInput" type="Node" parent="."]
+script = ExtResource("15_oe6ka")
+mouse_sensitivity = 20
+
 [node name="Head" type="Node3D" parent="."]
 
 [node name="Camera" type="Camera3D" parent="Head"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 cull_mask = 1048573
 current = true
-
-[node name="SubViewportContainer" type="SubViewportContainer" parent="Head/Camera"]
-texture_filter = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-stretch = true
-
-[node name="WeaponViewport" type="SubViewport" parent="Head/Camera/SubViewportContainer"]
-transparent_bg = true
-handle_input_locally = false
-size = Vector2i(2560, 1440)
-render_target_update_mode = 4
-
-[node name="WeaponCamera" type="Camera3D" parent="Head/Camera/SubViewportContainer/WeaponViewport"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-cull_mask = 2
-script = ExtResource("4_67ao8")
-
-[node name="FirePoint" type="Node3D" parent="Head/Camera"]
-
-[node name="HandPosition" type="Node3D" parent="Head/Camera"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -1.07221)
 
 [node name="TextureRect" type="TextureRect" parent="Head/Camera"]
 anchors_preset = 8
@@ -81,6 +60,32 @@ pivot_offset = Vector2(32, 32)
 size_flags_horizontal = 4
 mouse_filter = 2
 texture = ExtResource("5_ub4vr")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Head/Camera"]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="WeaponViewport" type="SubViewport" parent="Head/Camera/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(2560, 1440)
+render_target_update_mode = 4
+
+[node name="WeaponCamera" type="Camera3D" parent="Head/Camera/SubViewportContainer/WeaponViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+cull_mask = 2
+script = ExtResource("4_67ao8")
+
+[node name="FirePoint" type="Node3D" parent="Head/Camera"]
+
+[node name="HandPosition" type="Node3D" parent="Head/Camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -1.07221)
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2_ql7ik")
@@ -131,9 +136,5 @@ script = ExtResource("12_iejsq")
 hit_sound = SubResource("AudioStreamWAV_dlefa")
 death_sound = ExtResource("13_odgc3")
 yell_sound = ExtResource("14_8wh2o")
-
-[node name="PlayerInput" type="Node" parent="."]
-script = ExtResource("15_oe6ka")
-mouse_sensitivity = 20
 
 [connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]
