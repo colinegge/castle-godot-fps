@@ -8,8 +8,10 @@ class_name EnemyVisualEffects
 func on_hit():
 	var material = body.get_active_material(0).duplicate()
 	body.set_material_override(material)
-	var tween = create_tween()
-	tween.tween_property(material,"emission", Color(0,0,0,1),0.3).from(Color(2,2,2,1))
+	var colortween = create_tween()
+	colortween.tween_property(material,"emission", Color(0,0,0,1),0.1).from(Color(2,0,0,1))
+	var brighttween = create_tween()
+	brighttween.tween_property(material,"emission_energy_multiplier",0.1,0.1).from(1)
 
 func on_dead():
 	var new_particles = dead_particles.instantiate()

@@ -15,8 +15,8 @@ grow_amount = -0.362
 
 [node name="Crate" type="RigidBody3D"]
 transform = Transform3D(0.999999, 0.00157913, -0.000124176, -0.00157909, 0.999999, 0.000354443, 0.000124749, -0.000354241, 1, 0, 0, 0)
-collision_layer = 8
-collision_mask = 11
+collision_layer = 9
+collision_mask = 15
 mass = 5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

@@ -5,5 +5,5 @@
 [resource]
 albedo_texture = ExtResource("1_jdp4v")
 emission_enabled = true
-emission_energy_multiplier = 0.5
+emission_energy_multiplier = 0.01
 emission_texture = ExtResource("1_jdp4v")
