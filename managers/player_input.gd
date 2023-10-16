@@ -25,7 +25,6 @@ var hotkeys = {
 func _unhandled_input(event) -> void:
 	if event is InputEventMouseMotion:
 		input_look.emit(event.relative)
-		print_debug(event.relative)
 	
 	if event is InputEventKey and event.pressed:
 		if event.keycode in hotkeys:

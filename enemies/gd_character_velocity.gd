@@ -22,6 +22,5 @@ func accelerate_in_direction(_direction: Vector3) -> void:
 	accelerate_to_velocity(_direction * max_speed)
 
 func move_body(_body: CharacterBody3D) -> void:
-	print_debug(velocity);
 	_body.velocity = velocity
 	_body.move_and_slide()

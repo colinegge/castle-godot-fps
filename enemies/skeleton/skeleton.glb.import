@@ -32,7 +32,7 @@ _subresources={
 "animations": {
 "Attack1": {
 "save_to_file/enabled": true,
-"save_to_file/keep_custom_tracks": false,
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "res://enemies/skeleton/edited_animations/Attack1.res",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -1831,7 +1831,7 @@ _subresources={
 },
 "Attack2": {
 "save_to_file/enabled": true,
-"save_to_file/keep_custom_tracks": false,
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "res://enemies/skeleton/edited_animations/Attack2.res",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
