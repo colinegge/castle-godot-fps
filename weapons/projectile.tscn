@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://bncq1bxnpg6ql"]
+
+[ext_resource type="Script" path="res://weapons/projectile.gd" id="1_mg8ki"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_nobho"]
+radius = 0.2
+height = 0.4
+radial_segments = 24
+rings = 18
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ny757"]
+albedo_color = Color(0.866667, 0.388235, 0.34902, 1)
+emission_enabled = true
+emission = Color(0.964706, 0.470588, 0, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ls6g5"]
+radius = 0.201633
+
+[node name="Projectile" type="RigidBody3D"]
+collision_layer = 8
+collision_mask = 15
+script = ExtResource("1_mg8ki")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_nobho")
+surface_material_override/0 = SubResource("StandardMaterial3D_ny757")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.00172, 0, 0, 0, 1.00172, 0, 0, 0, 1.00172, -0.000568062, 1.49012e-08, 0.000450194)
+shape = SubResource("SphereShape3D_ls6g5")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.701961, 0.392157, 1)

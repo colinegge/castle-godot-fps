@@ -17,6 +17,8 @@ func _ready() -> void:
 	weapon_manager.init(aim_position)
 	health.health_changed.connect(took_damage)
 	health.health_depleted.connect(die)
+	
+	Game.player = self
 
 	player_input.input_direction.connect(update_direction)
 	player_input.input_look.connect(update_camera)

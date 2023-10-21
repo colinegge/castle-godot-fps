@@ -1,7 +1,6 @@
 extends EnemyState
 
 @export var attack_frequency : float = 1.0
-@export var attack_range : float = 2.5
 var attack_timer : Timer
 
 func _ready():
@@ -13,7 +12,7 @@ func _ready():
 
 func tick(_delta: float) -> void:
 	enemy.character_velocity.decelerate()
-	enemy.rotate_towards(enemy.aggro_target.global_position, _delta)
+	enemy.rotate_towards(enemy.aggro_target.global_position, _delta, enemy.turn_speed)
 	
 func enter() -> void:
 	attack()

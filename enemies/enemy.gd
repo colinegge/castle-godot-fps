@@ -8,6 +8,7 @@ signal died
 @export var melee_attack_distance : float = 8.0
 @export var ranged_attack_distance : float = 2.0
 @export var turn_speed := 0.1
+@export var aim_speed := 0.05
 
 @export_category("References")
 @export var ai : EnemyStateMachine
@@ -51,14 +52,24 @@ func die():
 	ai.transition_to("Dead")
 	health.health_depleted.disconnect(die)
 	
+func aim_towards(point: Vector3, delta:float):
+	var l_point = to_local(point)
+	l_point.y = 0.0
+	var turn_dir = sign(l_point.x)
+	var turn_amount = deg_to_rad(aim_speed * delta)
+	var angle = Vector3.FORWARD.angle_to(l_point)
+	
+	if angle < turn_amount:
+		turn_amount = angle
+	
+	rotate_object_local(Vector3.UP, - turn_amount*turn_dir)
+	
 func rotate_towards_velocity(_delta):
-	rotate_towards(transform.origin + velocity, _delta)
+	rotate_towards(transform.origin + velocity, _delta, turn_speed)
 
 #i don't know how this works yet
-func rotate_towards(_target : Vector3, _delta):
+func rotate_towards(_target : Vector3, _delta, _speed):
 	var global_pos = global_transform.origin
-	var player_pos = _target
-	var rotation_speed = turn_speed
-	var wtransform = global_transform.looking_at(Vector3(player_pos.x,global_pos.y,player_pos.z),Vector3(0,1,0))
-	var wrotation = Quaternion(global_transform.basis).slerp(Quaternion(wtransform.basis), rotation_speed)
+	var wtransform = global_transform.looking_at(Vector3(_target.x,global_pos.y,_target.z),Vector3(0,1,0))
+	var wrotation = Quaternion(global_transform.basis).slerp(Quaternion(wtransform.basis), _speed)
 	global_transform = Transform3D(Basis(wrotation), global_transform.origin)

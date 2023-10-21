@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://evau5gg1gsym"]
+
+[ext_resource type="Script" path="res://enemies/enemy_states/enemy_state_machine.gd" id="1_fx3no"]
+[ext_resource type="Script" path="res://enemies/enemy_states/idle_state.gd" id="2_kl10j"]
+[ext_resource type="Script" path="res://enemies/enemy_states/transition_check_range.gd" id="3_uj8gp"]
+[ext_resource type="Script" path="res://enemies/enemy_states/chase_state.gd" id="4_tqufy"]
+[ext_resource type="Script" path="res://enemies/ranged_attack_state.gd" id="6_06dgu"]
+[ext_resource type="Script" path="res://enemies/enemy_states/dead_state.gd" id="6_ttf8y"]
+
+[node name="MageBehavior" type="Node" node_paths=PackedStringArray("initial_state")]
+script = ExtResource("1_fx3no")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="."]
+script = ExtResource("2_kl10j")
+
+[node name="InsideChaseRange" type="Node" parent="Idle" node_paths=PackedStringArray("to_state")]
+script = ExtResource("3_uj8gp")
+range = 8.0
+to_state = NodePath("../../Chase")
+
+[node name="Chase" type="Node" parent="."]
+script = ExtResource("4_tqufy")
+
+[node name="InsideAttackRange" type="Node" parent="Chase" node_paths=PackedStringArray("to_state")]
+script = ExtResource("3_uj8gp")
+range = 5.0
+to_state = NodePath("../../RangedAttack")
+
+[node name="RangedAttack" type="Node" parent="."]
+script = ExtResource("6_06dgu")
+attack_frequency = 1.5
+aim_threshold = 0.5
+
+[node name="Dead" type="Node" parent="."]
+script = ExtResource("6_ttf8y")

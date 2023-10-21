@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://enemies/enemy.gd" id="1_woo7v"]
 [ext_resource type="PackedScene" uid="uid://xk4aklkbhhqf" path="res://enemies/skeleton_behavior.tscn" id="2_o4dfa"]
-[ext_resource type="PackedScene" uid="uid://chdx5lu454bxw" path="res://enemies/pathfinding.tscn" id="3_lvr81"]
+[ext_resource type="PackedScene" uid="uid://chdx5lu454bxw" path="res://enemies/pathfinding.tscn" id="3_4oqrf"]
 [ext_resource type="Script" path="res://enemies/gd_character_velocity.gd" id="4_bauw7"]
 [ext_resource type="PackedScene" uid="uid://cexcvy6a4pfom" path="res://enemies/health.tscn" id="5_bomv8"]
 [ext_resource type="PackedScene" uid="uid://tcxaauvpfdyf" path="res://enemies/hitbox.tscn" id="6_ivrv5"]
@@ -46,7 +46,7 @@ animation_player = NodePath("Slime_Graphics/AnimationPlayer")
 
 [node name="SkeletonBehavior" parent="." instance=ExtResource("2_o4dfa")]
 
-[node name="Pathfinding" parent="." node_paths=PackedStringArray("character_velocity") instance=ExtResource("3_lvr81")]
+[node name="Pathfinding" parent="." node_paths=PackedStringArray("character_velocity") instance=ExtResource("3_4oqrf")]
 character_velocity = NodePath("../CharacterVelocity")
 
 [node name="CharacterVelocity" type="Node" parent="."]
@@ -92,22 +92,6 @@ dead_particles = ExtResource("14_q82x7")
 
 [node name="Slime_Graphics" parent="." instance=ExtResource("14_m3pxm")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-
-[node name="Skeleton3D" parent="Slime_Graphics/Armature" index="0"]
-bones/0/position = Vector3(-6.08862e-07, 6.31712, 35.7475)
-bones/1/position = Vector3(22.3721, -1.45951, -1.01596e-06)
-bones/1/rotation = Quaternion(9.07586e-09, 3.07036e-09, 0.174636, 0.984633)
-bones/2/position = Vector3(25.4545, -3.65522, -1.04656e-06)
-bones/2/rotation = Quaternion(4.13089e-09, 8.83172e-09, 0.107156, 0.994242)
-bones/3/position = Vector3(30.597, 3.8429, -5.96289e-07)
-bones/3/rotation = Quaternion(0.199003, 0.678526, -0.199003, 0.678526)
-bones/4/position = Vector3(-3.57242, -11.1892, -3.49956e-07)
-bones/4/rotation = Quaternion(-0.45478, 0.890604, -5.09484e-08, -1.0272e-07)
-bones/5/position = Vector3(12.633, 1.07596e-06, 1.64349e-06)
-bones/5/rotation = Quaternion(0.518892, -0.480366, 0.518892, 0.480366)
-bones/6/position = Vector3(12.633, 1.07596e-06, 1.64349e-06)
-bones/7/position = Vector3(12.633, 1.07596e-06, 1.64349e-06)
-bones/7/rotation = Quaternion(0.29597, -0.642185, 0.29597, 0.642185)
 
 [connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]
 

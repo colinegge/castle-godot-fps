@@ -7,7 +7,7 @@ public partial class CharacterVelocity : Node
 	[Export]
 	public float maxSpeed = 10f;
 	[Export]
-	public float acceleration = 10f;
+	public float acceleration = 10f;	
 	[Export]
 	public float gravity = 30f;
 
