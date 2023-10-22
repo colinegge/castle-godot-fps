@@ -1,6 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://bncq1bxnpg6ql"]
+[gd_scene load_steps=8 format=3 uid="uid://bncq1bxnpg6ql"]
 
 [ext_resource type="Script" path="res://weapons/projectile.gd" id="1_mg8ki"]
+[ext_resource type="Script" path="res://weapons/explosion.gd" id="2_o0pwo"]
+[ext_resource type="PackedScene" uid="uid://bdhwu86ylnh4x" path="res://effects/explosion_effect.tscn" id="3_agv04"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_nobho"]
 radius = 0.2
@@ -9,17 +11,21 @@ radial_segments = 24
 rings = 18
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ny757"]
-albedo_color = Color(0.866667, 0.388235, 0.34902, 1)
+albedo_color = Color(0.815686, 0.341176, 0.764706, 1)
 emission_enabled = true
-emission = Color(0.964706, 0.470588, 0, 1)
+emission = Color(0.945098, 0, 0.788235, 1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ls6g5"]
 radius = 0.201633
 
-[node name="Projectile" type="RigidBody3D"]
-collision_layer = 8
+[sub_resource type="SphereShape3D" id="SphereShape3D_qjdni"]
+radius = 2.0
+
+[node name="Projectile" type="CharacterBody3D"]
+collision_layer = 0
 collision_mask = 15
 script = ExtResource("1_mg8ki")
+speed = 10.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("SphereMesh_nobho")
@@ -30,4 +36,16 @@ transform = Transform3D(1.00172, 0, 0, 0, 1.00172, 0, 0, 0, 1.00172, -0.00056806
 shape = SubResource("SphereShape3D_ls6g5")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
-light_color = Color(1, 0.701961, 0.392157, 1)
+light_color = Color(0.952941, 0.439216, 0.8, 1)
+
+[node name="Explosion" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 15
+script = ExtResource("2_o0pwo")
+effect = ExtResource("3_agv04")
+radius = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Explosion"]
+shape = SubResource("SphereShape3D_qjdni")
+
+[connection signal="collided" from="." to="Explosion" method="_explode"]

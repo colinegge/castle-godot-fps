@@ -67,9 +67,7 @@ func aim_towards(point: Vector3, delta:float):
 func rotate_towards_velocity(_delta):
 	rotate_towards(transform.origin + velocity, _delta, turn_speed)
 
-#i don't know how this works yet
 func rotate_towards(_target : Vector3, _delta, _speed):
-	var global_pos = global_transform.origin
-	var wtransform = global_transform.looking_at(Vector3(_target.x,global_pos.y,_target.z),Vector3(0,1,0))
+	var wtransform = global_transform.looking_at(Vector3(_target.x,global_position.y,_target.z),Vector3(0,1,0))
 	var wrotation = Quaternion(global_transform.basis).slerp(Quaternion(wtransform.basis), _speed)
 	global_transform = Transform3D(Basis(wrotation), global_transform.origin)

@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://cbxeo44u1c855"]
+[gd_scene load_steps=7 format=3 uid="uid://cbxeo44u1c855"]
 
 [ext_resource type="Texture2D" uid="uid://b5i05pwrh6e23" path="res://props/resources/stool_stool_albedo.png" id="1_tb4xn"]
+[ext_resource type="PackedScene" uid="uid://fachgfbogyv5" path="res://props/center_of_mass.tscn" id="2_pdk31"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t66pp"]
 resource_name = "Material.001"
@@ -50,3 +51,6 @@ skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("ConvexPolygonShape3D_kedkv")
+
+[node name="CenterOfMass" parent="." instance=ExtResource("2_pdk31")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.251976, 0)

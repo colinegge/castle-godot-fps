@@ -1,0 +1,33 @@
+extends Area3D
+
+@export var effect : PackedScene
+@export var radius : float = 5
+@export var damage : float = 10
+@export var force : float = 30
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	$CollisionShape3D.shape.radius = radius
+
+
+func _explode() -> void:
+	for area in get_overlapping_areas():
+		pass
+#		if area is Hitbox:
+#			area.hit(damage)
+			
+	var force_dir : Vector3
+	var random_vector : Vector3
+	
+	for body in get_overlapping_bodies():
+		if body is RigidBody3D:
+			var body_center = body.global_position + body.to_global(body.center_of_mass)
+			force_dir = global_position.direction_to(body_center)
+			body.apply_central_impulse(force_dir * force)
+			
+	var spawn = effect.instantiate()
+	get_tree().current_scene.add_child(spawn)
+	spawn.global_position = global_position
+	
+	owner.queue_free()

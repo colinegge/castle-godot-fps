@@ -1,0 +1,96 @@
+[gd_scene load_steps=7 format=3 uid="uid://bdhwu86ylnh4x"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r2q8b"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_4mqj2"]
+material = SubResource("StandardMaterial3D_r2q8b")
+
+[sub_resource type="Curve" id="Curve_n0diy"]
+bake_resolution = 256
+_data = [Vector2(0.000945181, 0.885023), 0.0, 0.0441545, 0, 0, Vector2(0.23724, 1), 0.0, 0.0, 0, 0, Vector2(0.992708, 0.00756431), -1.31367, 0.0, 1, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_4e5al"]
+offsets = PackedFloat32Array(0, 0.132353, 0.758782)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.324538, 0.991097, 1, 0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_s2rn8"]
+resource_name = "explosion_effect"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OmniLight3D:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [5.0, 0.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GPUParticles3D:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d33j1"]
+_data = {
+"explosion_effect": SubResource("Animation_s2rn8")
+}
+
+[node name="explosion_effect" type="Node3D"]
+
+[node name="GPUParticles3D" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 25
+lifetime = 0.75
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.25
+fixed_fps = 30
+mesh = SubResource("SphereMesh_4mqj2")
+direction = Vector3(0, 0, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_n0diy")
+color_ramp = SubResource("Gradient_4e5al")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+light_color = Color(0.968627, 0.243137, 1, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 13.3294
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "explosion_effect"
+libraries = {
+"": SubResource("AnimationLibrary_d33j1")
+}

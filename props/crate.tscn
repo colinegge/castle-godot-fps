@@ -6,6 +6,7 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f7871"]
 albedo_texture = ExtResource("1_l14fl")
+metallic_specular = 0.0
 uv1_offset = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
 texture_filter = 0
@@ -20,11 +21,11 @@ collision_mask = 15
 mass = 5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 5.13936e-11, 0, 4.59401e-11, 1, -1.16415e-10, 0, 5.82077e-11, 1, 0, 0.5, 0)
+transform = Transform3D(1, 5.14291e-11, 0, 4.59401e-11, 1, -6.98492e-10, 0, 3.49246e-10, 1, -1.14378e-05, 0.507243, 2.56739e-06)
 shape = SubResource("BoxShape3D_ml3i3")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 5.13936e-11, 0, 4.59401e-11, 1, -1.16415e-10, 0, 5.82077e-11, 1, 0, 0.5, 0)
+transform = Transform3D(1, 5.14326e-11, 0, 4.59401e-11, 1, -7.567e-10, 0, 3.7835e-10, 1, -1.14377e-05, 0.507243, 2.56739e-06)
 material_override = SubResource("StandardMaterial3D_f7871")
 mesh = SubResource("BoxMesh_lpj0k")
 skeleton = NodePath("../..")

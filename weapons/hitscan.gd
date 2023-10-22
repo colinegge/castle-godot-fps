@@ -52,6 +52,9 @@ func fire(_casts: int, _spread: float):
 				hit.emit(false, result.position, result.normal, result.collider)
 				spawn_impact_effect(false, result.position, result.normal, result.collider)
 			
+			if result.collider is RigidBody3D:
+				var rb = result.collider as RigidBody3D
+				rb.apply_impulse(-global_transform.basis.z * 10, rb.to_local(result.position))
 
 func spawn_muzzle_flash():
 	var new_flash = muzzle_flash.instantiate()

@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://bunlx4flinpbi"]
+[gd_scene load_steps=7 format=3 uid="uid://bunlx4flinpbi"]
 
 [ext_resource type="Texture2D" uid="uid://4pm5vo3r8na6" path="res://props/resources/tall_stool_tall_stool_albedo.png" id="1_qngeq"]
+[ext_resource type="PackedScene" uid="uid://fachgfbogyv5" path="res://props/center_of_mass.tscn" id="2_ns101"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x2yop"]
 resource_name = "tall_stool_texture"
@@ -39,8 +40,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_6lb7i")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qtxsh"]
-points = PackedVector3Array(-0.2, 0.603534, -0.194486, -0.2, 0.603534, 0.194486, -0.2, 0.663556, -0.194486, 0.199961, 0.603534, -0.194486, -0.174941, 0, -0.177391, 0.199961, 0.603534, 0.194486, -0.2, 0.663556, 0.194486, -0.174941, 0, 0.177353, 0.199961, 0.663556, -0.194486, 0.177173, 0, -0.174725, -0.114252, 0, -0.177391, 0.199961, 0.663556, 0.194486, -0.114252, 0, 0.177353, 0.177173, 0, 0.174687)
+[sub_resource type="BoxShape3D" id="BoxShape3D_o6kxi"]
+size = Vector3(0.404465, 0.666412, 0.395812)
 
 [node name="tall_stool" type="RigidBody3D"]
 collision_layer = 9
@@ -51,4 +52,7 @@ mesh = SubResource("ArrayMesh_t72gv")
 skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("ConvexPolygonShape3D_qtxsh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.333189, 0)
+shape = SubResource("BoxShape3D_o6kxi")
+
+[node name="CenterOfMass" parent="." instance=ExtResource("2_ns101")]
