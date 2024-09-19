@@ -15,16 +15,16 @@ point_count = 3
 curve = SubResource("Curve_83ks3")
 
 [resource]
+angle_min = -277.3
+angle_max = 720.0
 direction = Vector3(0, 1, 0)
 spread = 24.93
 flatness = 0.43
-gravity = Vector3(0, 0, 0)
 initial_velocity_min = 1.0
 initial_velocity_max = 2.0
 angular_velocity_min = -48.65
 angular_velocity_max = 48.65
-angle_min = -277.3
-angle_max = 720.0
+gravity = Vector3(0, 0, 0)
 scale_min = 0.3
 scale_max = 0.4
 scale_curve = SubResource("CurveTexture_21l7s")

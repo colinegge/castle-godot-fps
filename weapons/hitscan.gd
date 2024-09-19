@@ -81,4 +81,3 @@ func spawn_impact_effect(isenemy,hitposition, hitnormal, collider):
 	var random = RandomNumberGenerator.new()
 	random.randomize()
 	newimpact.rotate(newimpact.basis.z, random.randf_range(0.0,180.0))
-

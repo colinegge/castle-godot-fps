@@ -2,9 +2,8 @@
 
 [ext_resource type="Script" path="res://enemies/gd_pathfinding.gd" id="1_x3dyq"]
 
-[node name="Pathfinding" type="Node3D" node_paths=PackedStringArray("character_velocity")]
+[node name="Pathfinding" type="Node3D"]
 script = ExtResource("1_x3dyq")
-character_velocity = NodePath("")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 path_height_offset = 0.5

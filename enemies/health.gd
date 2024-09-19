@@ -25,5 +25,3 @@ func take_damage(damage):
 	else:
 		health_depleted.emit()
 		
-
-

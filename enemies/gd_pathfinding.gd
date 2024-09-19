@@ -23,4 +23,3 @@ func follow_path() -> void:
 func _on_velocity_computed(velocity: Vector3) -> void:
 	pass
 	character_velocity.velocity = velocity
-

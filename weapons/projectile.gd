@@ -22,4 +22,3 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3.ZERO
 		alive = false
 		collided.emit()
-

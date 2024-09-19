@@ -3,7 +3,7 @@ extends Node
 class_name  EnemyStateTransition
 
 @export var to_state : EnemyState
-var enemy := Enemy
+var enemy
 
 func evaluate() -> EnemyState:
 	return null
