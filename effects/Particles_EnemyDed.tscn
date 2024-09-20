@@ -1,5 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://blfy5p65t4u2a"]
+[gd_scene load_steps=6 format=3 uid="uid://blfy5p65t4u2a"]
 
+[ext_resource type="SphereMesh" uid="uid://byiob61sdgt63" path="res://effects/Particles_Blood.tres" id="1_qtfg8"]
 [ext_resource type="Script" path="res://effects/fx_particle.gd" id="2_nx8cu"]
 
 [sub_resource type="Curve" id="Curve_83ks3"]
@@ -25,29 +26,21 @@ collision_mode = 1
 collision_friction = 0.7
 collision_bounce = 0.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jvmr6"]
-albedo_color = Color(0.917647, 0, 0.101961, 1)
-roughness = 0.24
-
-[sub_resource type="SphereMesh" id="SphereMesh_qfa84"]
-material = SubResource("StandardMaterial3D_jvmr6")
-
 [node name="Particles_EnemyDed" type="GPUParticles3D"]
 emitting = false
 amount = 52
-lifetime = 2.0
+lifetime = 1.5
 one_shot = true
 explosiveness = 1.0
 fixed_fps = 60
+collision_base_size = 0.1
 process_material = SubResource("ParticleProcessMaterial_1w4m7")
-draw_pass_1 = SubResource("SphereMesh_qfa84")
+draw_pass_1 = ExtResource("1_qtfg8")
 script = ExtResource("2_nx8cu")
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 5.0
 one_shot = true
 autostart = true
-
-[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -48,6 +48,8 @@ func _on_animation_attackmethod(_name):
 
 
 func die():
+	#$Hitbox.queue_free()
+	$CollisionShape.queue_free()
 	alive = false
 	ai.transition_to("Dead")
 	health.health_depleted.disconnect(die)

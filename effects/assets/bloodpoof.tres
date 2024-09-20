@@ -31,3 +31,6 @@ scale_curve = SubResource("CurveTexture_21l7s")
 color_ramp = SubResource("GradientTexture1D_c6v0r")
 turbulence_noise_strength = 4.45
 turbulence_noise_scale = 9.61
+collision_mode = 1
+collision_friction = 0.5
+collision_bounce = 0.0

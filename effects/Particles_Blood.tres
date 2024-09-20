@@ -1,0 +1,8 @@
+[gd_resource type="SphereMesh" load_steps=2 format=3 uid="uid://byiob61sdgt63"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jvmr6"]
+albedo_color = Color(0.917647, 0, 0.101961, 1)
+roughness = 0.24
+
+[resource]
+material = SubResource("StandardMaterial3D_jvmr6")

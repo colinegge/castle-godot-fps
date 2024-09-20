@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://c1116ibf8r7p8"]
 
 [ext_resource type="Texture2D" uid="uid://dc6ahxuuqnbcp" path="res://addons/kenney_particle_pack/light_02.png" id="1_ub3y0"]
-[ext_resource type="PackedScene" uid="uid://e26etar2qhf5" path="res://effects/Particles_Poof_Simple.tscn" id="2_0ojka"]
+[ext_resource type="PackedScene" uid="uid://e26etar2qhf5" path="res://effects/Particles_Poof.tscn" id="2_0ojka"]
 
 [node name="BulletImpact" type="Node3D"]
 
@@ -11,5 +11,5 @@ size = Vector3(0.2, 0.2, 0.2)
 texture_albedo = ExtResource("1_ub3y0")
 modulate = Color(0, 0, 0, 1)
 
-[node name="Particles_Poof_Simple" parent="." instance=ExtResource("2_0ojka")]
+[node name="Particles_Poof" parent="." instance=ExtResource("2_0ojka")]
 transform = Transform3D(1, 0, 0, 0, 1.31134e-07, 1, 0, -1, 1.31134e-07, 0, 0, 0)

@@ -2,7 +2,6 @@ extends Node
 class_name EnemyVisualEffects
 
 @export var body : MeshInstance3D
-@export var blood_impact : PackedScene
 @export var dead_particles : PackedScene
 
 func on_hit():

@@ -1,12 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://c8d8rrjpqwtof"]
+[gd_scene load_steps=5 format=3 uid="uid://e26etar2qhf5"]
 
 [ext_resource type="Material" uid="uid://0q8kxyfrth44" path="res://effects/assets/poof.tres" id="1_oo2ol"]
-[ext_resource type="Material" uid="uid://b86ba5i5uwd5f" path="res://effects/assets/mat_poof_particles.tres" id="2_2ghv0"]
+[ext_resource type="Material" uid="uid://cril70g2emk5l" path="res://effects/assets/mat_poof_particles_simple.tres" id="2_djksr"]
 [ext_resource type="Script" path="res://effects/fx_particle.gd" id="3_21aop"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_pr1sp"]
-material = ExtResource("2_2ghv0")
-orientation = 2
+[sub_resource type="SphereMesh" id="SphereMesh_n61bj"]
+material = ExtResource("2_djksr")
 
 [node name="Particles_Poof" type="GPUParticles3D"]
 transparency = 0.26
@@ -14,11 +13,11 @@ emitting = false
 amount = 25
 lifetime = 0.75
 one_shot = true
-explosiveness = 1.0
+explosiveness = 0.97
 fixed_fps = 60
 transform_align = 1
 process_material = ExtResource("1_oo2ol")
-draw_pass_1 = SubResource("PlaneMesh_pr1sp")
+draw_pass_1 = SubResource("SphereMesh_n61bj")
 script = ExtResource("3_21aop")
 
 [node name="Timer" type="Timer" parent="."]
