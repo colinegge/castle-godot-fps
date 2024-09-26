@@ -1,4 +1,30 @@
-[gd_scene load_steps=7 format=3 uid="uid://bdhwu86ylnh4x"]
+[gd_scene load_steps=10 format=3 uid="uid://bdhwu86ylnh4x"]
+
+[sub_resource type="Gradient" id="Gradient_4e5al"]
+offsets = PackedFloat32Array(0, 0.132353, 0.758782)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.324538, 0.991097, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_skvse"]
+gradient = SubResource("Gradient_4e5al")
+
+[sub_resource type="Curve" id="Curve_n0diy"]
+bake_resolution = 256
+_data = [Vector2(0.000945181, 0.885023), 0.0, 0.0441545, 0, 0, Vector2(0.23724, 1), 0.0, 0.0, 0, 0, Vector2(0.992708, 0.00756431), -1.31367, 0.0, 1, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_d4u5f"]
+curve = SubResource("Curve_n0diy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vf8ys"]
+lifetime_randomness = 0.25
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_d4u5f")
+color_ramp = SubResource("GradientTexture1D_skvse")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r2q8b"]
 shading_mode = 0
@@ -6,15 +32,6 @@ vertex_color_use_as_albedo = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_4mqj2"]
 material = SubResource("StandardMaterial3D_r2q8b")
-
-[sub_resource type="Curve" id="Curve_n0diy"]
-bake_resolution = 256
-_data = [Vector2(0.000945181, 0.885023), 0.0, 0.0441545, 0, 0, Vector2(0.23724, 1), 0.0, 0.0, 0, 0, Vector2(0.992708, 0.00756431), -1.31367, 0.0, 1, 0]
-point_count = 3
-
-[sub_resource type="Gradient" id="Gradient_4e5al"]
-offsets = PackedFloat32Array(0, 0.132353, 0.758782)
-colors = PackedColorArray(1, 1, 1, 1, 1, 0.324538, 0.991097, 1, 0, 0, 0, 1)
 
 [sub_resource type="Animation" id="Animation_s2rn8"]
 resource_name = "explosion_effect"
@@ -64,24 +81,16 @@ _data = {
 
 [node name="explosion_effect" type="Node3D"]
 
-[node name="GPUParticles3D" type="CPUParticles3D" parent="."]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
 cast_shadow = 0
 emitting = false
 amount = 25
 lifetime = 0.75
 one_shot = true
 explosiveness = 1.0
-lifetime_randomness = 0.25
-fixed_fps = 30
-mesh = SubResource("SphereMesh_4mqj2")
-direction = Vector3(0, 0, 0)
-spread = 180.0
-gravity = Vector3(0, 0, 0)
-initial_velocity_min = 5.0
-initial_velocity_max = 5.0
-scale_amount_max = 1.5
-scale_amount_curve = SubResource("Curve_n0diy")
-color_ramp = SubResource("Gradient_4e5al")
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_vf8ys")
+draw_pass_1 = SubResource("SphereMesh_4mqj2")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 light_color = Color(0.968627, 0.243137, 1, 1)

@@ -4,9 +4,7 @@ class_name Enemy
 signal took_damage
 signal died
 
-#@export_category("Settings")
-@export var melee_attack_distance : float = 8.0
-@export var ranged_attack_distance : float = 2.0
+@export_category("Settings")
 @export var turn_speed := 0.1
 @export var aim_speed := 0.05
 
@@ -22,7 +20,6 @@ signal died
 
 @onready var alive := true
 @onready var aggro_target : PlayerCharacter
-
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -45,7 +42,6 @@ func _on_animation_attackmethod(_name):
 	for area in attack_zone.get_overlapping_areas():
 		if area is Hitbox:
 			area.hit(5.0)
-
 
 func die():
 	#$Hitbox.queue_free()

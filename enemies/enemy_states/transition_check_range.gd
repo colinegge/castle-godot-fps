@@ -1,5 +1,5 @@
 extends EnemyStateTransition
-class_name CheckRange
+class_name TransitionCheckRange
 
 @export var comparison : comp = comp.inside
 @export var range : float = 2.0

@@ -32,8 +32,6 @@ mix_rate = 22050
 [node name="Skelly" type="CharacterBody3D" node_paths=PackedStringArray("ai", "pathfinding", "character_velocity", "health", "attack_zone", "vfx", "sfx", "animation_player")]
 collision_layer = 4
 script = ExtResource("1_iwyku")
-melee_attack_distance = 2.0
-ranged_attack_distance = 7.0
 ai = NodePath("SkeletonBehavior")
 pathfinding = NodePath("Pathfinding")
 character_velocity = NodePath("CharacterVelocity")

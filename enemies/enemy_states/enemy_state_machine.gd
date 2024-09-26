@@ -49,7 +49,6 @@ func transition_to(state_name: String, msg: Dictionary = {}) -> void:
 	state.enter()
 	emit_signal("transitioned", state.name)
 
-	
 func evaluate_transitions(_state : EnemyState) -> void:
 	if transitions_dictionary.has(_state.name):
 		for transition in transitions_dictionary[state.name]:

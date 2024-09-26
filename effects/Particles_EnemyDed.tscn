@@ -29,11 +29,11 @@ collision_bounce = 0.0
 [node name="Particles_EnemyDed" type="GPUParticles3D"]
 emitting = false
 amount = 52
-lifetime = 1.5
+lifetime = 5.0
 one_shot = true
 explosiveness = 1.0
 fixed_fps = 60
-collision_base_size = 0.1
+collision_base_size = 0.03
 process_material = SubResource("ParticleProcessMaterial_1w4m7")
 draw_pass_1 = ExtResource("1_qtfg8")
 script = ExtResource("2_nx8cu")

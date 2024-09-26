@@ -16,21 +16,28 @@ script = ExtResource("2_kl10j")
 
 [node name="InsideChaseRange" type="Node" parent="Idle" node_paths=PackedStringArray("to_state")]
 script = ExtResource("3_uj8gp")
-range = 8.0
+range = 10.0
 to_state = NodePath("../../Chase")
 
 [node name="Chase" type="Node" parent="."]
 script = ExtResource("4_tqufy")
+animation_name = "walk"
 
 [node name="InsideAttackRange" type="Node" parent="Chase" node_paths=PackedStringArray("to_state")]
 script = ExtResource("3_uj8gp")
-range = 5.0
+range = 8.0
 to_state = NodePath("../../RangedAttack")
 
 [node name="RangedAttack" type="Node" parent="."]
 script = ExtResource("6_06dgu")
 attack_frequency = 1.5
 aim_threshold = 0.5
+
+[node name="OutsideAttackRange" type="Node" parent="RangedAttack" node_paths=PackedStringArray("to_state")]
+script = ExtResource("3_uj8gp")
+comparison = 1
+range = 10.0
+to_state = NodePath("../../Chase")
 
 [node name="Dead" type="Node" parent="."]
 script = ExtResource("6_ttf8y")

@@ -21,6 +21,7 @@ to_state = NodePath("../../Chase")
 
 [node name="Chase" type="Node" parent="."]
 script = ExtResource("4_0twa8")
+animation_name = "Run"
 
 [node name="InsideAttackRange" type="Node" parent="Chase" node_paths=PackedStringArray("to_state")]
 script = ExtResource("3_ogoet")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://ulp8kw70xy21"]
+[gd_scene load_steps=20 format=4 uid="uid://ulp8kw70xy21"]
 
 [ext_resource type="Script" path="res://enemies/enemy.gd" id="1_4huh3"]
 [ext_resource type="PackedScene" uid="uid://evau5gg1gsym" path="res://enemies/mage_behavior.tscn" id="2_mk7cq"]
@@ -13,7 +13,6 @@
 [ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="10_xtxv8"]
 [ext_resource type="AudioStream" uid="uid://wdx7omhsqvyw" path="res://prototyping/audio/half_life/agrunt/ag_pain1.wav" id="11_db8mq"]
 [ext_resource type="Script" path="res://enemies/damage_effects.gd" id="12_8etru"]
-[ext_resource type="PackedScene" uid="uid://dnanokmoojesj" path="res://effects/Particles_Blood.tscn" id="13_gyi3c"]
 [ext_resource type="PackedScene" uid="uid://j7qhx3cybae6" path="res://enemies/mage/mage_graphics.tscn" id="14_fllvp"]
 [ext_resource type="PackedScene" uid="uid://blfy5p65t4u2a" path="res://effects/Particles_EnemyDed.tscn" id="14_gykpn"]
 
@@ -35,8 +34,6 @@ mix_rate = 22050
 [node name="Mage" type="CharacterBody3D" node_paths=PackedStringArray("ai", "pathfinding", "character_velocity", "health", "attack_zone", "vfx", "sfx", "animation_player")]
 collision_layer = 4
 script = ExtResource("1_4huh3")
-melee_attack_distance = 2.0
-ranged_attack_distance = 7.0
 aim_speed = 100.0
 ai = NodePath("MageBehavior")
 pathfinding = NodePath("Pathfinding")
@@ -54,6 +51,8 @@ character_velocity = NodePath("../CharacterVelocity")
 
 [node name="CharacterVelocity" type="Node" parent="."]
 script = ExtResource("4_3tkoe")
+max_speed = 6.0
+acceleration = 8.0
 
 [node name="Health" parent="." instance=ExtResource("5_jcwyc")]
 start_hp = 50.0
@@ -95,7 +94,6 @@ yell_sound = ExtResource("11_db8mq")
 [node name="VisualEffects" type="Node" parent="." node_paths=PackedStringArray("body")]
 script = ExtResource("12_8etru")
 body = NodePath("../mage_graphics/Armature/Skeleton3D/EvilMage")
-blood_impact = ExtResource("13_gyi3c")
 dead_particles = ExtResource("14_gykpn")
 
 [node name="mage_graphics" parent="." instance=ExtResource("14_fllvp")]

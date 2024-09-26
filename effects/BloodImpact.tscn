@@ -18,10 +18,12 @@ is_hemisphere = true
 [node name="Particles_Poof_Simple" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1.31134e-07, 1, 0, -1, 1.31134e-07, 0, 0, 0)
 emitting = false
-amount = 25
+amount = 50
+lifetime = 5.0
 one_shot = true
 explosiveness = 1.0
 fixed_fps = 0
+collision_base_size = 0.02
 transform_align = 1
 process_material = ExtResource("2_7cwml")
 draw_pass_1 = ExtResource("2_bsioc")

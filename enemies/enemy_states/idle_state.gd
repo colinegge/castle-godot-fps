@@ -1,4 +1,5 @@
 extends EnemyState
+class_name IdleState
 
 func tick(_delta: float) -> void:
 	pass
