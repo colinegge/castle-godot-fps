@@ -6,4 +6,4 @@ class_name PauseMenu
 
 func _ready() -> void:
 	play_button.pressed.connect(Game.play)
-	quit_button.pressed.connect(Game.quit_to_main)
+	quit_button.pressed.connect(Game.restart)
