@@ -13,7 +13,7 @@ signal died
 @export var pathfinding : GDPathfinding
 @export var character_velocity : GDCharacterVelocity
 @export var health : Health
-@export var attack_zone : Area3D
+@export var damage_zone : Area3D
 @export var vfx : EnemyVisualEffects
 @export var sfx : EnemySoundEffects
 @export var animation_player : AnimationPlayer
@@ -39,7 +39,7 @@ func attack():
 	animation_player.play("Attack1")
 	
 func _on_animation_attackmethod(_name):
-	for area in attack_zone.get_overlapping_areas():
+	for area in damage_zone.get_overlapping_areas():
 		if area is Hitbox:
 			area.hit(5.0)
 

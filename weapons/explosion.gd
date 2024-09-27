@@ -5,17 +5,15 @@ extends Area3D
 @export var damage : float = 10
 @export var force : float = 30
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$CollisionShape3D.shape.radius = radius
 
-
 func _explode() -> void:
 	for area in get_overlapping_areas():
 		pass
-#		if area is Hitbox:
-#			area.hit(damage)
+		if area is Hitbox:
+			area.hit(damage)
 			
 	var force_dir : Vector3
 	var random_vector : Vector3

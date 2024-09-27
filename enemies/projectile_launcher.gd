@@ -10,9 +10,6 @@ func launch_projectile_at_target():
 	var t_pos = get_tree().get_first_node_in_group("player").global_position
 	projectile.start(global_position, t_pos)
 
-
-
-
 #for rigidbodies eventually
 func calculate_launch_velocity(_target, _start) -> Vector3:
 	var displacement = Vector3(_target.x, _target.y, _target.z) - _start
