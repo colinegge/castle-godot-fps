@@ -1,0 +1,56 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6vhkeqqrva6i"]
+
+[ext_resource type="Script" path="res://generation/room.gd" id="1_7i48r"]
+[ext_resource type="Material" uid="uid://c4kthlx651mnv" path="res://materials/grey_checker.tres" id="2_6k0c6"]
+[ext_resource type="PackedScene" uid="uid://4ha2io6yj0lw" path="res://generation/door.tscn" id="3_sf475"]
+
+[node name="Room_TwoDoor_Long" type="Node3D"]
+script = ExtResource("1_7i48r")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 1.75, 7.75)
+use_collision = true
+size = Vector3(2.5, 3.5, 0.5)
+material = ExtResource("2_6k0c6")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 1.75, 7.75)
+use_collision = true
+size = Vector3(2.5, 3.5, 0.5)
+material = ExtResource("2_6k0c6")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 1.75, -7.75)
+use_collision = true
+size = Vector3(2.5, 3.5, 0.5)
+material = ExtResource("2_6k0c6")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 1.75, -7.75)
+use_collision = true
+size = Vector3(2.5, 3.5, 0.5)
+material = ExtResource("2_6k0c6")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 3.75, 1.75, 0)
+use_collision = true
+size = Vector3(16, 3.5, 0.5)
+material = ExtResource("2_6k0c6")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.75, 1.75, 0)
+use_collision = true
+size = Vector3(16, 3.5, 0.5)
+material = ExtResource("2_6k0c6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(8, 0.5, 16)
+material = ExtResource("2_6k0c6")
+
+[node name="Door" parent="." instance=ExtResource("3_sf475")]
+transform = Transform3D(1, 0, -1.74846e-07, 0, 1, 0, 1.74846e-07, 0, 1, -1.04907e-06, 0, 8)
+
+[node name="Door2" parent="." instance=ExtResource("3_sf475")]
+transform = Transform3D(-1, 0, 2.62269e-07, 0, 1, 0, -2.62269e-07, 0, -1, -9.53674e-07, 0, -8)

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cy3gss6ho8iyb"]
+
+[ext_resource type="Texture2D" uid="uid://fxwqu4171fun" path="res://textures/KennyPrototyping/orange_checker.png" id="1_s4kyn"]
+
+[resource]
+albedo_texture = ExtResource("1_s4kyn")
+uv1_triplanar = true
