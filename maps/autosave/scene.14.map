@@ -1,0 +1,1256 @@
+// Game: Castle
+// Format: Standard
+// entity 0
+{
+"classname" "worldspawn"
+"_tb_textures" "textures/Lukky;textures/PrototypingWad"
+// brush 0
+{
+( -352 208 0 ) ( -352 -368 0 ) ( -352 -368 -32 ) Lukky/hand_painted_tiles_checkerd 0 -64 0 0.1 0.1
+( -592 -416 0 ) ( 272 -416 0 ) ( 272 -416 -32 ) Lukky/hand_painted_tiles_checkerd 0 -64 0 0.1 0.1
+( 272 -368 -32 ) ( 272 208 -32 ) ( -592 208 -32 ) Lukky/hand_painted_tiles_checkerd 0 0 0 0.1 0.1
+( -592 208 0 ) ( 272 208 0 ) ( 272 -368 0 ) Lukky/hand_painted_tiles_checkerd 64 -64 0 0.1 0.1
+( 272 416 -32 ) ( 272 416 0 ) ( -592 416 0 ) Lukky/hand_painted_tiles_checkerd 0 -64 0 0.1 0.1
+( 288 -368 0 ) ( 288 208 0 ) ( 288 208 -32 ) Lukky/hand_painted_tiles_checkerd -65 -64 0 0.1 0.1
+}
+// brush 1
+{
+( -352 -208 192 ) ( -352 -240 192 ) ( -352 -240 160 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -384 -384 192 ) ( 192 -384 192 ) ( 192 -384 160 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 192 -240 160 ) ( 192 -208 160 ) ( -384 -208 160 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -384 -208 176 ) ( 192 -208 176 ) ( 192 -240 176 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 192 -208 160 ) ( 192 -208 192 ) ( -384 -208 192 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 288 -240 192 ) ( 288 -208 192 ) ( 288 -208 160 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+}
+// brush 2
+{
+( 160 256 32 ) ( 160 256 33 ) ( 160 255 32 ) Lukky/hand_painted_stone_light_blue 0 64 180 0.05 0.05
+( 192 208 48 ) ( 192 208 49 ) ( 193 208 48 ) Lukky/hand_painted_stone_light_blue 0 64 0 0.05 0.05
+( 160 256 0 ) ( 160 255 0 ) ( 161 256 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 192 208 160 ) ( 193 208 160 ) ( 192 207 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 160 240 32 ) ( 161 240 32 ) ( 160 240 33 ) Lukky/hand_painted_stone_light_blue 0 64 0 0.05 0.05
+( 192 208 48 ) ( 192 207 48 ) ( 192 208 49 ) Lukky/hand_painted_stone_light_blue 0 64 180 0.05 0.05
+}
+// brush 3
+{
+( 32 256 16 ) ( 32 256 17 ) ( 32 255 16 ) Lukky/hand_painted_stone_light_blue 0 0 180 0.05 0.05
+( 64 208 32 ) ( 64 208 33 ) ( 65 208 32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 32 256 0 ) ( 32 255 0 ) ( 33 256 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 64 208 160 ) ( 65 208 160 ) ( 64 207 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 32 240 16 ) ( 33 240 16 ) ( 32 240 17 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 64 208 32 ) ( 64 207 32 ) ( 64 208 33 ) Lukky/hand_painted_stone_light_blue 0 0 180 0.05 0.05
+}
+// brush 4
+{
+( -112 256 16 ) ( -112 256 17 ) ( -112 255 16 ) Lukky/hand_painted_stone_light_blue 0 0 180 0.05 0.05
+( -80 208 32 ) ( -80 208 33 ) ( -79 208 32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -112 256 0 ) ( -112 255 0 ) ( -111 256 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -80 208 160 ) ( -79 208 160 ) ( -80 207 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -112 240 16 ) ( -111 240 16 ) ( -112 240 17 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -80 208 32 ) ( -80 207 32 ) ( -80 208 33 ) Lukky/hand_painted_stone_light_blue 0 0 180 0.05 0.05
+}
+// brush 5
+{
+( -352 208 192 ) ( -352 240 160 ) ( -352 240 192 ) Lukky/hand_painted_wood_dark_2 0 0 180 0.1 0.1
+( 192 208 160 ) ( -384 208 192 ) ( 192 208 192 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 192 240 160 ) ( -384 208 160 ) ( 192 208 160 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -384 208 176 ) ( 192 240 176 ) ( 192 208 176 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -384 384 192 ) ( 192 384 160 ) ( 192 384 192 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 288 240 192 ) ( 288 208 160 ) ( 288 208 192 ) Lukky/hand_painted_wood_dark_2 0 0 180 0.1 0.1
+}
+// brush 6
+{
+( -352 -64 96 ) ( -352 -208 176 ) ( -352 -208 160 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -352 -208 176 ) ( -256 -208 176 ) ( -256 -208 160 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 -208 160 ) ( -256 -64 80 ) ( -352 -64 80 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 -208 176 ) ( -352 -208 176 ) ( -352 -64 96 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 -64 80 ) ( -256 -64 96 ) ( -352 -64 96 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 -208 176 ) ( -256 -64 96 ) ( -256 -64 80 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+}
+// brush 7
+{
+( -352 208 176 ) ( -352 64 96 ) ( -352 64 80 ) Lukky/hand_painted_wood_dark_2 0 0 180 0.1 0.1
+( -352 64 96 ) ( -256 64 96 ) ( -256 64 80 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -352 208 176 ) ( -256 208 176 ) ( -256 64 96 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 64 80 ) ( -256 208 160 ) ( -352 208 160 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 208 160 ) ( -256 208 176 ) ( -352 208 176 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 64 96 ) ( -256 208 176 ) ( -256 208 160 ) Lukky/hand_painted_wood_dark_2 0 0 180 0.1 0.1
+}
+// brush 8
+{
+( -352 64 80 ) ( -352 -64 80 ) ( -352 -64 0 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -352 -64 80 ) ( -256 -64 80 ) ( -256 -64 0 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 -64 0 ) ( -256 64 0 ) ( -352 64 0 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -352 64 96 ) ( -256 64 96 ) ( -256 -64 96 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 64 0 ) ( -256 64 80 ) ( -352 64 80 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 -64 80 ) ( -256 64 80 ) ( -256 64 0 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+}
+// brush 9
+{
+( -256 64 96 ) ( -256 -64 96 ) ( -256 -64 0 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 -64 96 ) ( -128 -64 0 ) ( -256 -64 0 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -128 -64 0 ) ( -128 64 0 ) ( -256 64 0 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 64 0 ) ( -128 64 0 ) ( -256 64 96 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -256 64 96 ) ( -128 64 0 ) ( -128 -64 0 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+}
+// brush 10
+{
+( -352 32 224 ) ( -352 48 96 ) ( -352 48 192 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( -336 -48 192 ) ( -416 -48 96 ) ( -416 -48 192 ) Lukky/hand_painted_wood_dark_2 -32 0 0 0.1 0.1
+( -336 -32 224 ) ( -416 -48 192 ) ( -416 -32 224 ) Lukky/hand_painted_wood_dark_2 -32 0 0 0.1 0.1
+( -336 0 240 ) ( -416 -32 224 ) ( -416 0 240 ) Lukky/hand_painted_wood_dark_2 -32 0 0 0.1 0.1
+( -336 48 96 ) ( -416 -48 96 ) ( -336 -48 96 ) Lukky/hand_painted_wood_dark_2 -32 0 0 0.1 0.1
+( -336 32 224 ) ( -416 0 240 ) ( -416 32 224 ) Lukky/hand_painted_wood_dark_2 -32 0 0 0.1 0.1
+( -336 48 192 ) ( -416 32 224 ) ( -416 48 192 ) Lukky/hand_painted_wood_dark_2 -32 0 0 0.1 0.1
+( -336 48 192 ) ( -416 48 96 ) ( -336 48 96 ) Lukky/hand_painted_wood_dark_2 -32 0 0 0.1 0.1
+( -336 48 192 ) ( -336 0 240 ) ( -336 32 224 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+}
+// brush 11
+{
+( -384 416 320 ) ( -384 48 320 ) ( -384 416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 48 -32 ) ( -384 48 -32 ) ( -352 48 320 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -384 416 -32 ) ( -384 48 -32 ) ( -352 416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 416 384 ) ( -352 48 384 ) ( -384 416 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -384 208 -32 ) ( -352 208 -32 ) ( -384 208 320 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 416 -32 ) ( -352 48 -32 ) ( -352 416 320 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 12
+{
+( -384 -416 -32 ) ( -384 -48 -32 ) ( -384 -416 320 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -384 -416 320 ) ( -352 -416 320 ) ( -384 -416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 -416 -32 ) ( -352 -48 -32 ) ( -384 -416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -384 -416 384 ) ( -384 -48 384 ) ( -352 -416 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -384 -48 320 ) ( -384 -48 -32 ) ( -352 -48 320 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -352 -416 320 ) ( -352 -48 320 ) ( -352 -416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 13
+{
+( -384 48 320 ) ( -384 -16 320 ) ( -384 48 192 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -384 48 192 ) ( -384 -16 320 ) ( -352 48 192 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -352 48 384 ) ( -352 -16 384 ) ( -384 48 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -384 48 320 ) ( -384 48 192 ) ( -352 48 320 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -352 48 320 ) ( -352 48 192 ) ( -352 -16 320 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 14
+{
+( -384 -48 320 ) ( -384 -48 192 ) ( -384 -16 320 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 -48 320 ) ( -352 -48 192 ) ( -384 -48 320 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -384 -48 192 ) ( -352 -48 192 ) ( -384 0 288 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -384 -16 320 ) ( -384 0 288 ) ( -352 -16 320 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -352 -16 320 ) ( -352 0 288 ) ( -352 -48 320 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 15
+{
+( -384 48 -32 ) ( -384 48 96 ) ( -384 -48 -32 ) PrototypingWad/128_grey_2 0 0 0 0.25 0.25
+( -384 -48 -32 ) ( -384 -48 96 ) ( -352 -48 -32 ) PrototypingWad/128_grey_2 -16 0 0 0.25 0.25
+( -384 48 -32 ) ( -384 -48 -32 ) ( -352 48 -32 ) PrototypingWad/128_grey_2 0 0 0 0.25 0.25
+( -352 48 96 ) ( -352 -48 96 ) ( -384 48 96 ) PrototypingWad/128_grey_2 -16 0 0 0.25 0.25
+( -352 48 -32 ) ( -352 48 96 ) ( -384 48 -32 ) PrototypingWad/128_grey_2 -16 0 0 0.25 0.25
+( -352 -48 -32 ) ( -352 -48 96 ) ( -352 48 -32 ) PrototypingWad/128_grey_2 0 0 0 0.25 0.25
+}
+// brush 16
+{
+( -384 0 288 ) ( -384 -19.19999999999996 249.60000000000002 ) ( -384 32 224 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 -19.19999999999999 249.60000000000002 ) ( -352 32 224 ) ( -384 -19.19999999999996 249.60000000000002 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -352 0 288 ) ( -352 -19.19999999999999 249.60000000000002 ) ( -384 0 288 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -384 0 288 ) ( -384 32 224 ) ( -352 0 288 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -352 0 288 ) ( -352 32 224 ) ( -352 -19.19999999999999 249.60000000000002 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 17
+{
+( -384 -19.19999999999996 249.60000000000002 ) ( -384 -32 224 ) ( -384 0 240 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 -19.19999999999999 249.60000000000002 ) ( -352 -32 224 ) ( -384 -19.19999999999996 249.60000000000002 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -352 -32 224 ) ( -352 0 240 ) ( -384 -32 224 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -384 -19.19999999999996 249.60000000000002 ) ( -384 0 240 ) ( -352 -19.19999999999999 249.60000000000002 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -352 -19.19999999999999 249.60000000000002 ) ( -352 0 240 ) ( -352 -32 224 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 18
+{
+( -528 208 192 ) ( -528 240 160 ) ( -528 240 192 ) PrototypingWad/128_brown_2 0 0 180 0.25 0.25
+( 192 208 160 ) ( -384 208 192 ) ( 192 208 192 ) PrototypingWad/128_brown_2 0 0 0 0.25 0.25
+( 192 240 160 ) ( -384 208 160 ) ( 192 208 160 ) PrototypingWad/128_brown_2 0 0 0 0.25 0.25
+( -384 208 176 ) ( 192 240 176 ) ( 192 208 176 ) PrototypingWad/128_brown_2 0 0 0 0.25 0.25
+( -384 384 192 ) ( 192 384 160 ) ( 192 384 192 ) PrototypingWad/128_brown_2 0 0 0 0.25 0.25
+( -352 208 192 ) ( -352 240 192 ) ( -352 240 160 ) PrototypingWad/128_brown_2 0 0 180 0.25 0.25
+}
+// brush 19
+{
+( -384 208 -16 ) ( -384 209 -16 ) ( -384 208 -15 ) Lukky/hand_painted_fish_bricks 0 0 0 0.1 0.1
+( -384 208 -16 ) ( -384 208 -15 ) ( -383 208 -16 ) Lukky/hand_painted_fish_bricks 0 0 0 0.1 0.1
+( -384 208 -16 ) ( -383 208 -16 ) ( -384 209 -16 ) Lukky/hand_painted_fish_bricks 0 0 0 0.1 0.1
+( -352 416 160 ) ( -352 417 160 ) ( -351 416 160 ) Lukky/hand_painted_fish_bricks 0 0 0 0.1 0.1
+( -352 416 0 ) ( -351 416 0 ) ( -352 416 1 ) Lukky/hand_painted_fish_bricks 0 0 0 0.1 0.1
+( -352 416 0 ) ( -352 416 1 ) ( -352 417 0 ) Lukky/hand_painted_fish_bricks 0 0 0 0.1 0.1
+}
+// brush 20
+{
+( 280.8888888888889 336 85.33333333333337 ) ( 280.8888888888889 322.6666666666667 113.77777777777783 ) ( 280.8888888888889 296 128 ) Lukky/hand_painted_wood_dark_2 -124.80002 31.999985 0 0.1 0.1
+( 280.8888888888889 256 85.33333333333337 ) ( 352 256 85.33333333333337 ) ( 352 256 0 ) Lukky/hand_painted_wood_dark_2 -88 32 0 0.1 0.1
+( 280.8888888888889 269.3333333333333 113.77777777777783 ) ( 352 269.3333333333333 113.77777777777783 ) ( 352 256 85.33333333333337 ) Lukky/hand_painted_wood_dark_2 -88 32 0 0.1 0.1
+( 352 269.3333333333333 113.77777777777783 ) ( 280.8888888888889 269.3333333333333 113.77777777777783 ) ( 280.8888888888889 296 128 ) Lukky/hand_painted_wood_dark_2 -88 124.80002 0 0.1 0.1
+( 352 256 0 ) ( 352 336 0 ) ( 280.8888888888889 336 0 ) Lukky/hand_painted_wood_dark_2 -88 124.80002 0 0.1 0.1
+( 280.8888888888889 322.6666666666667 113.77777777777783 ) ( 352 322.6666666666667 113.77777777777783 ) ( 352 296 128 ) Lukky/hand_painted_wood_dark_2 -88 124.79999 0 0.1 0.1
+( 280.8888888888889 336 85.33333333333337 ) ( 352 336 85.33333333333337 ) ( 352 322.6666666666667 113.77777777777783 ) Lukky/hand_painted_wood_dark_2 -88 32 0 0.1 0.1
+( 352 336 0 ) ( 352 336 85.33333333333337 ) ( 280.8888888888889 336 85.33333333333337 ) Lukky/hand_painted_wood_dark_2 -88 32 0 0.1 0.1
+( 352 322.6666666666667 113.77777777777783 ) ( 352 336 85.33333333333337 ) ( 352 336 0 ) Lukky/hand_painted_wood_dark_2 -124.80002 31.999985 0 0.1 0.1
+}
+// brush 21
+{
+( 280.8888888888889 -269.3333333333333 113.77777777777783 ) ( 280.8888888888889 -256 0 ) ( 280.8888888888889 -256 85.33333333333337 ) Lukky/hand_painted_wood_dark_2 73.600006 31.999985 0 0.1 0.1
+( 309.33333333333337 -336 85.33333333333337 ) ( 238.22222222222229 -336 0 ) ( 238.22222222222229 -336 85.33333333333337 ) Lukky/hand_painted_wood_dark_2 -88 32 0 0.1 0.1
+( 309.33333333333337 -322.66666666666663 113.77777777777783 ) ( 238.22222222222229 -336 85.33333333333337 ) ( 238.22222222222229 -322.66666666666663 113.77777777777783 ) Lukky/hand_painted_wood_dark_2 -88 32 0 0.1 0.1
+( 309.33333333333337 -296 128 ) ( 238.22222222222229 -322.66666666666663 113.77777777777783 ) ( 238.22222222222229 -296 128 ) Lukky/hand_painted_wood_dark_2 -88 -73.600006 0 0.1 0.1
+( 309.33333333333337 -256 0 ) ( 238.22222222222229 -336 0 ) ( 309.33333333333337 -336 0 ) Lukky/hand_painted_wood_dark_2 -88 -73.600006 0 0.1 0.1
+( 309.33333333333337 -269.3333333333333 113.77777777777783 ) ( 238.22222222222229 -296 128 ) ( 238.22222222222229 -269.3333333333333 113.77777777777783 ) Lukky/hand_painted_wood_dark_2 -88 -73.600006 0 0.1 0.1
+( 309.33333333333337 -256 85.33333333333337 ) ( 238.22222222222229 -269.3333333333333 113.77777777777783 ) ( 238.22222222222229 -256 85.33333333333337 ) Lukky/hand_painted_wood_dark_2 -88 32 0 0.1 0.1
+( 309.33333333333337 -256 85.33333333333337 ) ( 238.22222222222229 -256 0 ) ( 309.33333333333337 -256 0 ) Lukky/hand_painted_wood_dark_2 -88 32 0 0.1 0.1
+( 352 -256 85.33333333333337 ) ( 352 -296 128 ) ( 352 -269.3333333333333 113.77777777777783 ) Lukky/hand_painted_wood_dark_2 73.600006 31.999985 0 0.1 0.1
+}
+// brush 22
+{
+( 320 320 160 ) ( 320 320 192 ) ( 320 -256 192 ) PrototypingWad/128_brown_1 0 0 0 0.25 0.25
+( 320 -400 192 ) ( 352 -400 192 ) ( 352 -400 160 ) PrototypingWad/128_brown_1 -64 0 180 0.25 0.25
+( 352 320 160 ) ( 320 320 160 ) ( 320 -256 160 ) PrototypingWad/128_brown_1 0 64 90 0.25 0.25
+( 320 -256 176 ) ( 320 320 176 ) ( 352 320 176 ) PrototypingWad/128_brown_1 0 64 90 0.25 0.25
+( 352 416 192 ) ( 320 416 192 ) ( 320 416 160 ) PrototypingWad/128_brown_1 -64 0 180 0.25 0.25
+( 480 -256 192 ) ( 480 320 192 ) ( 480 320 160 ) PrototypingWad/128_brown_1 0 0 0 0.25 0.25
+}
+// brush 23
+{
+( 320 -416 160 ) ( 320 -415 160 ) ( 320 -416 161 ) PrototypingWad/128_brown_1 0 0 0 0.25 0.25
+( 320 -416 160 ) ( 320 -416 161 ) ( 321 -416 160 ) PrototypingWad/128_brown_1 0 0 0 0.25 0.25
+( 320 -416 160 ) ( 321 -416 160 ) ( 320 -415 160 ) PrototypingWad/128_brown_1 0 0 0 0.25 0.25
+( 480 -400 208 ) ( 480 -399 208 ) ( 481 -400 208 ) PrototypingWad/128_brown_1 0 0 0 0.25 0.25
+( 480 -400 176 ) ( 481 -400 176 ) ( 480 -400 177 ) PrototypingWad/128_brown_1 0 0 0 0.25 0.25
+( 480 -400 176 ) ( 480 -400 177 ) ( 480 -399 176 ) PrototypingWad/128_brown_1 0 0 0 0.25 0.25
+}
+// brush 24
+{
+( 480 -256 192 ) ( 480 320 160 ) ( 480 320 192 ) PrototypingWad/128_brown_1 0 0 0 0.25 0.25
+( 320 -416 192 ) ( 352 -416 192 ) ( 352 -416 160 ) PrototypingWad/128_brown_1 -64 0 180 0.25 0.25
+( 352 320 160 ) ( 320 320 160 ) ( 320 -256 160 ) PrototypingWad/128_brown_1 0 64 90 0.25 0.25
+( 320 -256 208 ) ( 320 320 208 ) ( 352 320 208 ) PrototypingWad/128_brown_1 0 64 90 0.25 0.25
+( 352 432 192 ) ( 320 432 192 ) ( 320 432 160 ) PrototypingWad/128_brown_1 -64 0 180 0.25 0.25
+( 496 -256 192 ) ( 496 320 192 ) ( 496 320 160 ) PrototypingWad/128_brown_1 0 0 0 0.25 0.25
+}
+// brush 25
+{
+( 320 320 160 ) ( 320 320 192 ) ( 320 -256 192 ) PrototypingWad/128_brown_1 0 0 0 0.25 0.25
+( 352 416 192 ) ( 320 416 160 ) ( 320 416 192 ) PrototypingWad/128_brown_1 -64 0 180 0.25 0.25
+( 352 320 160 ) ( 320 320 160 ) ( 320 -256 160 ) PrototypingWad/128_brown_1 0 64 90 0.25 0.25
+( 320 -256 208 ) ( 320 320 208 ) ( 352 320 208 ) PrototypingWad/128_brown_1 0 64 90 0.25 0.25
+( 352 432 192 ) ( 320 432 192 ) ( 320 432 160 ) PrototypingWad/128_brown_1 -64 0 180 0.25 0.25
+( 480 -256 192 ) ( 480 320 192 ) ( 480 320 160 ) PrototypingWad/128_brown_1 0 0 0 0.25 0.25
+}
+// brush 26
+{
+( 277.9259259259253 42.666666666666686 156.44444444444446 ) ( 277.9259259259253 64 0 ) ( 277.9259259259253 64 117.33333333333334 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 304 -64 117.33333333333334 ) ( 173.62962962962598 -64 0 ) ( 173.62962962962598 -64 117.33333333333334 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 304 -42.666666666666686 156.44444444444446 ) ( 173.62962962962598 -64 117.33333333333334 ) ( 173.62962962962598 -42.666666666666686 156.44444444444446 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 304 0 176 ) ( 173.62962962962598 -42.666666666666686 156.44444444444446 ) ( 173.62962962962598 0 176 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 304 64 0 ) ( 173.62962962962598 -64 0 ) ( 304 -64 0 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 304 42.666666666666686 156.44444444444446 ) ( 173.62962962962598 0 176 ) ( 173.62962962962598 42.666666666666686 156.44444444444446 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 304 64 117.33333333333334 ) ( 173.62962962962598 42.666666666666686 156.44444444444446 ) ( 173.62962962962598 64 117.33333333333334 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 304 64 117.33333333333334 ) ( 173.62962962962598 64 0 ) ( 304 64 0 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+( 304 64 117.33333333333334 ) ( 304 0 176 ) ( 304 42.666666666666686 156.44444444444446 ) Lukky/hand_painted_wood_dark_2 0 0 0 0.1 0.1
+}
+// brush 27
+{
+( 156 -236 60 ) ( 156 -212 0 ) ( 156 -212 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 160 -240 60 ) ( 156 -236 0 ) ( 156 -236 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 160 -208 60 ) ( 156 -212 0 ) ( 160 -208 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 184 -240 60 ) ( 160 -240 0 ) ( 160 -240 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 188 -212 0 ) ( 184 -240 0 ) ( 188 -236 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 188 -212 160 ) ( 160 -208 160 ) ( 184 -208 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 184 -208 60 ) ( 160 -208 0 ) ( 184 -208 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 188 -236 60 ) ( 184 -240 0 ) ( 184 -240 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 188 -212 60 ) ( 184 -208 0 ) ( 188 -212 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 188 -212 60 ) ( 188 -236 0 ) ( 188 -236 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 28
+{
+( 36 -236 60 ) ( 36 -212 0 ) ( 36 -212 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 40 -240 60 ) ( 36 -236 0 ) ( 36 -236 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 40 -208 60 ) ( 36 -212 0 ) ( 40 -208 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 64 -240 60 ) ( 40 -240 0 ) ( 40 -240 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 68 -212 0 ) ( 64 -240 0 ) ( 68 -236 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 68 -212 160 ) ( 40 -208 160 ) ( 64 -208 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 64 -208 60 ) ( 40 -208 0 ) ( 64 -208 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 68 -236 60 ) ( 64 -240 0 ) ( 64 -240 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 68 -212 60 ) ( 64 -208 0 ) ( 68 -212 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 68 -212 60 ) ( 68 -236 0 ) ( 68 -236 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 29
+{
+( -116 -236 60 ) ( -116 -212 0 ) ( -116 -212 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -112 -240 60 ) ( -116 -236 0 ) ( -116 -236 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -112 -208 60 ) ( -116 -212 0 ) ( -112 -208 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -88 -240 60 ) ( -112 -240 0 ) ( -112 -240 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -84 -212 0 ) ( -88 -240 0 ) ( -84 -236 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -84 -212 160 ) ( -112 -208 160 ) ( -88 -208 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -88 -208 60 ) ( -112 -208 0 ) ( -88 -208 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -84 -236 60 ) ( -88 -240 0 ) ( -88 -240 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -84 -212 60 ) ( -88 -208 0 ) ( -84 -212 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -84 -212 60 ) ( -84 -236 0 ) ( -84 -236 60 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 30
+{
+( -128 -96 96 ) ( -128 -95 96 ) ( -128 -96 97 ) __TB_empty 0 0 0 1 1
+( -128 -96 96 ) ( -128 -96 97 ) ( -127 -96 96 ) __TB_empty 0 0 0 1 1
+( -128 -96 96 ) ( -127 -96 96 ) ( -128 -95 96 ) __TB_empty 0 0 0 1 1
+( -64 -32 160 ) ( -64 -31 160 ) ( -63 -32 160 ) __TB_empty 0 0 0 1 1
+( -64 -32 128 ) ( -63 -32 128 ) ( -64 -32 129 ) __TB_empty 0 0 0 1 1
+( -64 -32 128 ) ( -64 -32 129 ) ( -64 -31 128 ) __TB_empty 0 0 0 1 1
+}
+// brush 31
+{
+( -96 -64 192 ) ( -96 -63 192 ) ( -96 -64 193 ) __TB_empty 0 0 0 1 1
+( -96 -64 192 ) ( -96 -64 193 ) ( -95 -64 192 ) __TB_empty 0 0 0 1 1
+( -96 -64 192 ) ( -95 -64 192 ) ( -96 -63 192 ) __TB_empty 0 0 0 1 1
+( -32 0 256 ) ( -32 1 256 ) ( -31 0 256 ) __TB_empty 0 0 0 1 1
+( -32 0 224 ) ( -31 0 224 ) ( -32 0 225 ) __TB_empty 0 0 0 1 1
+( -32 0 224 ) ( -32 0 225 ) ( -32 1 224 ) __TB_empty 0 0 0 1 1
+}
+// brush 32
+{
+( -160 64 192 ) ( -160 65 192 ) ( -160 64 193 ) __TB_empty 0 0 0 1 1
+( -160 64 192 ) ( -160 64 193 ) ( -159 64 192 ) __TB_empty 0 0 0 1 1
+( -160 64 192 ) ( -159 64 192 ) ( -160 65 192 ) __TB_empty 0 0 0 1 1
+( -96 128 256 ) ( -96 129 256 ) ( -95 128 256 ) __TB_empty 0 0 0 1 1
+( -96 128 224 ) ( -95 128 224 ) ( -96 128 225 ) __TB_empty 0 0 0 1 1
+( -96 128 224 ) ( -96 128 225 ) ( -96 129 224 ) __TB_empty 0 0 0 1 1
+}
+}
+// entity 1
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "WindowWall"
+"_tb_id" "7"
+"_tb_linked_group_id" "{fa9f05a1-a810-48c3-b644-285fb81da93a}"
+// brush 0
+{
+( 120 384 296 ) ( 112 384 288 ) ( 120 416 296 ) Lukky/hand_painted_stone_light_blue -48 0 0 0.05 0.05
+( 120 384 296 ) ( 128 384 288 ) ( 112 384 288 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 128 416 288 ) ( 112 416 288 ) ( 128 384 288 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( 120 416 296 ) ( 112 416 288 ) ( 128 416 288 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 120 416 296 ) ( 128 416 288 ) ( 120 384 296 ) Lukky/hand_painted_stone_light_blue -48 0 0 0.05 0.05
+}
+// brush 1
+{
+( 0 416 320 ) ( 0 384 320 ) ( 0 416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 384 -32 ) ( 0 384 -32 ) ( 96 384 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 96 416 160 ) ( 0 416 160 ) ( 96 384 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 384 384 ) ( 0 384 384 ) ( 96 416 384 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( 96 416 320 ) ( 0 416 320 ) ( 96 416 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 96 384 -32 ) ( 96 384 320 ) ( 96 416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 2
+{
+( -144 416 320 ) ( -144 384 320 ) ( -144 416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 384 -32 ) ( -144 384 -32 ) ( -48 384 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -48 416 160 ) ( -144 416 160 ) ( -48 384 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 384 384 ) ( -144 384 384 ) ( -48 416 384 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( -48 416 320 ) ( -144 416 320 ) ( -48 416 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -48 384 -32 ) ( -48 384 320 ) ( -48 416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 3
+{
+( -352 384 -32 ) ( -352 416 -32 ) ( -352 384 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -352 384 320 ) ( -192 384 320 ) ( -352 384 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -352 384 160 ) ( -192 384 160 ) ( -352 416 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 416 384 ) ( -192 416 384 ) ( -352 384 384 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( -352 416 -32 ) ( -192 416 -32 ) ( -352 416 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -192 384 -32 ) ( -192 384 320 ) ( -192 416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 4
+{
+( -48 416 -32 ) ( -48 416 208 ) ( -48 384 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 384 -32 ) ( -48 384 208 ) ( 0 384 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 0 416 160 ) ( -48 416 160 ) ( 0 384 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 416 208 ) ( 0 416 208 ) ( -48 384 208 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( 0 416 -32 ) ( 0 416 208 ) ( -48 416 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 0 384 -32 ) ( 0 384 208 ) ( 0 416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 5
+{
+( -48 384 320 ) ( -48 384 272 ) ( -48 416 320 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 384 320 ) ( -24 384 296 ) ( -48 384 272 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -48 416 320 ) ( -48 416 272 ) ( -24 416 296 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -24 384 296 ) ( -24 416 296 ) ( -48 384 272 ) Lukky/hand_painted_stone_light_blue -32 0 0 0.05 0.05
+( -48 416 320 ) ( -24 416 296 ) ( -48 384 320 ) Lukky/hand_painted_stone_light_blue -32 0 0 0.05 0.05
+}
+// brush 6
+{
+( -192 416 -32 ) ( -192 416 208 ) ( -192 384 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -192 384 -32 ) ( -192 384 208 ) ( -144 384 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -144 416 160 ) ( -192 416 160 ) ( -144 384 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -192 416 208 ) ( -144 416 208 ) ( -192 384 208 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -144 416 -32 ) ( -144 416 208 ) ( -192 416 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -144 384 -32 ) ( -144 384 208 ) ( -144 416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 7
+{
+( 144 384 272 ) ( 144 416 272 ) ( 96 384 320 ) Lukky/hand_painted_stone_light_blue -48 0 0 0.05 0.05
+( 144 384 320 ) ( 144 384 272 ) ( 96 384 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 144 384 384 ) ( 96 384 384 ) ( 144 416 384 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( 144 416 320 ) ( 96 416 320 ) ( 144 416 272 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 144 416 320 ) ( 144 416 272 ) ( 144 384 320 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 8
+{
+( -168 384 296 ) ( -176 384 288 ) ( -168 416 296 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -168 384 296 ) ( -160 384 288 ) ( -176 384 288 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -160 416 288 ) ( -176 416 288 ) ( -160 384 288 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -168 416 296 ) ( -176 416 288 ) ( -160 416 288 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -168 416 296 ) ( -160 416 288 ) ( -168 384 296 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+}
+// brush 9
+{
+( -144 384 272 ) ( -144 416 272 ) ( -192 384 320 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -144 384 320 ) ( -144 384 272 ) ( -192 384 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -144 384 384 ) ( -192 384 384 ) ( -144 416 384 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( -144 416 320 ) ( -192 416 320 ) ( -144 416 272 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -144 416 320 ) ( -144 416 272 ) ( -144 384 320 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 10
+{
+( 96 416 -32 ) ( 96 416 208 ) ( 96 384 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 384 -32 ) ( 96 384 208 ) ( 144 384 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 144 416 160 ) ( 96 416 160 ) ( 144 384 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 416 208 ) ( 144 416 208 ) ( 96 384 208 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( 144 416 -32 ) ( 144 416 208 ) ( 96 416 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 144 384 -32 ) ( 144 384 208 ) ( 144 416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 11
+{
+( -192 384 320 ) ( -192 384 272 ) ( -192 416 320 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -192 384 320 ) ( -168 384 296 ) ( -192 384 272 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -192 416 320 ) ( -192 416 272 ) ( -168 416 296 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -168 384 296 ) ( -168 416 296 ) ( -192 384 272 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -192 416 320 ) ( -168 416 296 ) ( -192 384 320 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+}
+// brush 12
+{
+( -24 384 296 ) ( -32 384 288 ) ( -24 416 296 ) Lukky/hand_painted_stone_light_blue -32 0 0 0.05 0.05
+( -24 384 296 ) ( -16 384 288 ) ( -32 384 288 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -16 416 288 ) ( -32 416 288 ) ( -16 384 288 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -24 416 296 ) ( -32 416 288 ) ( -16 416 288 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -24 416 296 ) ( -16 416 288 ) ( -24 384 296 ) Lukky/hand_painted_stone_light_blue -32 0 0 0.05 0.05
+}
+// brush 13
+{
+( 96 384 320 ) ( 96 384 272 ) ( 96 416 320 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 384 320 ) ( 120 384 296 ) ( 96 384 272 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 96 416 320 ) ( 96 416 272 ) ( 120 416 296 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 120 384 296 ) ( 120 416 296 ) ( 96 384 272 ) Lukky/hand_painted_stone_light_blue -48 0 0 0.05 0.05
+( 96 416 320 ) ( 120 416 296 ) ( 96 384 320 ) Lukky/hand_painted_stone_light_blue -48 0 0 0.05 0.05
+}
+// brush 14
+{
+( 0 384 272 ) ( 0 416 272 ) ( -48 384 320 ) Lukky/hand_painted_stone_light_blue -32 0 0 0.05 0.05
+( 0 384 320 ) ( 0 384 272 ) ( -48 384 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 0 384 384 ) ( -48 384 384 ) ( 0 416 384 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( 0 416 320 ) ( -48 416 320 ) ( 0 416 272 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 0 416 320 ) ( 0 416 272 ) ( 0 384 320 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 15
+{
+( 144 416 320 ) ( 144 384 320 ) ( 144 416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 384 -32 ) ( 144 384 -32 ) ( 288 384 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 288 416 160 ) ( 144 416 160 ) ( 288 384 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 384 384 ) ( 144 384 384 ) ( 288 416 384 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( 288 416 320 ) ( 144 416 320 ) ( 288 416 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 288 384 320 ) ( 288 416 320 ) ( 288 384 -32 ) Lukky/hand_painted_stone_light_blue -65 -64 0 0.05 0.05
+}
+}
+// entity 2
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "WindowWall"
+"_tb_id" "10"
+"_tb_linked_group_id" "{1ca017ed-f033-460b-a809-ccc8d81f6f18}"
+// brush 0
+{
+( 120 384 120 ) ( 112 384 112 ) ( 120 416 120 ) Lukky/hand_painted_stone_light_blue -48 0 0 0.05 0.05
+( 120 384 120 ) ( 128 384 112 ) ( 112 384 112 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 128 416 112 ) ( 112 416 112 ) ( 128 384 112 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( 120 416 120 ) ( 112 416 112 ) ( 128 416 112 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 120 416 120 ) ( 128 416 112 ) ( 120 384 120 ) Lukky/hand_painted_stone_light_blue -48 0 0 0.05 0.05
+}
+// brush 1
+{
+( 0 416 144 ) ( 0 384 144 ) ( 0 416 -208 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+( 96 384 -208 ) ( 0 384 -208 ) ( 96 384 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 416 0 ) ( 0 416 0 ) ( 96 384 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 384 160 ) ( 0 384 160 ) ( 96 416 160 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( 96 416 144 ) ( 0 416 144 ) ( 96 416 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 384 -208 ) ( 96 384 144 ) ( 96 416 -208 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+}
+// brush 2
+{
+( -144 416 144 ) ( -144 384 144 ) ( -144 416 -208 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+( -48 384 -208 ) ( -144 384 -208 ) ( -48 384 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 416 0 ) ( -144 416 0 ) ( -48 384 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 384 160 ) ( -144 384 160 ) ( -48 416 160 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( -48 416 144 ) ( -144 416 144 ) ( -48 416 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 384 -208 ) ( -48 384 144 ) ( -48 416 -208 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+}
+// brush 3
+{
+( -352 384 -208 ) ( -352 416 -208 ) ( -352 384 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 384 144 ) ( -192 384 144 ) ( -352 384 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 384 0 ) ( -192 384 0 ) ( -352 416 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 416 160 ) ( -192 416 160 ) ( -352 384 160 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( -352 416 -208 ) ( -192 416 -208 ) ( -352 416 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -192 384 -208 ) ( -192 384 144 ) ( -192 416 -208 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+}
+// brush 4
+{
+( -48 416 -208 ) ( -48 416 32 ) ( -48 384 -208 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+( -48 384 -208 ) ( -48 384 32 ) ( 0 384 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 0 416 0 ) ( -48 416 0 ) ( 0 384 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 416 32 ) ( 0 416 32 ) ( -48 384 32 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( 0 416 -208 ) ( 0 416 32 ) ( -48 416 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 0 384 -208 ) ( 0 384 32 ) ( 0 416 -208 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+}
+// brush 5
+{
+( -48 384 144 ) ( -48 384 96 ) ( -48 416 144 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+( -48 384 144 ) ( -24 384 120 ) ( -48 384 96 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 416 144 ) ( -48 416 96 ) ( -24 416 120 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -24 384 120 ) ( -24 416 120 ) ( -48 384 96 ) Lukky/hand_painted_stone_light_blue -32 0 0 0.05 0.05
+( -48 416 144 ) ( -24 416 120 ) ( -48 384 144 ) Lukky/hand_painted_stone_light_blue -32 0 0 0.05 0.05
+}
+// brush 6
+{
+( -192 416 -208 ) ( -192 416 32 ) ( -192 384 -208 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+( -192 384 -208 ) ( -192 384 32 ) ( -144 384 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -144 416 0 ) ( -192 416 0 ) ( -144 384 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -192 416 32 ) ( -144 416 32 ) ( -192 384 32 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -144 416 -208 ) ( -144 416 32 ) ( -192 416 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -144 384 -208 ) ( -144 384 32 ) ( -144 416 -208 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+}
+// brush 7
+{
+( 144 384 96 ) ( 144 416 96 ) ( 96 384 144 ) Lukky/hand_painted_stone_light_blue -48 0 0 0.05 0.05
+( 144 384 144 ) ( 144 384 96 ) ( 96 384 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 144 384 160 ) ( 96 384 160 ) ( 144 416 160 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( 144 416 144 ) ( 96 416 144 ) ( 144 416 96 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 144 416 144 ) ( 144 416 96 ) ( 144 384 144 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+}
+// brush 8
+{
+( -168 384 120 ) ( -176 384 112 ) ( -168 416 120 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -168 384 120 ) ( -160 384 112 ) ( -176 384 112 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -160 416 112 ) ( -176 416 112 ) ( -160 384 112 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -168 416 120 ) ( -176 416 112 ) ( -160 416 112 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -168 416 120 ) ( -160 416 112 ) ( -168 384 120 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+}
+// brush 9
+{
+( -144 384 96 ) ( -144 416 96 ) ( -192 384 144 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -144 384 144 ) ( -144 384 96 ) ( -192 384 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -144 384 160 ) ( -192 384 160 ) ( -144 416 160 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( -144 416 144 ) ( -192 416 144 ) ( -144 416 96 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -144 416 144 ) ( -144 416 96 ) ( -144 384 144 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+}
+// brush 10
+{
+( 96 416 -208 ) ( 96 416 32 ) ( 96 384 -208 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+( 96 384 -208 ) ( 96 384 32 ) ( 144 384 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 144 416 0 ) ( 96 416 0 ) ( 144 384 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 416 32 ) ( 144 416 32 ) ( 96 384 32 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( 144 416 -208 ) ( 144 416 32 ) ( 96 416 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 144 384 -208 ) ( 144 384 32 ) ( 144 416 -208 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+}
+// brush 11
+{
+( -192 384 144 ) ( -192 384 96 ) ( -192 416 144 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+( -192 384 144 ) ( -168 384 120 ) ( -192 384 96 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -192 416 144 ) ( -192 416 96 ) ( -168 416 120 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -168 384 120 ) ( -168 416 120 ) ( -192 384 96 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -192 416 144 ) ( -168 416 120 ) ( -192 384 144 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+}
+// brush 12
+{
+( -24 384 120 ) ( -32 384 112 ) ( -24 416 120 ) Lukky/hand_painted_stone_light_blue -32 0 0 0.05 0.05
+( -24 384 120 ) ( -16 384 112 ) ( -32 384 112 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -16 416 112 ) ( -32 416 112 ) ( -16 384 112 ) Lukky/hand_painted_stone_light_blue -16 0 0 0.05 0.05
+( -24 416 120 ) ( -32 416 112 ) ( -16 416 112 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -24 416 120 ) ( -16 416 112 ) ( -24 384 120 ) Lukky/hand_painted_stone_light_blue -32 0 0 0.05 0.05
+}
+// brush 13
+{
+( 96 384 144 ) ( 96 384 96 ) ( 96 416 144 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+( 96 384 144 ) ( 120 384 120 ) ( 96 384 96 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 416 144 ) ( 96 416 96 ) ( 120 416 120 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 120 384 120 ) ( 120 416 120 ) ( 96 384 96 ) Lukky/hand_painted_stone_light_blue -48 0 0 0.05 0.05
+( 96 416 144 ) ( 120 416 120 ) ( 96 384 144 ) Lukky/hand_painted_stone_light_blue -48 0 0 0.05 0.05
+}
+// brush 14
+{
+( 0 384 96 ) ( 0 416 96 ) ( -48 384 144 ) Lukky/hand_painted_stone_light_blue -32 0 0 0.05 0.05
+( 0 384 144 ) ( 0 384 96 ) ( -48 384 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 0 384 160 ) ( -48 384 160 ) ( 0 416 160 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( 0 416 144 ) ( -48 416 144 ) ( 0 416 96 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 0 416 144 ) ( 0 416 96 ) ( 0 384 144 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+}
+// brush 15
+{
+( 144 416 144 ) ( 144 384 144 ) ( 144 416 -208 ) Lukky/hand_painted_stone_light_blue 0 -96 0 0.05 0.05
+( 288 384 -208 ) ( 144 384 -208 ) ( 288 384 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 416 0 ) ( 144 416 0 ) ( 288 384 0 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 384 160 ) ( 144 384 160 ) ( 288 416 160 ) Lukky/hand_painted_stone_light_blue 64 -64 0 0.05 0.05
+( 288 416 144 ) ( 144 416 144 ) ( 288 416 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 384 144 ) ( 288 416 144 ) ( 288 384 -208 ) Lukky/hand_painted_stone_light_blue -65 0 0 0.05 0.05
+}
+}
+// entity 3
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "WindowWall"
+"_tb_id" "11"
+"_tb_linked_group_id" "{b30fcf51-f731-47de-87cf-5dd7cb5e555d}"
+// brush 0
+{
+( 120 -416 296 ) ( 112 -416 288 ) ( 120 -384 296 ) Lukky/hand_painted_stone_light_blue -48 -32 0 0.05 0.05
+( 120 -416 296 ) ( 128 -416 288 ) ( 112 -416 288 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 128 -384 288 ) ( 112 -384 288 ) ( 128 -416 288 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( 120 -384 296 ) ( 112 -384 288 ) ( 128 -384 288 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 120 -384 296 ) ( 128 -384 288 ) ( 120 -416 296 ) Lukky/hand_painted_stone_light_blue -48 -32 0 0.05 0.05
+}
+// brush 1
+{
+( 0 -384 320 ) ( 0 -416 320 ) ( 0 -384 -32 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+( 96 -416 -32 ) ( 0 -416 -32 ) ( 96 -416 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 96 -384 160 ) ( 0 -384 160 ) ( 96 -416 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 -416 384 ) ( 0 -416 384 ) ( 96 -384 384 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( 96 -384 320 ) ( 0 -384 320 ) ( 96 -384 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 96 -416 -32 ) ( 96 -416 320 ) ( 96 -384 -32 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+}
+// brush 2
+{
+( -144 -384 320 ) ( -144 -416 320 ) ( -144 -384 -32 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+( -48 -416 -32 ) ( -144 -416 -32 ) ( -48 -416 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -48 -384 160 ) ( -144 -384 160 ) ( -48 -416 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 -416 384 ) ( -144 -416 384 ) ( -48 -384 384 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( -48 -384 320 ) ( -144 -384 320 ) ( -48 -384 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -48 -416 -32 ) ( -48 -416 320 ) ( -48 -384 -32 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+}
+// brush 3
+{
+( -352 -416 -32 ) ( -352 -384 -32 ) ( -352 -416 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -352 -416 320 ) ( -192 -416 320 ) ( -352 -416 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -352 -416 160 ) ( -192 -416 160 ) ( -352 -384 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 -384 384 ) ( -192 -384 384 ) ( -352 -416 384 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( -352 -384 -32 ) ( -192 -384 -32 ) ( -352 -384 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -192 -416 -32 ) ( -192 -416 320 ) ( -192 -384 -32 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+}
+// brush 4
+{
+( -48 -384 -32 ) ( -48 -384 208 ) ( -48 -416 -32 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+( -48 -416 -32 ) ( -48 -416 208 ) ( 0 -416 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 0 -384 160 ) ( -48 -384 160 ) ( 0 -416 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 -384 208 ) ( 0 -384 208 ) ( -48 -416 208 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( 0 -384 -32 ) ( 0 -384 208 ) ( -48 -384 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 0 -416 -32 ) ( 0 -416 208 ) ( 0 -384 -32 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+}
+// brush 5
+{
+( -48 -416 320 ) ( -48 -416 272 ) ( -48 -384 320 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+( -48 -416 320 ) ( -24 -416 296 ) ( -48 -416 272 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -48 -384 320 ) ( -48 -384 272 ) ( -24 -384 296 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -24 -416 296 ) ( -24 -384 296 ) ( -48 -416 272 ) Lukky/hand_painted_stone_light_blue -32 -32 0 0.05 0.05
+( -48 -384 320 ) ( -24 -384 296 ) ( -48 -416 320 ) Lukky/hand_painted_stone_light_blue -32 -32 0 0.05 0.05
+}
+// brush 6
+{
+( -192 -384 -32 ) ( -192 -384 208 ) ( -192 -416 -32 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+( -192 -416 -32 ) ( -192 -416 208 ) ( -144 -416 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -144 -384 160 ) ( -192 -384 160 ) ( -144 -416 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -192 -384 208 ) ( -144 -384 208 ) ( -192 -416 208 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( -144 -384 -32 ) ( -144 -384 208 ) ( -192 -384 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -144 -416 -32 ) ( -144 -416 208 ) ( -144 -384 -32 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+}
+// brush 7
+{
+( 144 -416 272 ) ( 144 -384 272 ) ( 96 -416 320 ) Lukky/hand_painted_stone_light_blue -48 -32 0 0.05 0.05
+( 144 -416 320 ) ( 144 -416 272 ) ( 96 -416 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 144 -416 384 ) ( 96 -416 384 ) ( 144 -384 384 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( 144 -384 320 ) ( 96 -384 320 ) ( 144 -384 272 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 144 -384 320 ) ( 144 -384 272 ) ( 144 -416 320 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+}
+// brush 8
+{
+( -168 -416 296 ) ( -176 -416 288 ) ( -168 -384 296 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( -168 -416 296 ) ( -160 -416 288 ) ( -176 -416 288 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -160 -384 288 ) ( -176 -384 288 ) ( -160 -416 288 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( -168 -384 296 ) ( -176 -384 288 ) ( -160 -384 288 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -168 -384 296 ) ( -160 -384 288 ) ( -168 -416 296 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+}
+// brush 9
+{
+( -144 -416 272 ) ( -144 -384 272 ) ( -192 -416 320 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( -144 -416 320 ) ( -144 -416 272 ) ( -192 -416 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -144 -416 384 ) ( -192 -416 384 ) ( -144 -384 384 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( -144 -384 320 ) ( -192 -384 320 ) ( -144 -384 272 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -144 -384 320 ) ( -144 -384 272 ) ( -144 -416 320 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+}
+// brush 10
+{
+( 96 -384 -32 ) ( 96 -384 208 ) ( 96 -416 -32 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+( 96 -416 -32 ) ( 96 -416 208 ) ( 144 -416 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 144 -384 160 ) ( 96 -384 160 ) ( 144 -416 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 -384 208 ) ( 144 -384 208 ) ( 96 -416 208 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( 144 -384 -32 ) ( 144 -384 208 ) ( 96 -384 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 144 -416 -32 ) ( 144 -416 208 ) ( 144 -384 -32 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+}
+// brush 11
+{
+( -192 -416 320 ) ( -192 -416 272 ) ( -192 -384 320 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+( -192 -416 320 ) ( -168 -416 296 ) ( -192 -416 272 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -192 -384 320 ) ( -192 -384 272 ) ( -168 -384 296 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -168 -416 296 ) ( -168 -384 296 ) ( -192 -416 272 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( -192 -384 320 ) ( -168 -384 296 ) ( -192 -416 320 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+}
+// brush 12
+{
+( -24 -416 296 ) ( -32 -416 288 ) ( -24 -384 296 ) Lukky/hand_painted_stone_light_blue -32 -32 0 0.05 0.05
+( -24 -416 296 ) ( -16 -416 288 ) ( -32 -416 288 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -16 -384 288 ) ( -32 -384 288 ) ( -16 -416 288 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( -24 -384 296 ) ( -32 -384 288 ) ( -16 -384 288 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( -24 -384 296 ) ( -16 -384 288 ) ( -24 -416 296 ) Lukky/hand_painted_stone_light_blue -32 -32 0 0.05 0.05
+}
+// brush 13
+{
+( 96 -416 320 ) ( 96 -416 272 ) ( 96 -384 320 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+( 96 -416 320 ) ( 120 -416 296 ) ( 96 -416 272 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 96 -384 320 ) ( 96 -384 272 ) ( 120 -384 296 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 120 -416 296 ) ( 120 -384 296 ) ( 96 -416 272 ) Lukky/hand_painted_stone_light_blue -48 -32 0 0.05 0.05
+( 96 -384 320 ) ( 120 -384 296 ) ( 96 -416 320 ) Lukky/hand_painted_stone_light_blue -48 -32 0 0.05 0.05
+}
+// brush 14
+{
+( 0 -416 272 ) ( 0 -384 272 ) ( -48 -416 320 ) Lukky/hand_painted_stone_light_blue -32 -32 0 0.05 0.05
+( 0 -416 320 ) ( 0 -416 272 ) ( -48 -416 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 0 -416 384 ) ( -48 -416 384 ) ( 0 -384 384 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( 0 -384 320 ) ( -48 -384 320 ) ( 0 -384 272 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 0 -384 320 ) ( 0 -384 272 ) ( 0 -416 320 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+}
+// brush 15
+{
+( 144 -384 320 ) ( 144 -416 320 ) ( 144 -384 -32 ) Lukky/hand_painted_stone_light_blue 32 0 0 0.05 0.05
+( 288 -416 -32 ) ( 144 -416 -32 ) ( 288 -416 320 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 288 -384 160 ) ( 144 -384 160 ) ( 288 -416 160 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 -416 384 ) ( 144 -416 384 ) ( 288 -384 384 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( 288 -384 320 ) ( 144 -384 320 ) ( 288 -384 -32 ) Lukky/hand_painted_stone_light_blue 0 -64 0 0.05 0.05
+( 288 -416 320 ) ( 288 -384 320 ) ( 288 -416 -32 ) Lukky/hand_painted_stone_light_blue 63 -64 0 0.05 0.05
+}
+}
+// entity 4
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "WindowWall"
+"_tb_id" "12"
+"_tb_linked_group_id" "{1caa1e7c-c73c-45aa-a17c-5791ac2d8101}"
+// brush 0
+{
+( 120 -416 120 ) ( 112 -416 112 ) ( 120 -384 120 ) Lukky/hand_painted_stone_light_blue -48 -32 0 0.05 0.05
+( 120 -416 120 ) ( 128 -416 112 ) ( 112 -416 112 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 128 -384 112 ) ( 112 -384 112 ) ( 128 -416 112 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( 120 -384 120 ) ( 112 -384 112 ) ( 128 -384 112 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 120 -384 120 ) ( 128 -384 112 ) ( 120 -416 120 ) Lukky/hand_painted_stone_light_blue -48 -32 0 0.05 0.05
+}
+// brush 1
+{
+( 0 -384 144 ) ( 0 -416 144 ) ( 0 -384 -208 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+( 96 -416 -208 ) ( 0 -416 -208 ) ( 96 -416 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 -384 -16 ) ( 0 -384 -16 ) ( 96 -416 -16 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 -416 160 ) ( 0 -416 160 ) ( 96 -384 160 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( 96 -384 144 ) ( 0 -384 144 ) ( 96 -384 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 -416 -208 ) ( 96 -416 144 ) ( 96 -384 -208 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+}
+// brush 2
+{
+( -144 -384 144 ) ( -144 -416 144 ) ( -144 -384 -208 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+( -48 -416 -208 ) ( -144 -416 -208 ) ( -48 -416 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 -384 -16 ) ( -144 -384 -16 ) ( -48 -416 -16 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 -416 160 ) ( -144 -416 160 ) ( -48 -384 160 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( -48 -384 144 ) ( -144 -384 144 ) ( -48 -384 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 -416 -208 ) ( -48 -416 144 ) ( -48 -384 -208 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+}
+// brush 3
+{
+( -352 -416 -208 ) ( -352 -384 -208 ) ( -352 -416 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 -416 144 ) ( -192 -416 144 ) ( -352 -416 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 -416 -16 ) ( -192 -416 -16 ) ( -352 -384 -16 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -352 -384 160 ) ( -192 -384 160 ) ( -352 -416 160 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( -352 -384 -208 ) ( -192 -384 -208 ) ( -352 -384 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -192 -416 -208 ) ( -192 -416 144 ) ( -192 -384 -208 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+}
+// brush 4
+{
+( -48 -384 -208 ) ( -48 -384 32 ) ( -48 -416 -208 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+( -48 -416 -208 ) ( -48 -416 32 ) ( 0 -416 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 0 -384 -16 ) ( -48 -384 -16 ) ( 0 -416 -16 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 -384 32 ) ( 0 -384 32 ) ( -48 -416 32 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( 0 -384 -208 ) ( 0 -384 32 ) ( -48 -384 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 0 -416 -208 ) ( 0 -416 32 ) ( 0 -384 -208 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+}
+// brush 5
+{
+( -48 -416 144 ) ( -48 -416 96 ) ( -48 -384 144 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+( -48 -416 144 ) ( -24 -416 120 ) ( -48 -416 96 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -48 -384 144 ) ( -48 -384 96 ) ( -24 -384 120 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -24 -416 120 ) ( -24 -384 120 ) ( -48 -416 96 ) Lukky/hand_painted_stone_light_blue -32 -32 0 0.05 0.05
+( -48 -384 144 ) ( -24 -384 120 ) ( -48 -416 144 ) Lukky/hand_painted_stone_light_blue -32 -32 0 0.05 0.05
+}
+// brush 6
+{
+( -192 -384 -208 ) ( -192 -384 32 ) ( -192 -416 -208 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+( -192 -416 -208 ) ( -192 -416 32 ) ( -144 -416 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -144 -384 -16 ) ( -192 -384 -16 ) ( -144 -416 -16 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -192 -384 32 ) ( -144 -384 32 ) ( -192 -416 32 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( -144 -384 -208 ) ( -144 -384 32 ) ( -192 -384 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -144 -416 -208 ) ( -144 -416 32 ) ( -144 -384 -208 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+}
+// brush 7
+{
+( 144 -416 96 ) ( 144 -384 96 ) ( 96 -416 144 ) Lukky/hand_painted_stone_light_blue -48 -32 0 0.05 0.05
+( 144 -416 144 ) ( 144 -416 96 ) ( 96 -416 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 144 -416 160 ) ( 96 -416 160 ) ( 144 -384 160 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( 144 -384 144 ) ( 96 -384 144 ) ( 144 -384 96 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 144 -384 144 ) ( 144 -384 96 ) ( 144 -416 144 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+}
+// brush 8
+{
+( -168 -416 120 ) ( -176 -416 112 ) ( -168 -384 120 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( -168 -416 120 ) ( -160 -416 112 ) ( -176 -416 112 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -160 -384 112 ) ( -176 -384 112 ) ( -160 -416 112 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( -168 -384 120 ) ( -176 -384 112 ) ( -160 -384 112 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -168 -384 120 ) ( -160 -384 112 ) ( -168 -416 120 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+}
+// brush 9
+{
+( -144 -416 96 ) ( -144 -384 96 ) ( -192 -416 144 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( -144 -416 144 ) ( -144 -416 96 ) ( -192 -416 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -144 -416 160 ) ( -192 -416 160 ) ( -144 -384 160 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( -144 -384 144 ) ( -192 -384 144 ) ( -144 -384 96 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -144 -384 144 ) ( -144 -384 96 ) ( -144 -416 144 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+}
+// brush 10
+{
+( 96 -384 -208 ) ( 96 -384 32 ) ( 96 -416 -208 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+( 96 -416 -208 ) ( 96 -416 32 ) ( 144 -416 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 144 -384 -16 ) ( 96 -384 -16 ) ( 144 -416 -16 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 -384 32 ) ( 144 -384 32 ) ( 96 -416 32 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( 144 -384 -208 ) ( 144 -384 32 ) ( 96 -384 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 144 -416 -208 ) ( 144 -416 32 ) ( 144 -384 -208 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+}
+// brush 11
+{
+( -192 -416 144 ) ( -192 -416 96 ) ( -192 -384 144 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+( -192 -416 144 ) ( -168 -416 120 ) ( -192 -416 96 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -192 -384 144 ) ( -192 -384 96 ) ( -168 -384 120 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -168 -416 120 ) ( -168 -384 120 ) ( -192 -416 96 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( -192 -384 144 ) ( -168 -384 120 ) ( -192 -416 144 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+}
+// brush 12
+{
+( -24 -416 120 ) ( -32 -416 112 ) ( -24 -384 120 ) Lukky/hand_painted_stone_light_blue -32 -32 0 0.05 0.05
+( -24 -416 120 ) ( -16 -416 112 ) ( -32 -416 112 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -16 -384 112 ) ( -32 -384 112 ) ( -16 -416 112 ) Lukky/hand_painted_stone_light_blue -16 -32 0 0.05 0.05
+( -24 -384 120 ) ( -32 -384 112 ) ( -16 -384 112 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( -24 -384 120 ) ( -16 -384 112 ) ( -24 -416 120 ) Lukky/hand_painted_stone_light_blue -32 -32 0 0.05 0.05
+}
+// brush 13
+{
+( 96 -416 144 ) ( 96 -416 96 ) ( 96 -384 144 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+( 96 -416 144 ) ( 120 -416 120 ) ( 96 -416 96 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 96 -384 144 ) ( 96 -384 96 ) ( 120 -384 120 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 120 -416 120 ) ( 120 -384 120 ) ( 96 -416 96 ) Lukky/hand_painted_stone_light_blue -48 -32 0 0.05 0.05
+( 96 -384 144 ) ( 120 -384 120 ) ( 96 -416 144 ) Lukky/hand_painted_stone_light_blue -48 -32 0 0.05 0.05
+}
+// brush 14
+{
+( 0 -416 96 ) ( 0 -384 96 ) ( -48 -416 144 ) Lukky/hand_painted_stone_light_blue -32 -32 0 0.05 0.05
+( 0 -416 144 ) ( 0 -416 96 ) ( -48 -416 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 0 -416 160 ) ( -48 -416 160 ) ( 0 -384 160 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( 0 -384 144 ) ( -48 -384 144 ) ( 0 -384 96 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 0 -384 144 ) ( 0 -384 96 ) ( 0 -416 144 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+}
+// brush 15
+{
+( 144 -384 144 ) ( 144 -416 144 ) ( 144 -384 -208 ) Lukky/hand_painted_stone_light_blue 32 -96 0 0.05 0.05
+( 288 -416 -208 ) ( 144 -416 -208 ) ( 288 -416 144 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 -384 -16 ) ( 144 -384 -16 ) ( 288 -416 -16 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 -416 160 ) ( 144 -416 160 ) ( 288 -384 160 ) Lukky/hand_painted_stone_light_blue -64 64 0 0.05 0.05
+( 288 -384 144 ) ( 144 -384 144 ) ( 288 -384 -208 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 -416 144 ) ( 288 -384 144 ) ( 288 -416 -208 ) Lukky/hand_painted_stone_light_blue 63 0 0 0.05 0.05
+}
+}
+// entity 5
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Tower"
+"_tb_id" "13"
+"_tb_linked_group_id" "{f53d2d67-e52b-4041-8e69-49f563fdbd96}"
+// brush 0
+{
+( -512 384 537.4117647058825 ) ( -512 368 537.4117647058825 ) ( -512 384 153.41176470588238 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -352 368 537.4117647058825 ) ( -352 368 153.41176470588238 ) ( -512 368 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -512 384 176 ) ( -512 368 176 ) ( -352 384 176 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -352 384 560 ) ( -352 368 560 ) ( -512 384 560 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -352 384 537.4117647058825 ) ( -512 384 537.4117647058825 ) ( -352 384 153.41176470588238 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -352 384 153.41176470588238 ) ( -352 368 153.41176470588238 ) ( -352 384 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+}
+// brush 1
+{
+( -512 208 153.41176470588238 ) ( -512 224 153.41176470588238 ) ( -512 208 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -352 208 153.41176470588238 ) ( -512 208 153.41176470588238 ) ( -352 208 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -352 208 176 ) ( -352 224 176 ) ( -512 208 176 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -512 208 560 ) ( -512 224 560 ) ( -352 208 560 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -512 224 153.41176470588238 ) ( -352 224 153.41176470588238 ) ( -512 224 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -352 208 537.4117647058825 ) ( -352 224 537.4117647058825 ) ( -352 208 153.41176470588238 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+}
+// brush 2
+{
+( -528 208 153.41176470588238 ) ( -528 384 153.41176470588238 ) ( -528 208 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -528 208 537.4117647058825 ) ( -512 208 537.4117647058825 ) ( -528 208 153.41176470588238 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -528 208 176 ) ( -512 208 176 ) ( -528 384 176 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -528 384 560 ) ( -512 384 560 ) ( -528 208 560 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -528 384 153.41176470588238 ) ( -512 384 153.41176470588238 ) ( -528 384 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -512 208 153.41176470588238 ) ( -512 208 537.4117647058825 ) ( -512 384 153.41176470588238 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+}
+// brush 3
+{
+( -512 224 537.4117647058825 ) ( -512 224 514.823529411765 ) ( -512 368 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 -13.33374 0 0.1 0.1
+( -368 224 537.4117647058825 ) ( -368 224 514.823529411765 ) ( -528 224 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 -13.33374 0 0.1 0.1
+( -368 368 537.4117647058825 ) ( -528 368 537.4117647058825 ) ( -368 224 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -368 368 548.7058823529413 ) ( -368 224 548.7058823529413 ) ( -528 368 548.7058823529413 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -528 336 537.4117647058825 ) ( -528 336 514.823529411765 ) ( -368 336 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 -13.33374 0 0.1 0.1
+( -368 368 537.4117647058825 ) ( -368 368 514.823529411765 ) ( -368 224 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 -13.33374 0 0.1 0.1
+}
+// brush 4
+{
+( -368 384 356.7058823529412 ) ( -368 208 356.7058823529412 ) ( -368 384 -27.294117647058908 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -352 224 -27.294117647058908 ) ( -368 224 -27.294117647058908 ) ( -352 224 356.7058823529412 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -352 384 176 ) ( -368 384 176 ) ( -352 208 176 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -352 208 311.52941176470586 ) ( -368 208 311.52941176470586 ) ( -352 384 311.52941176470586 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -352 256 356.7058823529412 ) ( -368 256 356.7058823529412 ) ( -352 256 -27.294117647058908 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -352 208 356.7058823529412 ) ( -352 384 356.7058823529412 ) ( -352 208 -27.294117647058908 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+}
+// brush 5
+{
+( -368 512 356.7058823529412 ) ( -368 336 356.7058823529412 ) ( -368 512 -27.294117647058908 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -352 336 -27.294117647058908 ) ( -368 336 -27.294117647058908 ) ( -352 336 356.7058823529412 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -352 512 176 ) ( -368 512 176 ) ( -352 336 176 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -352 336 311.52941176470586 ) ( -368 336 311.52941176470586 ) ( -352 512 311.52941176470586 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -352 368 356.7058823529412 ) ( -368 368 356.7058823529412 ) ( -352 368 -27.294117647058908 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -352 336 356.7058823529412 ) ( -352 512 356.7058823529412 ) ( -352 336 -27.294117647058908 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+}
+// brush 6
+{
+( -512 224 176 ) ( -512 225 176 ) ( -512 224 177.41176470588238 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -512 224 176 ) ( -512 224 177.41176470588238 ) ( -511 224 176 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -512 224 176 ) ( -511 224 176 ) ( -512 225 176 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -480 256 187.2941176470588 ) ( -480 257 187.2941176470588 ) ( -479 256 187.2941176470588 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -480 256 198.58823529411774 ) ( -479 256 198.58823529411774 ) ( -480 256 200 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -480 256 198.58823529411774 ) ( -480 256 200 ) ( -480 257 198.58823529411774 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+}
+// brush 7
+{
+( -368 384 537.4117647058825 ) ( -368 208 537.4117647058825 ) ( -368 384 153.41176470588238 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -352 224 153.41176470588238 ) ( -368 224 153.41176470588238 ) ( -352 224 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -352 384 288.9411764705883 ) ( -368 384 288.9411764705883 ) ( -352 208 288.9411764705883 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -352 208 560 ) ( -368 208 560 ) ( -352 384 560 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -352 368 537.4117647058825 ) ( -368 368 537.4117647058825 ) ( -352 368 153.41176470588238 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -352 208 537.4117647058825 ) ( -352 384 537.4117647058825 ) ( -352 208 153.41176470588238 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+}
+}
+// entity 6
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Stair"
+"_tb_id" "5"
+"_tb_linked_group_id" "{fbf7270e-5003-41a7-a6b7-40da284bafff}"
+"_tb_group" "13"
+// brush 0
+{
+( -512 368 492.2352941176473 ) ( -512 272 424.4705882352945 ) ( -512 272 401.8823529411766 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -512 256 424.4705882352945 ) ( -480 256 424.4705882352945 ) ( -480 256 401.8823529411766 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -480 272 424.4705882352945 ) ( -512 272 424.4705882352945 ) ( -512 368 492.2352941176473 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -480 272 401.8823529411766 ) ( -480 368 401.8823529411766 ) ( -512 368 401.8823529411766 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -480 336 401.8823529411766 ) ( -480 336 492.2352941176473 ) ( -512 336 492.2352941176473 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -480 272 424.4705882352945 ) ( -480 368 492.2352941176473 ) ( -480 368 401.8823529411766 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+}
+// brush 1
+{
+( -512 336 401.8823529411766 ) ( -512 337 401.8823529411766 ) ( -512 336 403.294117647059 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -512 336 401.8823529411766 ) ( -512 336 403.294117647059 ) ( -511 336 401.8823529411766 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -512 336 401.8823529411766 ) ( -511 336 401.8823529411766 ) ( -512 337 401.8823529411766 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -480 368 469.6470588235296 ) ( -480 369 469.6470588235296 ) ( -479 368 469.6470588235296 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -480 368 424.4705882352945 ) ( -479 368 424.4705882352945 ) ( -480 368 425.8823529411766 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -480 368 424.4705882352945 ) ( -480 368 425.8823529411766 ) ( -480 369 424.4705882352945 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+}
+}
+// entity 7
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Stair"
+"_tb_id" "1"
+"_tb_linked_group_id" "{d8a16e44-1bf6-4536-a614-c4eee1d66c6a}"
+"_tb_group" "13"
+// brush 0
+{
+( -512 368 266.3529411764706 ) ( -512 272 198.58823529411774 ) ( -512 272 176 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -512 256 198.58823529411774 ) ( -480 256 198.58823529411774 ) ( -480 256 176 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -480 272 198.58823529411774 ) ( -512 272 198.58823529411774 ) ( -512 368 266.3529411764706 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -480 272 176 ) ( -480 368 176 ) ( -512 368 176 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -480 336 176 ) ( -480 336 266.3529411764706 ) ( -512 336 266.3529411764706 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -480 272 198.58823529411774 ) ( -480 368 266.3529411764706 ) ( -480 368 176 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+}
+// brush 1
+{
+( -512 336 176 ) ( -512 337 176 ) ( -512 336 177.41176470588238 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -512 336 176 ) ( -512 336 177.41176470588238 ) ( -511 336 176 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -512 336 176 ) ( -511 336 176 ) ( -512 337 176 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -480 368 243.76470588235298 ) ( -480 369 243.76470588235298 ) ( -479 368 243.76470588235298 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -480 368 198.58823529411774 ) ( -479 368 198.58823529411774 ) ( -480 368 200 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -480 368 198.58823529411774 ) ( -480 368 200 ) ( -480 369 198.58823529411774 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+}
+}
+// entity 8
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Stair"
+"_tb_id" "2"
+"_tb_linked_group_id" "{1809af84-e54c-4cb8-9434-8015c6f566fb}"
+"_tb_group" "13"
+// brush 0
+{
+( -480 368 255.05882352941185 ) ( -480 336 255.05882352941185 ) ( -480 336 232.47058823529417 ) Lukky/hand_painted_fish_bricks -64 -13.333496 0 0.1 0.1
+( -464 336 255.05882352941185 ) ( -464 368 255.05882352941185 ) ( -368 368 322.82352941176475 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -464 336 255.05882352941185 ) ( -368 336 322.82352941176475 ) ( -368 336 232.47058823529417 ) Lukky/hand_painted_fish_bricks -64 -13.333557 0 0.1 0.1
+( -464 336 232.47058823529417 ) ( -368 336 232.47058823529417 ) ( -368 368 232.47058823529417 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -368 368 322.82352941176475 ) ( -464 368 255.05882352941185 ) ( -464 368 232.47058823529417 ) Lukky/hand_painted_fish_bricks -64 -13.333557 0 0.1 0.1
+( -400 336 232.47058823529417 ) ( -400 336 322.82352941176475 ) ( -400 368 322.82352941176475 ) Lukky/hand_painted_fish_bricks -64 -13.333557 0 0.1 0.1
+}
+// brush 1
+{
+( -400 368 232.47058823529417 ) ( -400 368 233.88235294117655 ) ( -400 367 232.47058823529417 ) Lukky/hand_painted_fish_bricks -64 -13.333557 0 0.1 0.1
+( -368 336 255.05882352941185 ) ( -368 336 256.47058823529414 ) ( -367 336 255.05882352941185 ) Lukky/hand_painted_fish_bricks -64 -13.333557 0 0.1 0.1
+( -400 368 232.47058823529417 ) ( -400 367 232.47058823529417 ) ( -399 368 232.47058823529417 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -368 336 300.2352941176472 ) ( -367 336 300.2352941176472 ) ( -368 335 300.2352941176472 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -400 368 232.47058823529417 ) ( -399 368 232.47058823529417 ) ( -400 368 233.88235294117655 ) Lukky/hand_painted_fish_bricks -64 -13.333557 0 0.1 0.1
+( -368 336 255.05882352941185 ) ( -368 335 255.05882352941185 ) ( -368 336 256.47058823529414 ) Lukky/hand_painted_fish_bricks -64 -13.333557 0 0.1 0.1
+}
+}
+// entity 9
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Stair"
+"_tb_id" "6"
+"_tb_linked_group_id" "{2ed7540f-48cf-4365-b3f2-1b5932a05ea1}"
+"_tb_group" "13"
+// brush 0
+{
+( -480 368 469.6470588235296 ) ( -480 336 469.6470588235296 ) ( -480 336 458.3529411764706 ) Lukky/hand_painted_fish_bricks -64 -13.33374 0 0.1 0.1
+( -480 368 469.6470588235296 ) ( -400 368 526.117647058824 ) ( -400 336 526.117647058824 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -480 336 469.6470588235296 ) ( -400 336 526.117647058824 ) ( -400 336 458.3529411764706 ) Lukky/hand_painted_fish_bricks -64 -13.33374 0 0.1 0.1
+( -400 336 458.3529411764706 ) ( -400 368 458.3529411764706 ) ( -480 368 458.3529411764706 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -400 368 458.3529411764706 ) ( -400 368 526.117647058824 ) ( -480 368 469.6470588235296 ) Lukky/hand_painted_fish_bricks -64 -13.33374 0 0.1 0.1
+( -400 336 526.117647058824 ) ( -400 368 526.117647058824 ) ( -400 368 458.3529411764706 ) Lukky/hand_painted_fish_bricks -64 -13.33374 0 0.1 0.1
+}
+// brush 1
+{
+( -400 368 458.3529411764706 ) ( -400 368 459.76470588235304 ) ( -400 367 458.3529411764706 ) Lukky/hand_painted_fish_bricks -64 -13.33374 0 0.1 0.1
+( -368 336 480.9411764705885 ) ( -368 336 482.3529411764707 ) ( -367 336 480.9411764705885 ) Lukky/hand_painted_fish_bricks -64 -13.33374 0 0.1 0.1
+( -400 368 458.3529411764706 ) ( -400 367 458.3529411764706 ) ( -399 368 458.3529411764706 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -368 336 537.4117647058825 ) ( -367 336 537.4117647058825 ) ( -368 335 537.4117647058825 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -400 368 458.3529411764706 ) ( -399 368 458.3529411764706 ) ( -400 368 459.76470588235304 ) Lukky/hand_painted_fish_bricks -64 -13.33374 0 0.1 0.1
+( -368 336 480.9411764705885 ) ( -368 335 480.9411764705885 ) ( -368 336 482.3529411764707 ) Lukky/hand_painted_fish_bricks -64 -13.33374 0 0.1 0.1
+}
+}
+// entity 10
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Stair"
+"_tb_id" "3"
+"_tb_linked_group_id" "{109bf510-245d-46cb-bac6-ae3a54856486}"
+"_tb_group" "13"
+// brush 0
+{
+( -400 320 311.52941176470586 ) ( -400 224 379.294117647059 ) ( -400 224 288.9411764705883 ) Lukky/hand_painted_fish_bricks -64 -13.333557 0 0.1 0.1
+( -400 256 288.9411764705883 ) ( -400 256 379.294117647059 ) ( -368 256 379.294117647059 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -400 320 288.9411764705883 ) ( -400 224 288.9411764705883 ) ( -368 224 288.9411764705883 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -400 320 311.52941176470586 ) ( -368 320 311.52941176470586 ) ( -368 224 379.294117647059 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -368 336 311.52941176470586 ) ( -400 336 311.52941176470586 ) ( -400 336 288.9411764705883 ) Lukky/hand_painted_fish_bricks -64 -13.333557 0 0.1 0.1
+( -368 224 379.294117647059 ) ( -368 320 311.52941176470586 ) ( -368 320 288.9411764705883 ) Lukky/hand_painted_fish_bricks -64 -13.333557 0 0.1 0.1
+}
+// brush 1
+{
+( -400 224 311.52941176470586 ) ( -400 224 312.9411764705883 ) ( -400 223 311.52941176470586 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -400 224 311.52941176470586 ) ( -401 224 311.52941176470586 ) ( -400 224 312.9411764705883 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -368 256 288.9411764705883 ) ( -369 256 288.9411764705883 ) ( -368 255 288.9411764705883 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -400 224 356.7058823529412 ) ( -400 223 356.7058823529412 ) ( -401 224 356.7058823529412 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -368 256 288.9411764705883 ) ( -368 256 290.3529411764705 ) ( -369 256 288.9411764705883 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -368 256 288.9411764705883 ) ( -368 255 288.9411764705883 ) ( -368 256 290.3529411764705 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+}
+}
+// entity 11
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Stair"
+"_tb_id" "4"
+"_tb_linked_group_id" "{2bd638b1-6c13-46aa-8eb6-ac207e666d4d}"
+"_tb_group" "13"
+// brush 0
+{
+( -480 256 345.41176470588243 ) ( -480 256 435.76470588235304 ) ( -480 224 435.76470588235304 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -512 224 435.76470588235304 ) ( -416 224 368 ) ( -416 224 345.41176470588243 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -416 256 345.41176470588243 ) ( -512 256 345.41176470588243 ) ( -512 224 345.41176470588243 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -416 256 368 ) ( -512 256 435.76470588235304 ) ( -512 256 345.41176470588243 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -416 256 368 ) ( -416 224 368 ) ( -512 224 435.76470588235304 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -400 224 368 ) ( -400 256 368 ) ( -400 256 345.41176470588243 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+}
+// brush 1
+{
+( -512 256 368 ) ( -512 257 368 ) ( -512 256 369.41176470588255 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -480 224 345.41176470588243 ) ( -481 224 345.41176470588243 ) ( -480 224 346.82352941176487 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -480 224 345.41176470588243 ) ( -480 225 345.41176470588243 ) ( -481 224 345.41176470588243 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -512 256 413.17647058823536 ) ( -513 256 413.17647058823536 ) ( -512 257 413.17647058823536 ) Lukky/hand_painted_fish_bricks -64 64 0 0.1 0.1
+( -512 256 368 ) ( -512 256 369.41176470588255 ) ( -513 256 368 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+( -480 224 345.41176470588243 ) ( -480 224 346.82352941176487 ) ( -480 225 345.41176470588243 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
+}
+}
+// entity 12
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Unnamed"
+"_tb_id" "16"
+"_tb_linked_group_id" "{123f32e6-7853-4574-b6e3-58e7e0bd93e9}"
+// brush 0
+{
+( 288 -312 312.5333333333333 ) ( 288 -322.66666666666663 289.7777777777779 ) ( 288 -296 304 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 -312 312.5333333333333 ) ( 320 -322.66666666666663 289.7777777777779 ) ( 288 -312 312.5333333333333 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 -322.66666666666663 289.7777777777779 ) ( 320 -296 304 ) ( 288 -322.66666666666663 289.7777777777779 ) Lukky/hand_painted_stone_light_blue -88 -73.600006 0 0.05 0.05
+( 288 -312 312.5333333333333 ) ( 288 -296 304 ) ( 320 -312 312.5333333333333 ) Lukky/hand_painted_stone_light_blue -88 -73.600006 0 0.05 0.05
+( 320 -312 312.5333333333333 ) ( 320 -296 304 ) ( 320 -322.66666666666663 289.7777777777779 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 1
+{
+( 288 256 384 ) ( 288 256 261.33333333333337 ) ( 288 278.50000000000006 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 256 384 ) ( 320 256 261.33333333333337 ) ( 288 256 384 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 288 256 384 ) ( 288 278.50000000000006 384 ) ( 320 256 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 278.50000000000006 384 ) ( 288 296 346.6666666666668 ) ( 320 278.50000000000006 384 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 288 256 261.33333333333337 ) ( 320 256 261.33333333333337 ) ( 288 296 346.6666666666668 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 278.50000000000006 384 ) ( 320 296 346.6666666666668 ) ( 320 256 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 2
+{
+( 288 336 -32 ) ( 288 336 176 ) ( 288 256 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 256 -32 ) ( 288 256 176 ) ( 320 256 -32 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 288 336 -32 ) ( 288 256 -32 ) ( 320 336 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 336 176 ) ( 320 256 176 ) ( 288 336 176 ) Lukky/hand_painted_stone_light_blue -88 -73.600006 0 0.05 0.05
+( 320 336 -32 ) ( 320 336 176 ) ( 288 336 -32 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 256 -32 ) ( 320 256 176 ) ( 320 336 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 3
+{
+( 288 336 384 ) ( 288 278.50000000000006 384 ) ( 288 336 261.33333333333314 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 336 261.33333333333314 ) ( 288 278.50000000000006 384 ) ( 320 336 261.33333333333314 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 336 384 ) ( 320 278.50000000000006 384 ) ( 288 336 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 336 384 ) ( 288 336 261.33333333333314 ) ( 320 336 384 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 336 384 ) ( 320 336 261.33333333333314 ) ( 320 278.50000000000006 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 4
+{
+( 288 -296 346.66666666666674 ) ( 288 -312 312.5333333333333 ) ( 288 -269.3333333333333 289.7777777777778 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 -296 346.66666666666674 ) ( 320 -312 312.5333333333333 ) ( 288 -296 346.66666666666674 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 -312 312.5333333333333 ) ( 320 -269.3333333333333 289.7777777777778 ) ( 288 -312 312.5333333333333 ) Lukky/hand_painted_stone_light_blue -88 -73.600006 0 0.05 0.05
+( 288 -296 346.66666666666674 ) ( 288 -269.3333333333333 289.7777777777778 ) ( 320 -296 346.66666666666674 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 -296 346.66666666666674 ) ( 320 -269.3333333333333 289.7777777777778 ) ( 320 -312 312.5333333333333 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 5
+{
+( 288 -256 -32 ) ( 288 -256 176 ) ( 288 -336 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 -336 -32 ) ( 288 -336 176 ) ( 320 -336 -32 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 288 -256 -32 ) ( 288 -336 -32 ) ( 320 -256 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 -256 176 ) ( 320 -336 176 ) ( 288 -256 176 ) Lukky/hand_painted_stone_light_blue -88 -73.600006 0 0.05 0.05
+( 320 -256 -32 ) ( 320 -256 176 ) ( 288 -256 -32 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 -336 -32 ) ( 320 -336 176 ) ( 320 -256 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 6
+{
+( 288 256 384 ) ( 288 -256 384 ) ( 288 256 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 -256 -32 ) ( 288 -256 -32 ) ( 320 -256 384 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 288 256 -32 ) ( 288 -256 -32 ) ( 320 256 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 256 384 ) ( 320 -256 384 ) ( 288 256 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 256 384 ) ( 288 256 -32 ) ( 320 256 384 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 256 -32 ) ( 320 -256 -32 ) ( 320 256 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 7
+{
+( 288 432 384 ) ( 288 336 384 ) ( 288 432 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 336 -32 ) ( 288 336 -32 ) ( 320 336 384 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 288 432 -32 ) ( 288 336 -32 ) ( 320 432 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 432 384 ) ( 320 336 384 ) ( 288 432 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 432 -32 ) ( 320 432 -32 ) ( 288 432 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 432 -32 ) ( 320 336 -32 ) ( 320 432 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 8
+{
+( 288 -336 384 ) ( 288 -336 261.3333333333333 ) ( 288 -313.4999999999999 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 -336 384 ) ( 320 -336 261.3333333333333 ) ( 288 -336 384 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 288 -336 384 ) ( 288 -313.4999999999999 384 ) ( 320 -336 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 -336 261.3333333333333 ) ( 320 -336 261.3333333333333 ) ( 288 -296 346.66666666666674 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 288 -313.4999999999999 384 ) ( 288 -296 346.66666666666674 ) ( 320 -313.4999999999999 384 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 -313.4999999999999 384 ) ( 320 -296 346.66666666666674 ) ( 320 -336 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 9
+{
+( 288 296 346.6666666666668 ) ( 288 280 312.53333333333336 ) ( 288 322.6666666666665 289.77777777777794 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 296 346.6666666666668 ) ( 320 280 312.53333333333336 ) ( 288 296 346.6666666666668 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 280 312.53333333333336 ) ( 320 322.6666666666665 289.77777777777794 ) ( 288 280 312.53333333333336 ) Lukky/hand_painted_stone_light_blue -88 124.79999 0 0.05 0.05
+( 288 296 346.6666666666668 ) ( 288 322.6666666666665 289.77777777777794 ) ( 320 296 346.6666666666668 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 296 346.6666666666668 ) ( 320 322.6666666666665 289.77777777777794 ) ( 320 280 312.53333333333336 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 10
+{
+( 288 280 312.53333333333336 ) ( 288 269.3333333333333 289.7777777777778 ) ( 288 296 304 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 280 312.53333333333336 ) ( 320 269.3333333333333 289.7777777777778 ) ( 288 280 312.53333333333336 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 269.3333333333333 289.7777777777778 ) ( 320 296 304 ) ( 288 269.3333333333333 289.7777777777778 ) Lukky/hand_painted_stone_light_blue -88 124.80002 0 0.05 0.05
+( 288 280 312.53333333333336 ) ( 288 296 304 ) ( 320 280 312.53333333333336 ) Lukky/hand_painted_stone_light_blue -88 124.79999 0 0.05 0.05
+( 320 280 312.53333333333336 ) ( 320 296 304 ) ( 320 269.3333333333333 289.7777777777778 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 11
+{
+( 288 -416 -32 ) ( 288 -336 -32 ) ( 288 -416 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 -416 384 ) ( 320 -416 384 ) ( 288 -416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 320 -416 -32 ) ( 320 -336 -32 ) ( 288 -416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 -416 384 ) ( 288 -336 384 ) ( 320 -416 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 -336 384 ) ( 288 -336 -32 ) ( 320 -336 384 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 -416 384 ) ( 320 -336 384 ) ( 320 -416 -32 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+// brush 12
+{
+( 288 -256 384 ) ( 288 -313.4999999999999 384 ) ( 288 -256 261.33333333333337 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 -256 261.33333333333337 ) ( 288 -313.4999999999999 384 ) ( 320 -256 261.33333333333337 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 -256 384 ) ( 320 -313.4999999999999 384 ) ( 288 -256 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+( 288 -256 384 ) ( 288 -256 261.33333333333337 ) ( 320 -256 384 ) Lukky/hand_painted_stone_light_blue -88 -26 0 0.05 0.05
+( 320 -256 384 ) ( 320 -256 261.33333333333337 ) ( 320 -313.4999999999999 384 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05
+}
+}

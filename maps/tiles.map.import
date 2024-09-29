@@ -1,0 +1,14 @@
+[remap]
+
+importer="qodot.map"
+type="Resource"
+uid="uid://doe36yrsqw5gp"
+path="res://.godot/imported/tiles.map-0c2ca392173ceb28b10c738a649c73a6.tres"
+
+[deps]
+
+source_file="res://maps/tiles.map"
+dest_files=["res://.godot/imported/tiles.map-0c2ca392173ceb28b10c738a649c73a6.tres"]
+
+[params]
+

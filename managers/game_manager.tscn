@@ -12,7 +12,6 @@ process_mode = 3
 script = ExtResource("1_guw7a")
 menu_manager = NodePath("Menus")
 levels = Array[String](["mainlevel"])
-start_immediately = false
 
 [node name="Menus" type="Control" parent="." node_paths=PackedStringArray("main_menu", "pause_menu", "dead_menu")]
 z_index = 5

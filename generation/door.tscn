@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://4ha2io6yj0lw"]
+
+[ext_resource type="Script" path="res://generation/door.gd" id="1_h5to0"]
+[ext_resource type="Material" uid="uid://c4kthlx651mnv" path="res://materials/grey_checker.tres" id="2_mbb1b"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_dddmh"]
+size = Vector3(2, 1, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jrsgx"]
+albedo_color = Color(0, 1, 0, 1)
+
+[node name="Door" type="Node3D"]
+transform = Transform3D(1, 0, -1.74846e-07, 0, 1, 0, 1.74846e-07, 0, 1, -1.04907e-06, 0, 4)
+script = ExtResource("1_h5to0")
+
+[node name="DoorGizmo" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 8.74228e-08, 0, 3.82137e-15, 4.37114e-08, 1, 8.74228e-08, 1, -4.37114e-08, 0, -0.3, 0.5)
+mesh = SubResource("PrismMesh_dddmh")
+surface_material_override/0 = SubResource("StandardMaterial3D_jrsgx")
+
+[node name="ClosedDoor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.99384e-07, 1.75, -0.25)
+visible = false
+size = Vector3(2, 3.5, 0.5)
+material = ExtResource("2_mbb1b")

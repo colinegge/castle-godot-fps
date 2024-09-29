@@ -1,0 +1,73 @@
+[gd_scene load_steps=4 format=3 uid="uid://ht1skxdcyj21"]
+
+[ext_resource type="Script" path="res://generation/room.gd" id="1_62456"]
+[ext_resource type="Material" uid="uid://c4kthlx651mnv" path="res://materials/grey_checker.tres" id="2_sn3eq"]
+[ext_resource type="PackedScene" uid="uid://4ha2io6yj0lw" path="res://generation/door.tscn" id="3_d5mj0"]
+
+[node name="Room_FourDoor" type="Node3D"]
+script = ExtResource("1_62456")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(8, 0.5, 8)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 2, 3.75)
+use_collision = true
+size = Vector3(2.5, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 2, 3.75)
+use_collision = true
+size = Vector3(2.5, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 2, -3.75)
+use_collision = true
+size = Vector3(2.5, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 2, -3.75)
+use_collision = true
+size = Vector3(2.5, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGBox3D"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.75, 2, 2.5)
+use_collision = true
+size = Vector3(3, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGBox3D"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.75, 2, -2.5)
+use_collision = true
+size = Vector3(3, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGBox3D"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 3.75, 2, 2.5)
+use_collision = true
+size = Vector3(3, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGBox3D"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 3.75, 2, -2.5)
+use_collision = true
+size = Vector3(3, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="Door" parent="." instance=ExtResource("3_d5mj0")]
+
+[node name="Door2" parent="." instance=ExtResource("3_d5mj0")]
+transform = Transform3D(-2.18557e-07, 0, -1, 0, 1, 0, 1, 0, -2.18557e-07, -4, 0, 0)
+
+[node name="Door3" parent="." instance=ExtResource("3_d5mj0")]
+transform = Transform3D(-1, 0, 2.62269e-07, 0, 1, 0, -2.62269e-07, 0, -1, -9.53674e-07, 0, -4)
+
+[node name="Door4" parent="." instance=ExtResource("3_d5mj0")]
+transform = Transform3D(3.0598e-07, 0, 1, 0, 1, 0, -1, 0, 3.0598e-07, 4, 0, 0)

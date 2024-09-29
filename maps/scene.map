@@ -300,6 +300,7 @@
 "_tb_type" "_tb_group"
 "_tb_name" "WindowWall"
 "_tb_id" "7"
+"_tb_linked_group_id" "{02ba76e2-dcc6-4d78-a7b5-bbe7a79e43d0}"
 // brush 0
 {
 ( 120 384 296 ) ( 112 384 288 ) ( 120 416 296 ) Lukky/hand_painted_stone_light_blue -48 0 0 0.05 0.05
@@ -442,6 +443,7 @@
 "_tb_type" "_tb_group"
 "_tb_name" "WindowWall"
 "_tb_id" "10"
+"_tb_linked_group_id" "{157bcaad-09a0-41ea-9ac2-50316e48fb49}"
 // brush 0
 {
 ( 120 384 120 ) ( 112 384 112 ) ( 120 416 120 ) Lukky/hand_painted_stone_light_blue -48 0 0 0.05 0.05
@@ -584,6 +586,7 @@
 "_tb_type" "_tb_group"
 "_tb_name" "WindowWall"
 "_tb_id" "11"
+"_tb_linked_group_id" "{aa7a0bba-cb86-4920-baaf-bbcb5cc9f311}"
 // brush 0
 {
 ( 120 -416 296 ) ( 112 -416 288 ) ( 120 -384 296 ) Lukky/hand_painted_stone_light_blue -48 -32 0 0.05 0.05
@@ -726,6 +729,7 @@
 "_tb_type" "_tb_group"
 "_tb_name" "WindowWall"
 "_tb_id" "12"
+"_tb_linked_group_id" "{e8834f2d-ab65-44df-ac11-d95871b49ddb}"
 // brush 0
 {
 ( 120 -416 120 ) ( 112 -416 112 ) ( 120 -384 120 ) Lukky/hand_painted_stone_light_blue -48 -32 0 0.05 0.05
@@ -868,6 +872,7 @@
 "_tb_type" "_tb_group"
 "_tb_name" "Tower"
 "_tb_id" "13"
+"_tb_linked_group_id" "{28da38cf-73ea-4c6b-936f-f059da84df92}"
 // brush 0
 {
 ( -512 384 537.4117647058825 ) ( -512 368 537.4117647058825 ) ( -512 384 153.41176470588238 ) Lukky/hand_painted_fish_bricks -64 -13.333618 0 0.1 0.1
@@ -947,6 +952,7 @@
 "_tb_type" "_tb_group"
 "_tb_name" "Stair"
 "_tb_id" "5"
+"_tb_linked_group_id" "{8269c63a-ac36-417f-b8f6-38ef0e3000c5}"
 "_tb_group" "13"
 // brush 0
 {
@@ -973,6 +979,7 @@
 "_tb_type" "_tb_group"
 "_tb_name" "Stair"
 "_tb_id" "1"
+"_tb_linked_group_id" "{af3eb369-d623-49f5-93a6-dbaf3da56d24}"
 "_tb_group" "13"
 // brush 0
 {
@@ -999,6 +1006,7 @@
 "_tb_type" "_tb_group"
 "_tb_name" "Stair"
 "_tb_id" "2"
+"_tb_linked_group_id" "{bc378b2a-e16f-4317-bc34-f86aa4d93b32}"
 "_tb_group" "13"
 // brush 0
 {
@@ -1025,6 +1033,7 @@
 "_tb_type" "_tb_group"
 "_tb_name" "Stair"
 "_tb_id" "6"
+"_tb_linked_group_id" "{731c9f03-4f01-49ed-aa03-49c54e8c9ce0}"
 "_tb_group" "13"
 // brush 0
 {
@@ -1051,6 +1060,7 @@
 "_tb_type" "_tb_group"
 "_tb_name" "Stair"
 "_tb_id" "3"
+"_tb_linked_group_id" "{0375eef7-fa34-45b4-acd9-818bcf3379e8}"
 "_tb_group" "13"
 // brush 0
 {
@@ -1077,6 +1087,7 @@
 "_tb_type" "_tb_group"
 "_tb_name" "Stair"
 "_tb_id" "4"
+"_tb_linked_group_id" "{777bd40f-9031-41ac-a8be-1307bf59e9f3}"
 "_tb_group" "13"
 // brush 0
 {
@@ -1103,6 +1114,7 @@
 "_tb_type" "_tb_group"
 "_tb_name" "Unnamed"
 "_tb_id" "16"
+"_tb_linked_group_id" "{4f09e96f-2822-483f-9bd8-0324c85d29a2}"
 // brush 0
 {
 ( 288 -312 312.5333333333333 ) ( 288 -322.66666666666663 289.7777777777779 ) ( 288 -296 304 ) Lukky/hand_painted_stone_light_blue 0 0 0 0.05 0.05

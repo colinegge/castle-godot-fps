@@ -1,0 +1,97 @@
+// Game: Castle
+// Format: Valve
+// entity 0
+{
+"mapversion" "220"
+"classname" "worldspawn"
+"_tb_textures" "textures;textures\KennyPrototyping;textures\Lukky"
+}
+// entity 1
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "start_tile"
+"_tb_id" "1"
+"_tb_linked_group_id" "{a79f68dc-be89-487b-9915-3eb0317488cc}"
+// brush 0
+{
+( -64 -64 -16 ) ( -64 -63 -16 ) ( -64 -64 -15 ) KennyPrototyping/dark_checker [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -64 -64 -16 ) ( -64 -64 -15 ) ( -63 -64 -16 ) KennyPrototyping/dark_checker [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -64 -64 -8 ) ( -63 -64 -8 ) ( -64 -63 -8 ) KennyPrototyping/dark_checker [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 0.06 0.06
+( 64 64 0 ) ( 64 65 0 ) ( 65 64 0 ) KennyPrototyping/dark_checker [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 0.06 0.06
+( 64 64 16 ) ( 65 64 16 ) ( 64 64 17 ) KennyPrototyping/dark_checker [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 64 64 16 ) ( 64 64 17 ) ( 64 65 16 ) KennyPrototyping/dark_checker [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+}
+// brush 1
+{
+( -64 64 16 ) ( -64 65 16 ) ( -64 64 17 ) KennyPrototyping/dark_checker [ -6.123233995736766e-17 -1 0 -16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -48 16 0 ) ( -49 16 0 ) ( -48 16 1 ) KennyPrototyping/dark_checker [ 1 -6.123233995736766e-17 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -48 16 0 ) ( -48 17 0 ) ( -49 16 0 ) KennyPrototyping/dark_checker [ -6.123233995736766e-17 -1 0 -16 ] [ 1 -6.123233995736766e-17 0 0 ] 90 0.06 0.06
+( -64 64 80 ) ( -65 64 80 ) ( -64 65 80 ) KennyPrototyping/dark_checker [ 6.123233995736766e-17 1 0 16 ] [ 1 -6.123233995736766e-17 0 0 ] 270 0.06 0.06
+( -64 56 16 ) ( -64 56 17 ) ( -65 56 16 ) KennyPrototyping/dark_checker [ -1 6.123233995736766e-17 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -56 16 0 ) ( -56 16 1 ) ( -56 17 0 ) KennyPrototyping/dark_checker [ 6.123233995736766e-17 1 0 16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+}
+// brush 2
+{
+( -64 -16 16 ) ( -64 -15 16 ) ( -64 -16 17 ) KennyPrototyping/dark_checker [ -6.123233995736766e-17 -1 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -48 -56 0 ) ( -49 -56 0 ) ( -48 -56 1 ) KennyPrototyping/dark_checker [ 1 -6.123233995736766e-17 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -48 -64 0 ) ( -48 -63 0 ) ( -49 -64 0 ) KennyPrototyping/dark_checker [ -6.123233995736766e-17 -1 0 0 ] [ 1 -6.123233995736766e-17 0 0 ] 90 0.06 0.06
+( -64 -16 80 ) ( -65 -16 80 ) ( -64 -15 80 ) KennyPrototyping/dark_checker [ 6.123233995736766e-17 1 0 0 ] [ 1 -6.123233995736766e-17 0 0 ] 270 0.06 0.06
+( -64 -16 16 ) ( -64 -16 17 ) ( -65 -16 16 ) KennyPrototyping/dark_checker [ -1 6.123233995736766e-17 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -56 -64 0 ) ( -56 -64 1 ) ( -56 -63 0 ) KennyPrototyping/dark_checker [ 6.123233995736766e-17 1 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+}
+// brush 3
+{
+( 16 -64 0 ) ( 16 -63 0 ) ( 16 -64 1 ) KennyPrototyping/dark_checker [ 0 -1 0 -16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 16 -64 0 ) ( 16 -64 1 ) ( 17 -64 0 ) KennyPrototyping/dark_checker [ 1 0 0 -16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 16 -64 0 ) ( 17 -64 0 ) ( 16 -63 0 ) KennyPrototyping/dark_checker [ -1 0 0 16 ] [ 0 -1 0 -16 ] 0 0.06 0.06
+( 64 -48 80 ) ( 64 -47 80 ) ( 65 -48 80 ) KennyPrototyping/dark_checker [ 1 0 0 -16 ] [ 0 -1 0 -16 ] 0 0.06 0.06
+( 64 -56 16 ) ( 65 -56 16 ) ( 64 -56 17 ) KennyPrototyping/dark_checker [ -1 0 0 16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 64 -48 16 ) ( 64 -48 17 ) ( 64 -47 16 ) KennyPrototyping/dark_checker [ 0 1 0 16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+}
+// brush 4
+{
+( -64 -64 0 ) ( -64 -63 0 ) ( -64 -64 1 ) KennyPrototyping/dark_checker [ 0 -1 0 -16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -64 -64 0 ) ( -64 -64 1 ) ( -63 -64 0 ) KennyPrototyping/dark_checker [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -64 -64 0 ) ( -63 -64 0 ) ( -64 -63 0 ) KennyPrototyping/dark_checker [ -1 0 0 0 ] [ 0 -1 0 -16 ] 0 0.06 0.06
+( -16 -48 80 ) ( -16 -47 80 ) ( -15 -48 80 ) KennyPrototyping/dark_checker [ 1 0 0 0 ] [ 0 -1 0 -16 ] 0 0.06 0.06
+( -16 -56 16 ) ( -15 -56 16 ) ( -16 -56 17 ) KennyPrototyping/dark_checker [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -16 -48 16 ) ( -16 -48 17 ) ( -16 -47 16 ) KennyPrototyping/dark_checker [ 0 1 0 16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+}
+// brush 5
+{
+( 56 64 16 ) ( 56 65 16 ) ( 56 64 17 ) KennyPrototyping/dark_checker [ -6.123233995736766e-17 -1 0 -16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 64 16 0 ) ( 63 16 0 ) ( 64 16 1 ) KennyPrototyping/dark_checker [ 1 -6.123233995736766e-17 0 -16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 64 16 0 ) ( 64 17 0 ) ( 63 16 0 ) KennyPrototyping/dark_checker [ -6.123233995736766e-17 -1 0 -16 ] [ 1 -6.123233995736766e-17 0 -16 ] 90 0.06 0.06
+( 48 64 80 ) ( 47 64 80 ) ( 48 65 80 ) KennyPrototyping/dark_checker [ 6.123233995736766e-17 1 0 16 ] [ 1 -6.123233995736766e-17 0 -16 ] 270 0.06 0.06
+( 48 56 16 ) ( 48 56 17 ) ( 47 56 16 ) KennyPrototyping/dark_checker [ -1 6.123233995736766e-17 0 16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 64 16 0 ) ( 64 16 1 ) ( 64 17 0 ) KennyPrototyping/dark_checker [ 6.123233995736766e-17 1 0 16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+}
+// brush 6
+{
+( 56 -16 16 ) ( 56 -15 16 ) ( 56 -16 17 ) KennyPrototyping/dark_checker [ -6.123233995736766e-17 -1 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 64 -56 0 ) ( 63 -56 0 ) ( 64 -56 1 ) KennyPrototyping/dark_checker [ 1 -6.123233995736766e-17 0 -16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 64 -64 0 ) ( 64 -63 0 ) ( 63 -64 0 ) KennyPrototyping/dark_checker [ -6.123233995736766e-17 -1 0 0 ] [ 1 -6.123233995736766e-17 0 -16 ] 90 0.06 0.06
+( 48 -16 80 ) ( 47 -16 80 ) ( 48 -15 80 ) KennyPrototyping/dark_checker [ 6.123233995736766e-17 1 0 0 ] [ 1 -6.123233995736766e-17 0 -16 ] 270 0.06 0.06
+( 48 -16 16 ) ( 48 -16 17 ) ( 47 -16 16 ) KennyPrototyping/dark_checker [ -1 6.123233995736766e-17 0 16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 64 -64 0 ) ( 64 -64 1 ) ( 64 -63 0 ) KennyPrototyping/dark_checker [ 6.123233995736766e-17 1 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+}
+// brush 7
+{
+( -64 48 0 ) ( -64 49 0 ) ( -64 48 1 ) KennyPrototyping/dark_checker [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -64 56 0 ) ( -64 56 1 ) ( -63 56 0 ) KennyPrototyping/dark_checker [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -64 48 0 ) ( -63 48 0 ) ( -64 49 0 ) KennyPrototyping/dark_checker [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 0.06 0.06
+( -16 64 80 ) ( -16 65 80 ) ( -15 64 80 ) KennyPrototyping/dark_checker [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 0.06 0.06
+( -16 64 16 ) ( -15 64 16 ) ( -16 64 17 ) KennyPrototyping/dark_checker [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( -16 64 16 ) ( -16 64 17 ) ( -16 65 16 ) KennyPrototyping/dark_checker [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+}
+// brush 8
+{
+( 16 48 0 ) ( 16 49 0 ) ( 16 48 1 ) KennyPrototyping/dark_checker [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 16 56 0 ) ( 16 56 1 ) ( 17 56 0 ) KennyPrototyping/dark_checker [ 1 0 0 -16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 16 48 0 ) ( 17 48 0 ) ( 16 49 0 ) KennyPrototyping/dark_checker [ -1 0 0 16 ] [ 0 -1 0 0 ] 0 0.06 0.06
+( 64 64 80 ) ( 64 65 80 ) ( 65 64 80 ) KennyPrototyping/dark_checker [ 1 0 0 -16 ] [ 0 -1 0 0 ] 0 0.06 0.06
+( 64 64 16 ) ( 65 64 16 ) ( 64 64 17 ) KennyPrototyping/dark_checker [ -1 0 0 16 ] [ 0 0 -1 0 ] 0 0.06 0.06
+( 64 64 16 ) ( 64 64 17 ) ( 64 65 16 ) KennyPrototyping/dark_checker [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.06 0.06
+}
+}

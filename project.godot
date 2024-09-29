@@ -19,10 +19,6 @@ config/icon="res://icon.svg"
 
 Game="*res://managers/game_manager.tscn"
 
-[debug]
-
-gdscript/warnings/untyped_declaration=1
-
 [display]
 
 window/size/viewport_width=2560
@@ -35,7 +31,7 @@ project/assembly_name="Castle"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/kanban_tasks/plugin.cfg", "res://addons/open_external_editor/plugin.cfg", "res://addons/qodot/plugin.cfg", "res://addons/rebuild_cs_on_focus/plugin.cfg")
+enabled=PackedStringArray("res://addons/qodot/plugin.cfg", "res://addons/rebuild_cs_on_focus/plugin.cfg")
 
 [input]
 
