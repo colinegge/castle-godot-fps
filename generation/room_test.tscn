@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://dyalxkjfmlone"]
+
+[ext_resource type="PackedScene" uid="uid://ns2y56b6l0le" path="res://generation/room_one_door.tscn" id="2_nld62"]
+[ext_resource type="PackedScene" uid="uid://iug506j3hvhp" path="res://generation/room_two_door_right.tscn" id="3_wgvex"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u6nyk"]
+sky_top_color = Color(0.137255, 0.196078, 0.239216, 1)
+
+[sub_resource type="Sky" id="Sky_50qvr"]
+sky_material = SubResource("ProceduralSkyMaterial_u6nyk")
+
+[sub_resource type="Environment" id="Environment_04dhl"]
+background_mode = 2
+sky = SubResource("Sky_50qvr")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_sky_contribution = 0.5
+tonemap_mode = 2
+ssao_enabled = true
+sdfgi_use_occlusion = true
+glow_enabled = true
+glow_intensity = 1.63
+glow_bloom = 0.31
+fog_light_color = Color(0.701961, 0.47451, 0.529412, 1)
+fog_density = 0.0022
+volumetric_fog_density = 0.0369
+
+[node name="DungeonGeneration" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_04dhl")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.619957, -0.461797, 0.634347, -0.20209, 0.687208, 0.697785, -0.758164, -0.560792, 0.332715, 0, 12.5795, 11.2561)
+light_angular_distance = 0.42
+shadow_enabled = true
+shadow_bias = 0.046
+shadow_blur = 1.122
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-2.866e-08, 0.755053, -0.655664, 3.30044e-08, 0.655664, 0.755053, 1, 8.88178e-16, -4.37114e-08, -11.5, 12.25, 3.25)
+visible = false
+
+[node name="Room_OneDoor" parent="." instance=ExtResource("2_nld62")]
+
+[node name="Room_TwoDoor" parent="." instance=ExtResource("3_wgvex")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.1)
+
+[editable path="Room_OneDoor"]
+[editable path="Room_TwoDoor"]

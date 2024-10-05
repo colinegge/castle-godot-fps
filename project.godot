@@ -11,12 +11,13 @@ config_version=5
 [application]
 
 config/name="Castle"
-run/main_scene="res://levels/mainlevel.tscn"
-config/features=PackedStringArray("4.3", "C#")
+run/main_scene="res://generation/dungeon_generation.tscn"
+config/features=PackedStringArray("4.3")
 config/icon="res://icon.svg"
 
 [autoload]
 
+CyclopsAutoload="*res://addons/cyclops_level_builder/cyclops_global_scene.tscn"
 Game="*res://managers/game_manager.tscn"
 DebugCam="*res://addons/debug_camera/scripts/DebugCamAutoload.gd"
 
@@ -32,7 +33,7 @@ project/assembly_name="Castle"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/debug_camera/plugin.cfg", "res://addons/qodot/plugin.cfg", "res://addons/rebuild_cs_on_focus/plugin.cfg")
+enabled=PackedStringArray("res://addons/debug_camera/plugin.cfg", "res://addons/qodot/plugin.cfg")
 
 [input]
 
