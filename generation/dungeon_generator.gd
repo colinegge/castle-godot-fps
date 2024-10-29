@@ -6,6 +6,7 @@ signal generation_complete
 @export_group("References")
 @export var start_room_scene : PackedScene
 @export var room_scenes : Array[PackedScene]
+@export var treasure_rooms : Array[PackedScene]
 
 @export_group("Settings")
 @export var main_room_count := 10
@@ -64,6 +65,7 @@ func add_main_rooms() -> void:
 		current_room.connect_door(out_door)
 		new_room.connect_door(in_door)
 		
+
 func add_room(room_scene:PackedScene) -> Room:
 	var new_room := room_scene.instantiate() as Room
 	new_room.find_doors()

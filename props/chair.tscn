@@ -1,6 +1,7 @@
-[gd_scene load_steps=12 format=4 uid="uid://clrxrwipkny8h"]
+[gd_scene load_steps=13 format=4 uid="uid://clrxrwipkny8h"]
 
 [ext_resource type="Texture2D" uid="uid://bh724u12ve2ke" path="res://props/resources/chair_chair_albedo.png" id="1_b114e"]
+[ext_resource type="Script" path="res://props/center_of_mass.gd" id="2_cgy8u"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kkrf0"]
 resource_name = "Material.002"
@@ -92,3 +93,7 @@ shape = SubResource("ConvexPolygonShape3D_elekv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("ConvexPolygonShape3D_icjqm")
+
+[node name="CenterOfMass" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.437195, 0)
+script = ExtResource("2_cgy8u")
