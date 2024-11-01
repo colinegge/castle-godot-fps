@@ -9,6 +9,7 @@ class_name Weapon
 @export var casts_per_attack := 1
 @export var spread := 0.0
 @export var caster : Node3D
+@export var recoil_force := 0.2
 
 var aim_position : Node3D
 

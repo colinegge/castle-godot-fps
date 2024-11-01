@@ -9,14 +9,17 @@ var weapon_slots:Dictionary = {
 	WEAPONS.SHOTGUN: true
 }
 
+@export var weapon_container : Node3D
 @export var default_weapon:WEAPONS = WEAPONS.PISTOL
 
-@onready var weapons:Array = $Weapons.get_children()
+@onready var weapons:Array = weapon_container.get_children()
 
 var aim_position:Node3D
 
 var current_slot := 0
 var current_weapon : Weapon
+
+signal weapon_fired(weapon)
 	
 func init(_position:Node3D):
 	aim_position = _position
@@ -24,8 +27,8 @@ func init(_position:Node3D):
 	for weapon in weapons:
 		if(weapon is Weapon):
 			weapon.init(aim_position)
+			weapon.fired.connect(on_weapon_fired)
 
-			
 	switch_to_weapon(default_weapon)
 	
 func switch_to_weapon(slot_index:int):
@@ -45,7 +48,10 @@ func switch_to_weapon(slot_index:int):
 func disable_all_weapons():
 	for weapon in weapons:
 		weapon.hide()
-
 	
 func try_attack(attack_input_just_pressed: bool, attack_input_held: bool):
 	current_weapon.attack(attack_input_just_pressed, attack_input_held)
+	
+func on_weapon_fired(weapon):
+	weapon_fired.emit(weapon)
+	print(weapon.name)

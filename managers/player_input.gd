@@ -9,6 +9,8 @@ signal input_switch_to_weapon(weapon_index : int)
 
 @export var mouse_sensitivity := 50
 
+var look : Vector2
+
 var hotkeys = {
 	KEY_1: 0,
 	KEY_2: 1,
@@ -24,7 +26,8 @@ var hotkeys = {
 
 func _unhandled_input(event) -> void:
 	if event is InputEventMouseMotion:
-		input_look.emit(event.relative)
+		look = event.relative
+		input_look.emit(look)
 	
 	if event is InputEventKey and event.pressed:
 		if event.keycode in hotkeys:

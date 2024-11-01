@@ -25,6 +25,7 @@ data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQECAgICAgICAwMDAwIC
 mix_rate = 22050
 
 [node name="PlayerCharacter" type="CharacterBody3D" node_paths=PackedStringArray("health", "player_input", "weapon_manager", "sound") groups=["Player"]]
+input_ray_pickable = false
 script = ExtResource("1_lqsa3")
 health = NodePath("Health")
 player_input = NodePath("PlayerInput")
@@ -87,11 +88,38 @@ script = ExtResource("4_67ao8")
 [node name="HandPosition" type="Node3D" parent="Head/Camera"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -1.07221)
 
+[node name="WeaponContainer" type="Node3D" parent="Head/Camera" node_paths=PackedStringArray("player_input", "target_position")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -0.75)
+script = ExtResource("2_msjxy")
+player_input = NodePath("../../../PlayerInput")
+target_position = NodePath("../HandPosition")
+speed = 15
+drag_amount = 0.5
+recoil_sharpness = 75.0
+recoil_return_sharpness = 60.0
+max_recoil_distance = 2.0
+
+[node name="Pistol" parent="Head/Camera/WeaponContainer" instance=ExtResource("3_qryiv")]
+recoil_force = 0.1
+
+[node name="MachineGun" parent="Head/Camera/WeaponContainer" instance=ExtResource("5_flrvb")]
+damage = 10.0
+
+[node name="Shotgun" parent="Head/Camera/WeaponContainer" instance=ExtResource("6_6jk8n")]
+damage = 5.0
+casts_per_attack = 10
+spread = 0.05
+recoil_force = 0.5
+
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2_ql7ik")
 
+[node name="WeaponManager" type="Node3D" parent="." node_paths=PackedStringArray("weapon_container")]
+script = ExtResource("2_q6m58")
+weapon_container = NodePath("../Head/Camera/WeaponContainer")
+default_weapon = 1
+
 [node name="Hitbox" type="Area3D" parent="."]
-collision_layer = 7
 collision_mask = 7
 script = ExtResource("11_rfr05")
 
@@ -108,24 +136,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 visible = false
 mesh = SubResource("CapsuleMesh_q3lvh")
 
-[node name="WeaponManager" type="Node3D" parent="."]
-script = ExtResource("2_q6m58")
-default_weapon = 1
-
-[node name="Weapons" type="Node3D" parent="WeaponManager" node_paths=PackedStringArray("target")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, 1.275, -0.75)
-script = ExtResource("2_msjxy")
-speed = 15
-target = NodePath("../../Head/Camera/HandPosition")
-
-[node name="Pistol" parent="WeaponManager/Weapons" instance=ExtResource("3_qryiv")]
-
-[node name="MachineGun" parent="WeaponManager/Weapons" instance=ExtResource("5_flrvb")]
-
-[node name="Shotgun" parent="WeaponManager/Weapons" instance=ExtResource("6_6jk8n")]
-casts_per_attack = 10
-spread = 0.05
-
 [node name="PlayerSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("9_pqu64")
 
@@ -137,4 +147,5 @@ hit_sound = SubResource("AudioStreamWAV_dlefa")
 death_sound = ExtResource("13_odgc3")
 yell_sound = ExtResource("14_8wh2o")
 
+[connection signal="weapon_fired" from="WeaponManager" to="Head/Camera/WeaponContainer" method="on_weapon_fired"]
 [connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]

@@ -36,6 +36,8 @@ func fire(_casts: int, _spread: float):
 		
 		params.collide_with_areas = true
 		params.collision_mask = physics_layer
+		params.hit_from_inside = false
+		params.hit_back_faces = false
 		
 		params.from = t.origin
 		params.to = t.origin + offset_basis * -1000
