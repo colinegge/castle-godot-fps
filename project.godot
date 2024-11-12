@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Castle"
-run/main_scene="res://levels/mainlevel.tscn"
+run/main_scene="res://levels/main_scene_generation.tscn"
 config/features=PackedStringArray("4.3")
 config/icon="res://icon.svg"
 
@@ -23,8 +23,9 @@ DebugCam="*res://addons/debug_camera/scripts/DebugCamAutoload.gd"
 
 [display]
 
-window/size/viewport_width=2560
-window/size/viewport_height=1440
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=3
 window/stretch/mode="viewport"
 
 [dotnet]
@@ -33,7 +34,7 @@ project/assembly_name="Castle"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/debug_camera/plugin.cfg", "res://addons/qodot/plugin.cfg")
+enabled=PackedStringArray("res://addons/debug_camera/plugin.cfg", "res://addons/func_godot/plugin.cfg", "res://addons/qodot/plugin.cfg", "res://addons/script-ide/plugin.cfg")
 
 [input]
 
@@ -93,5 +94,6 @@ common/physics_interpolation=true
 
 [rendering]
 
+textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=5

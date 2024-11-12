@@ -7,7 +7,7 @@ func launch_projectile_at_target():
 	var projectile = projectile_scene.instantiate() as Projectile
 	get_tree().current_scene.add_child(projectile)
 	
-	var t_pos = get_tree().get_first_node_in_group("player").global_position
+	var t_pos = Game.player.global_position
 	projectile.start(global_position, t_pos)
 
 #for rigidbodies eventually

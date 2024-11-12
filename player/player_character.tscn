@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=4 uid="uid://dlt4h5hjpbjnl"]
+[gd_scene load_steps=22 format=4 uid="uid://dlt4h5hjpbjnl"]
 
 [ext_resource type="Script" path="res://player/player_character.gd" id="1_lqsa3"]
 [ext_resource type="Script" path="res://player/lerp_container.gd" id="2_msjxy"]
@@ -10,11 +10,17 @@
 [ext_resource type="Texture2D" uid="uid://qg4fl31boxhd" path="res://ui/dotsight.png" id="5_ub4vr"]
 [ext_resource type="PackedScene" uid="uid://buemnbye4o4xv" path="res://weapons/shotgun.tscn" id="6_6jk8n"]
 [ext_resource type="AudioStream" path="res://weapons/pistol_shots.tres" id="9_pqu64"]
+[ext_resource type="Shader" path="res://shaders/Palette.gdshader" id="9_s74f4"]
+[ext_resource type="Texture2D" uid="uid://bsi6555vx7a0t" path="res://shaders/mulfok32-1x.png" id="10_ojuja"]
 [ext_resource type="Script" path="res://enemies/hitbox.gd" id="11_rfr05"]
 [ext_resource type="Script" path="res://enemies/enemy_sound_effects.gd" id="12_iejsq"]
 [ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="13_odgc3"]
 [ext_resource type="AudioStream" uid="uid://wdx7omhsqvyw" path="res://prototyping/audio/half_life/agrunt/ag_pain1.wav" id="14_8wh2o"]
 [ext_resource type="Script" path="res://managers/player_input.gd" id="15_oe6ka"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oxq4l"]
+shader = ExtResource("9_s74f4")
+shader_parameter/palette = ExtResource("10_ojuja")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wkc7r"]
 
@@ -25,6 +31,7 @@ data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQECAgICAgICAwMDAwIC
 mix_rate = 22050
 
 [node name="PlayerCharacter" type="CharacterBody3D" node_paths=PackedStringArray("health", "player_input", "weapon_manager", "sound") groups=["Player"]]
+collision_layer = 3
 input_ray_pickable = false
 script = ExtResource("1_lqsa3")
 health = NodePath("Health")
@@ -40,7 +47,7 @@ mouse_sensitivity = 20
 [node name="Head" type="Node3D" parent="."]
 
 [node name="Camera" type="Camera3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 cull_mask = 1048573
 current = true
 
@@ -75,7 +82,7 @@ stretch = true
 [node name="WeaponViewport" type="SubViewport" parent="Head/Camera/SubViewportContainer"]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(2560, 1440)
+size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
 [node name="WeaponCamera" type="Camera3D" parent="Head/Camera/SubViewportContainer/WeaponViewport"]
@@ -110,6 +117,18 @@ damage = 5.0
 casts_per_attack = 10
 spread = 0.05
 recoil_force = 0.5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Head/Camera"]
+
+[node name="ColorRect" type="ColorRect" parent="Head/Camera/CanvasLayer"]
+material = SubResource("ShaderMaterial_oxq4l")
+use_parent_material = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2_ql7ik")

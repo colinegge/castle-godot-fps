@@ -35,9 +35,9 @@ size = Vector3(2, 4.5, 0.5)
 material = ExtResource("2_lx5af")
 
 [node name="CSGBox3D13" type="CSGBox3D" parent="CSGBox3D"]
-transform = Transform3D(1, 0, 0, 0, 0.551471, -0.834194, 0, 0.834194, 0.551471, 0, 2.25827, 0.397017)
+transform = Transform3D(1, 0, 0, 0, 0.551471, -0.834194, 0, 0.834194, 0.551471, 0, 2.25686, 0.204316)
 use_collision = true
-size = Vector3(2, 8.25, 0.5)
+size = Vector3(3.5, 8.25, 0.5)
 material = ExtResource("2_lx5af")
 
 [node name="CSGBox3D10" type="CSGBox3D" parent="CSGBox3D"]
@@ -79,7 +79,7 @@ transform = Transform3D(-1, 0, 2.62269e-07, 0, 1, 0, -2.62269e-07, 0, -1, 4, 0, 
 [node name="Boundary" type="Area3D" parent="."]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 4, 0, -4)
 collision_layer = 2
-collision_mask = 2
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.90735e-06, 4, -2.86102e-06)

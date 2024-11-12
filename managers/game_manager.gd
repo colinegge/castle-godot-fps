@@ -1,4 +1,5 @@
 extends Node
+class_name GameManager
 
 @export var menu_manager : MenuManager
 @export var levels : Array[String]
@@ -6,6 +7,8 @@ extends Node
 
 var current_state : game_state
 var player : PlayerCharacter
+
+var paused : bool = false
 
 func _ready() -> void:
 	if start_immediately:
@@ -36,7 +39,7 @@ func restart():
 	quit_to_main()
 
 func quit_to_main() -> void:
-	pause()
+	current_state = game_state.MENU
 	menu_manager.open_menu(menu_manager.main_menu)
 
 func quit() -> void:

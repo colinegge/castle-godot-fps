@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://b1hw5kibr0tij"]
+
+[ext_resource type="Texture2D" uid="uid://cmk6k28j3x40g" path="res://textures/LittleMartianTextures/BRICK_3A.PNG" id="1_x75md"]
+
+[resource]
+albedo_texture = ExtResource("1_x75md")
+metallic_specular = 0.0
+texture_filter = 0

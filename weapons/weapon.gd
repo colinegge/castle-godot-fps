@@ -49,7 +49,7 @@ func attack(attack_input_just_pressed: bool, attack_input_held: bool):
 	caster.fire(casts_per_attack, spread)
 
 	get_node("AnimationPlayer").stop()
-	get_node("AnimationPlayer").play("fire")
+	get_node("AnimationPlayer").play("LightFlash")
 	
 	fired.emit(self)
 	can_attack = false

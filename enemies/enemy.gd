@@ -24,7 +24,7 @@ signal died
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	add_to_group("enemies")
-	aggro_target = get_tree().get_first_node_in_group("player")
+	aggro_target = Game.player
 	
 	ai.initialize(self)
 	health.health_changed.connect(hit)
@@ -34,6 +34,9 @@ func hit():
 	vfx.on_hit()
 	if(alive):
 		sfx.on_hit()
+#	chase player if hit from a distance
+	if(ai.state.name == "Idle"):
+		ai.transition_to("Chase")
 		
 func attack():
 	animation_player.play("Attack1")
@@ -44,7 +47,7 @@ func _on_animation_attackmethod(_name):
 			area.hit(5.0)
 
 func die():
-	#$Hitbox.queue_free()
+	$Hitbox.queue_free()
 	$CollisionShape.queue_free()
 	alive = false
 	ai.transition_to("Dead")
@@ -63,7 +66,7 @@ func aim_towards(point: Vector3, delta:float):
 	rotate_object_local(Vector3.UP, - turn_amount*turn_dir)
 	
 func rotate_towards_velocity(_delta):
-	rotate_towards(transform.origin + velocity, _delta, turn_speed)
+	rotate_towards(global_position + velocity, _delta, turn_speed)
 
 func rotate_towards(_target : Vector3, _delta, _speed):
 	var wtransform = global_transform.looking_at(Vector3(_target.x,global_position.y,_target.z),Vector3(0,1,0))

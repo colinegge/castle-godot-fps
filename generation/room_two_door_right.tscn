@@ -7,9 +7,8 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_pgm80"]
 size = Vector3(7, 3.5, 7)
 
-[node name="Room_TwoDoor" type="Node3D" node_paths=PackedStringArray("boundary")]
+[node name="Room_TwoDoor" type="Node3D"]
 script = ExtResource("1_2k62o")
-boundary = NodePath("Boundary")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.25, -4)

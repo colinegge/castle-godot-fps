@@ -25,6 +25,9 @@ var hotkeys = {
 }
 
 func _unhandled_input(event) -> void:
+	if Game.current_state == Game.game_state.MENU:
+		return
+		
 	if event is InputEventMouseMotion:
 		look = event.relative
 		input_look.emit(look)
@@ -39,4 +42,6 @@ func _unhandled_input(event) -> void:
 	input_direction.emit(Input.get_vector("left", "right", "forward", "back"))
 	
 func _process(delta) -> void:
+	if Game.current_state == Game.game_state.MENU:
+		return
 	input_try_attack.emit(Input.is_action_just_pressed("fire"), Input.is_action_pressed("fire"))

@@ -8,7 +8,6 @@ class_name EnemySoundEffects
 func on_hit():
 	stream = hit_sound
 	play()
-	print_debug("sound hit")
 	
 func on_die():
 	stream = death_sound

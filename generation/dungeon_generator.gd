@@ -10,7 +10,6 @@ signal generation_complete
 
 @export_group("Settings")
 @export var main_room_count := 10
-@export var tile_size := 8
 @export var attempts_limit := 10
 
 var start_room : Room
@@ -34,7 +33,7 @@ func add_main_rooms() -> void:
 	while i < main_room_count && attempts < attempts_limit:
 		
 		var current_room := rooms[i]
-		var new_room := add_room(room_scenes.pick_random())
+		var new_room := add_room(room_scenes[randi_range(0, room_scenes.size()-1)])
 		
 		var out_door := current_room.select_random_unconnected_door()
 		var in_door := new_room.select_random_unconnected_door()
@@ -62,12 +61,12 @@ func add_main_rooms() -> void:
 		attempts = 0
 		i += 1
 		rooms.append(new_room)
-		current_room.connect_door(out_door)
-		new_room.connect_door(in_door)
+		current_room.connect_door(out_door, false)
+		new_room.connect_door(in_door, true)
 		
 
 func add_room(room_scene:PackedScene) -> Room:
 	var new_room := room_scene.instantiate() as Room
-	new_room.find_doors()
+	new_room.initialize()
 	add_child(new_room)
 	return new_room

@@ -1,0 +1,26 @@
+[remap]
+
+importer="3d_texture"
+type="CompressedTexture3D"
+uid="uid://du0g551ar7t7m"
+path="res://.godot/imported/atrium.GPUParticlesCollisionSDF3D_data.exr-fabfeee74f9c839ed2332c15c2a47f78.ctex3d"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://level_modules/rooms/sdf/atrium.GPUParticlesCollisionSDF3D_data.exr"
+dest_files=["res://.godot/imported/atrium.GPUParticlesCollisionSDF3D_data.exr-fabfeee74f9c839ed2332c15c2a47f78.ctex3d"]
+
+[params]
+
+compress/mode=3
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/channel_pack=1
+mipmaps/generate=false
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=53

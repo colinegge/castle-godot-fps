@@ -2,7 +2,7 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jvmr6"]
 shading_mode = 0
-albedo_color = Color(0.631604, 0, 0.0310839, 1)
+albedo_color = Color(0.699835, 0, 0.124794, 1)
 
 [resource]
 material = SubResource("StandardMaterial3D_jvmr6")

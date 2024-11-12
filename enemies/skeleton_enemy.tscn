@@ -18,7 +18,7 @@ radius = 0.49388
 height = 1.55717
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5eij2"]
-size = Vector3(0.638954, 0.561546, 1.64783)
+size = Vector3(0.656879, 0.561546, 1.64783)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rsquf"]
 radius = 0.266389
@@ -61,12 +61,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.779692, 0)
 shape = SubResource("CapsuleShape3D_snvff")
 
 [node name="DamageZone" type="Area3D" parent="."]
-visible = false
 collision_layer = 0
-collision_mask = 2
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DamageZone"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.415682, -1.71493)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00896266, 0.415682, -1.71493)
 shape = SubResource("BoxShape3D_5eij2")
 
 [node name="CollisionShape" type="CollisionShape3D" parent="."]

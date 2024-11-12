@@ -54,4 +54,3 @@ func try_attack(attack_input_just_pressed: bool, attack_input_held: bool):
 	
 func on_weapon_fired(weapon):
 	weapon_fired.emit(weapon)
-	print(weapon.name)

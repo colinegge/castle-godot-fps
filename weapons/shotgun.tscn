@@ -15,48 +15,40 @@ albedo_color = Color(0.196078, 0.196078, 0.196078, 1)
 material = SubResource("StandardMaterial3D_mfmwq")
 size = Vector3(0.1, 0.1, 1)
 
-[sub_resource type="Animation" id="Animation_yefwb"]
+[sub_resource type="Animation" id="Animation_swawb"]
+resource_name = "LightFlash"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [10.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_r27fl"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Body:position")
+tracks/0/path = NodePath(".:light_energy")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": []
 }
 
-[sub_resource type="Animation" id="Animation_mm4ax"]
-resource_name = "GunFire"
-length = 0.5
-tracks/0/type = "position_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Body")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array()
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Body:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.0496029, 0.201436),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0.000678713, -0.000593547, 0.313911), Vector3(0, 0, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_l7ji6"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b3glj"]
 _data = {
-"RESET": SubResource("Animation_yefwb"),
-"fire": SubResource("Animation_mm4ax")
+"LightFlash": SubResource("Animation_swawb"),
+"RESET": SubResource("Animation_r27fl")
 }
 
 [node name="Shotgun" type="Node3D" node_paths=PackedStringArray("caster")]
@@ -74,7 +66,7 @@ script = ExtResource("2_lohuc")
 muzzle_flash = ExtResource("3_83ruq")
 impact = ExtResource("5_jj2mn")
 blood_impact = ExtResource("6_8ihyq")
-physics_layer = 257
+physics_layer = 263
 
 [node name="Muzzle" type="Node3D" parent="Hitscan"]
 transform = Transform3D(1, -0.000600152, 0.000680485, 0.000598628, 0.999997, 0.00223132, -0.000681837, -0.00223091, 0.999999, -0.000902109, 0.000788911, -0.417235)
@@ -102,13 +94,22 @@ layers = 2
 mesh = SubResource("BoxMesh_01hhu")
 skeleton = NodePath("../..")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_l7ji6")
-}
-
 [node name="WeaponSounds" parent="." instance=ExtResource("6_wxr38")]
 stream = ExtResource("7_nbomp")
 firing_sounds = ExtResource("7_nbomp")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../OmniLight3D")
+libraries = {
+"": SubResource("AnimationLibrary_b3glj")
+}
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 7.37373e-09, 1.11759e-08, 8.67658e-10, 1, -2.79397e-09, -6.98492e-10, 0, 1, -0.00110678, 0.000967902, -0.511898)
+light_energy = 0.0
+light_indirect_energy = 0.0
+shadow_enabled = true
+shadow_blur = 0.0
+omni_range = 15.0
 
 [connection signal="fired" from="." to="WeaponSounds" method="on_fired"]

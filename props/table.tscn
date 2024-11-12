@@ -1,14 +1,16 @@
 [gd_scene load_steps=7 format=4 uid="uid://dex7q75edm5q3"]
 
-[ext_resource type="Texture2D" uid="uid://cv6ivletn1gmy" path="res://props/resources/table_table_albedo.png" id="1_qdl87"]
+[ext_resource type="Texture2D" uid="uid://62ig6ahjfvf0" path="res://textures/Crunched/wood_planks_more_mulfock_128.png" id="1_knsbn"]
 [ext_resource type="PackedScene" uid="uid://fachgfbogyv5" path="res://props/center_of_mass.tscn" id="2_dhqp8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arddj"]
 resource_name = "Material.004"
 cull_mode = 2
 vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("1_qdl87")
+albedo_texture = ExtResource("1_knsbn")
 metallic_specular = 0.0
+uv1_triplanar = true
+texture_filter = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_muna3"]
 _surfaces = [{

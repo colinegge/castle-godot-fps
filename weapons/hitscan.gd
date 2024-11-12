@@ -72,7 +72,7 @@ func spawn_impact_effect(isenemy,hitposition, hitnormal, collider):
 		impact_select = impact
 	
 	var newimpact = impact_select.instantiate()
-	collider.add_child(newimpact)
+	collider.get_parent().add_child(newimpact)
 	newimpact.global_transform.origin = hitposition
 
 	if hitnormal == Vector3.BACK:
