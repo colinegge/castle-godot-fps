@@ -1,0 +1,37 @@
+[gd_scene load_steps=8 format=3 uid="uid://cjgmh0btsh7q0"]
+
+[ext_resource type="PackedScene" uid="uid://bh5ayn68hsnfm" path="res://props/crate.tscn" id="1_lwfq3"]
+[ext_resource type="Script" path="res://enemies/health.gd" id="2_84q8g"]
+[ext_resource type="Script" path="res://enemies/hitbox.gd" id="3_410ik"]
+[ext_resource type="Script" path="res://weapons/explosion.gd" id="4_dtt8k"]
+[ext_resource type="PackedScene" uid="uid://bdhwu86ylnh4x" path="res://effects/explosion_effect.tscn" id="5_6mrkb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_je8a6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dcn8u"]
+radius = 2.0
+
+[node name="BoomCrate" instance=ExtResource("1_lwfq3")]
+
+[node name="Health" type="Node" parent="." index="2"]
+script = ExtResource("2_84q8g")
+
+[node name="Hitbox" type="Area3D" parent="." index="3"]
+script = ExtResource("3_410ik")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" index="0"]
+transform = Transform3D(1, 5.13936e-11, 0, 4.59401e-11, 1, -1.16415e-10, 0, 5.82077e-11, 1, -0.000789543, 0.499999, 0.000177219)
+shape = SubResource("BoxShape3D_je8a6")
+
+[node name="Explosion" type="Area3D" parent="." index="4"]
+collision_layer = 0
+collision_mask = 15
+script = ExtResource("4_dtt8k")
+effect = ExtResource("5_6mrkb")
+radius = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Explosion" index="0"]
+shape = SubResource("SphereShape3D_dcn8u")
+
+[connection signal="health_depleted" from="Health" to="Explosion" method="_explode"]
+[connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]

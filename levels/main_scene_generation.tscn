@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://fxp8f56hrihs" path="res://generation/dungeon_generator.tscn" id="1_5u884"]
 [ext_resource type="PackedScene" uid="uid://xpscab487tse" path="res://level_modules/rooms/start_room.tscn" id="2_8lv5t"]
 [ext_resource type="PackedScene" uid="uid://bhflumb2drefk" path="res://level_modules/rooms/room_square_4.tscn" id="3_1e5ik"]
-[ext_resource type="PackedScene" uid="uid://brkus0pug5txd" path="res://level_modules/rooms/room_tall_2.tscn" id="4_8w8a5"]
+[ext_resource type="PackedScene" uid="uid://brkus0pug5txd" path="res://level_modules/room_tall_2.tscn" id="4_8w8a5"]
 [ext_resource type="PackedScene" uid="uid://c20dljvabthii" path="res://level_modules/rooms/atrium.tscn" id="5_qhbi2"]
 [ext_resource type="PackedScene" uid="uid://dlt4h5hjpbjnl" path="res://player/player_character.tscn" id="6_pabkv"]
 
@@ -38,7 +38,7 @@ volumetric_fog_density = 0.0369
 adjustment_contrast = 1.1
 adjustment_saturation = 1.3
 
-[node name="DungeonGeneration" type="Node3D"]
+[node name="DungeonGeneration2" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_xkwpr")
