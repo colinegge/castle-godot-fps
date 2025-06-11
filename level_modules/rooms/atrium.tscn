@@ -1,6 +1,6 @@
 [gd_scene load_steps=16 format=3 uid="uid://c20dljvabthii"]
 
-[ext_resource type="Script" path="res://generation/room.gd" id="1_k7xqg"]
+[ext_resource type="Script" uid="uid://besqfm0ytafgs" path="res://generation/room.gd" id="1_k7xqg"]
 [ext_resource type="PackedScene" uid="uid://bertqlp236lti" path="res://models/Floor_-col.glb" id="2_vw6h2"]
 [ext_resource type="PackedScene" uid="uid://bcejxbxrdil2g" path="res://models/Window_-col.glb" id="3_vc0bm"]
 [ext_resource type="PackedScene" uid="uid://d2nb0e7swwt52" path="res://models/Wall_-col.glb" id="4_uyrso"]

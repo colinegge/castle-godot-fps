@@ -2,7 +2,7 @@
 
 [ext_resource type="Material" uid="uid://0q8kxyfrth44" path="res://effects/assets/poof.tres" id="1_oo2ol"]
 [ext_resource type="SphereMesh" uid="uid://byiob61sdgt63" path="res://effects/Particles_Blood.tres" id="2_qo0cs"]
-[ext_resource type="Script" path="res://effects/fx_particle.gd" id="3_21aop"]
+[ext_resource type="Script" uid="uid://yxlsihy3bywl" path="res://effects/fx_particle.gd" id="3_21aop"]
 
 [node name="Particles_Poof_Simple" type="GPUParticles3D"]
 emitting = false

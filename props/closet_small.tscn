@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=4 uid="uid://cjxdef22o8pxu"]
 
 [ext_resource type="Texture2D" uid="uid://bypvom307pmlb" path="res://props/resources/closet_small_closet_albedo.png" id="1_w1s0t"]
-[ext_resource type="Script" path="res://props/center_of_mass.gd" id="2_rnmar"]
+[ext_resource type="Script" uid="uid://vgams36rgcdx" path="res://props/center_of_mass.gd" id="2_rnmar"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgr2w"]
 resource_name = "closet"

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://chdx5lu454bxw"]
 
-[ext_resource type="Script" path="res://enemies/gd_pathfinding.gd" id="1_x3dyq"]
+[ext_resource type="Script" uid="uid://cq1ue2gxly76c" path="res://enemies/gd_pathfinding.gd" id="1_x3dyq"]
 
 [node name="Pathfinding" type="Node3D"]
 script = ExtResource("1_x3dyq")

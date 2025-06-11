@@ -1,7 +1,7 @@
 [gd_scene load_steps=151 format=4 uid="uid://fpignnhk0ycv"]
 
 [ext_resource type="PackedScene" uid="uid://bertqlp236lti" path="res://models/Floor_-col.glb" id="1_jits0"]
-[ext_resource type="Script" path="res://addons/func_godot/src/map/func_godot_map.gd" id="2_7xgar"]
+[ext_resource type="Script" uid="uid://nl2oqbuybfnu" path="res://addons/func_godot/src/map/func_godot_map.gd" id="2_7xgar"]
 [ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="3_qcmf6"]
 [ext_resource type="Texture2D" uid="uid://dtpxie1hbx2rj" path="res://textures/Crunched/stone_tile_mulfok32_128.png" id="4_vktu8"]
 [ext_resource type="Material" uid="uid://ce6uuqhyolbre" path="res://textures/Crunched/wood_planks_mulfock_128.tres" id="5_8no2a"]

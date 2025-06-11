@@ -3,7 +3,7 @@
 [ext_resource type="Material" uid="uid://b5po2ktr7exrb" path="res://effects/assets/bloodpoof.tres" id="2_7cwml"]
 [ext_resource type="SphereMesh" uid="uid://byiob61sdgt63" path="res://effects/Particles_Blood.tres" id="2_bsioc"]
 [ext_resource type="Material" uid="uid://cvansr7clb407" path="res://effects/assets/mat_blood.tres" id="3_7ek24"]
-[ext_resource type="Script" path="res://effects/fx_particle.gd" id="3_ddvd3"]
+[ext_resource type="Script" uid="uid://yxlsihy3bywl" path="res://effects/fx_particle.gd" id="3_ddvd3"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_b5ykv"]
 material = ExtResource("3_7ek24")

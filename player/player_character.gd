@@ -31,6 +31,7 @@ func update_direction(input_dir : Vector2) -> void:
 	set_direction(new_direction)
 	
 func update_camera(motion : Vector2) -> void:
+	print("update camera")
 	head.rotate_y(-motion.x * player_input.mouse_sensitivity * .0001)
 	camera.rotate_x(-motion.y * player_input.mouse_sensitivity * .0001)
 	camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))

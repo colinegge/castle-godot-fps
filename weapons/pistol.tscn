@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=3 uid="uid://wxs1tpvq12uh"]
 
-[ext_resource type="Script" path="res://weapons/weapon.gd" id="1_1rq67"]
-[ext_resource type="Script" path="res://weapons/hitscan.gd" id="2_lohuc"]
+[ext_resource type="Script" uid="uid://bxatsqrp314fu" path="res://weapons/weapon.gd" id="1_1rq67"]
+[ext_resource type="Script" uid="uid://ddbacbh2et0s1" path="res://weapons/hitscan.gd" id="2_lohuc"]
 [ext_resource type="PackedScene" uid="uid://dlle8clnyh4c7" path="res://effects/muzzle_flash.tscn" id="3_83ruq"]
 [ext_resource type="PackedScene" uid="uid://c1116ibf8r7p8" path="res://effects/BulletImpact.tscn" id="5_jj2mn"]
 [ext_resource type="PackedScene" uid="uid://b78ndks4v25tv" path="res://effects/BloodImpact.tscn" id="6_8ihyq"]
@@ -47,8 +47,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_b3glj"]
 _data = {
-"LightFlash": SubResource("Animation_swawb"),
-"RESET": SubResource("Animation_r27fl")
+&"LightFlash": SubResource("Animation_swawb"),
+&"RESET": SubResource("Animation_r27fl")
 }
 
 [node name="Pistol" type="Node3D" node_paths=PackedStringArray("caster")]

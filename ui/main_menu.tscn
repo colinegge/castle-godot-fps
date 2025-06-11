@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://btxhx4sl07dxk"]
 
-[ext_resource type="Script" path="res://ui/main_menu.gd" id="2_cgw2e"]
+[ext_resource type="Script" uid="uid://mj8k0x1ibdn3" path="res://ui/main_menu.gd" id="2_cgw2e"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_5a7de"]
 font_size = 256

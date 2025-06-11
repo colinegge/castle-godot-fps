@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://blfy5p65t4u2a"]
 
 [ext_resource type="SphereMesh" uid="uid://byiob61sdgt63" path="res://effects/Particles_Blood.tres" id="1_qtfg8"]
-[ext_resource type="Script" path="res://effects/fx_particle.gd" id="2_nx8cu"]
+[ext_resource type="Script" uid="uid://yxlsihy3bywl" path="res://effects/fx_particle.gd" id="2_nx8cu"]
 
 [sub_resource type="Curve" id="Curve_83ks3"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.686486, 1), -0.0945801, -0.0945801, 0, 0, Vector2(1, 0), -3.71444, 0.0, 0, 0]

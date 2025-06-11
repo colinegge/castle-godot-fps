@@ -1,11 +1,11 @@
 [gd_scene load_steps=7 format=3 uid="uid://xk4aklkbhhqf"]
 
-[ext_resource type="Script" path="res://enemies/enemy_states/enemy_state_machine.gd" id="1_y53at"]
-[ext_resource type="Script" path="res://enemies/enemy_states/idle_state.gd" id="2_w7iqf"]
-[ext_resource type="Script" path="res://enemies/enemy_states/transition_check_range.gd" id="3_ogoet"]
-[ext_resource type="Script" path="res://enemies/enemy_states/chase_state.gd" id="4_0twa8"]
-[ext_resource type="Script" path="res://enemies/enemy_states/attack_state.gd" id="5_ovl32"]
-[ext_resource type="Script" path="res://enemies/enemy_states/dead_state.gd" id="6_uiryo"]
+[ext_resource type="Script" uid="uid://b0f5rjerbag7" path="res://enemies/enemy_states/enemy_state_machine.gd" id="1_y53at"]
+[ext_resource type="Script" uid="uid://bf102iwk3v0kk" path="res://enemies/enemy_states/idle_state.gd" id="2_w7iqf"]
+[ext_resource type="Script" uid="uid://dtcfakxuw8mc5" path="res://enemies/enemy_states/transition_check_range.gd" id="3_ogoet"]
+[ext_resource type="Script" uid="uid://bti7qut5dvxiy" path="res://enemies/enemy_states/chase_state.gd" id="4_0twa8"]
+[ext_resource type="Script" uid="uid://bgj0swl5geg8g" path="res://enemies/enemy_states/attack_state.gd" id="5_ovl32"]
+[ext_resource type="Script" uid="uid://c43wl6qjrs0ha" path="res://enemies/enemy_states/dead_state.gd" id="6_uiryo"]
 
 [node name="SkeletonBehavior" type="Node" node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_y53at")

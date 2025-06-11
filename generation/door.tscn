@@ -1,9 +1,9 @@
 [gd_scene load_steps=9 format=3 uid="uid://4ha2io6yj0lw"]
 
-[ext_resource type="Script" path="res://generation/door.gd" id="1_h5to0"]
+[ext_resource type="Script" uid="uid://b4ouatdnt0ej7" path="res://generation/door.gd" id="1_h5to0"]
 [ext_resource type="Material" uid="uid://deiatm8yhmttg" path="res://materials/Door.tres" id="2_ki8ut"]
 [ext_resource type="Material" uid="uid://c4kthlx651mnv" path="res://materials/grey_checker.tres" id="2_mbb1b"]
-[ext_resource type="Script" path="res://generation/remove_on_start.gd" id="4_foqrf"]
+[ext_resource type="Script" uid="uid://dhna2nyjj5me7" path="res://generation/remove_on_start.gd" id="4_foqrf"]
 [ext_resource type="PackedScene" uid="uid://bscji6m8wwi2a" path="res://models/Column_Thin_Half_-col.glb" id="4_sspll"]
 [ext_resource type="PackedScene" uid="uid://bgh70uqj53gho" path="res://models/Column_Thin_-col.glb" id="5_wvdrk"]
 

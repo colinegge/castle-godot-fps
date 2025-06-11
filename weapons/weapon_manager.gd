@@ -50,6 +50,7 @@ func disable_all_weapons():
 		weapon.hide()
 	
 func try_attack(attack_input_just_pressed: bool, attack_input_held: bool):
+	await get_tree().physics_frame
 	current_weapon.attack(attack_input_just_pressed, attack_input_held)
 	
 func on_weapon_fired(weapon):

@@ -1,11 +1,11 @@
 [gd_scene load_steps=7 format=3 uid="uid://evau5gg1gsym"]
 
-[ext_resource type="Script" path="res://enemies/enemy_states/enemy_state_machine.gd" id="1_fx3no"]
-[ext_resource type="Script" path="res://enemies/enemy_states/idle_state.gd" id="2_kl10j"]
-[ext_resource type="Script" path="res://enemies/enemy_states/transition_check_range.gd" id="3_uj8gp"]
-[ext_resource type="Script" path="res://enemies/enemy_states/chase_state.gd" id="4_tqufy"]
-[ext_resource type="Script" path="res://enemies/ranged_attack_state.gd" id="6_06dgu"]
-[ext_resource type="Script" path="res://enemies/enemy_states/dead_state.gd" id="6_ttf8y"]
+[ext_resource type="Script" uid="uid://b0f5rjerbag7" path="res://enemies/enemy_states/enemy_state_machine.gd" id="1_fx3no"]
+[ext_resource type="Script" uid="uid://bf102iwk3v0kk" path="res://enemies/enemy_states/idle_state.gd" id="2_kl10j"]
+[ext_resource type="Script" uid="uid://dtcfakxuw8mc5" path="res://enemies/enemy_states/transition_check_range.gd" id="3_uj8gp"]
+[ext_resource type="Script" uid="uid://bti7qut5dvxiy" path="res://enemies/enemy_states/chase_state.gd" id="4_tqufy"]
+[ext_resource type="Script" uid="uid://d18c8lv4d1wg5" path="res://enemies/ranged_attack_state.gd" id="6_06dgu"]
+[ext_resource type="Script" uid="uid://c43wl6qjrs0ha" path="res://enemies/enemy_states/dead_state.gd" id="6_ttf8y"]
 
 [node name="MageBehavior" type="Node" node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_fx3no")

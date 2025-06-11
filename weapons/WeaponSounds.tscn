@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://blfky51s3jnox"]
 
-[ext_resource type="Script" path="res://weapons/weapon_sounds.gd" id="1_lc0mn"]
+[ext_resource type="Script" uid="uid://rkorxi2xth6p" path="res://weapons/weapon_sounds.gd" id="1_lc0mn"]
 
 [node name="WeaponSounds" type="AudioStreamPlayer"]
 script = ExtResource("1_lc0mn")

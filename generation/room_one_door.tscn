@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://ns2y56b6l0le"]
 
-[ext_resource type="Script" path="res://generation/room.gd" id="1_u8gor"]
+[ext_resource type="Script" uid="uid://besqfm0ytafgs" path="res://generation/room.gd" id="1_u8gor"]
 [ext_resource type="Material" uid="uid://c4kthlx651mnv" path="res://materials/grey_checker.tres" id="2_qofxo"]
 [ext_resource type="PackedScene" uid="uid://4ha2io6yj0lw" path="res://generation/door.tscn" id="3_17mha"]
 

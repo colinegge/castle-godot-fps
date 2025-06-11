@@ -76,7 +76,7 @@ tracks/2/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_d33j1"]
 _data = {
-"explosion_effect": SubResource("Animation_s2rn8")
+&"explosion_effect": SubResource("Animation_s2rn8")
 }
 
 [node name="explosion_effect" type="Node3D"]

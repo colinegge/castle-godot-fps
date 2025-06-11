@@ -1,12 +1,12 @@
 [gd_scene load_steps=9 format=3 uid="uid://cusv3ge1us8n0"]
 
-[ext_resource type="Script" path="res://generation/spawner.gd" id="1_d8qbd"]
+[ext_resource type="Script" uid="uid://pi5h6noirw6i" path="res://generation/spawner.gd" id="1_d8qbd"]
 [ext_resource type="PackedScene" uid="uid://bie2wqhba1pdf" path="res://enemies/skeleton_enemy.tscn" id="2_jhfn2"]
 [ext_resource type="PackedScene" uid="uid://ulp8kw70xy21" path="res://enemies/mage_enemy.tscn" id="3_d5h1b"]
 [ext_resource type="Material" uid="uid://cy3gss6ho8iyb" path="res://materials/orange_checker.tres" id="4_bw5d2"]
 [ext_resource type="PackedScene" uid="uid://cw0wpx27754st" path="res://enemies/slime_enemy.tscn" id="4_vo2fx"]
 [ext_resource type="PackedScene" uid="uid://bxvl238unosv7" path="res://effects/spawn_effect.tscn" id="5_ok7ek"]
-[ext_resource type="Script" path="res://generation/remove_on_start.gd" id="5_rynk5"]
+[ext_resource type="Script" uid="uid://dhna2nyjj5me7" path="res://generation/remove_on_start.gd" id="5_rynk5"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hqsdn"]
 height = 0.103

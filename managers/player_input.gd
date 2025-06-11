@@ -29,8 +29,7 @@ func _unhandled_input(event) -> void:
 		return
 		
 	if event is InputEventMouseMotion:
-		look = event.relative
-		input_look.emit(look)
+		look += event.relative
 	
 	if event is InputEventKey and event.pressed:
 		if event.keycode in hotkeys:
@@ -44,4 +43,8 @@ func _unhandled_input(event) -> void:
 func _process(delta) -> void:
 	if Game.current_state == Game.game_state.MENU:
 		return
+		
 	input_try_attack.emit(Input.is_action_just_pressed("fire"), Input.is_action_pressed("fire"))
+	
+	input_look.emit(look)
+	look = Vector2.ZERO

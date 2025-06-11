@@ -1,10 +1,10 @@
 [gd_scene load_steps=7 format=3 uid="uid://2v78tc6h8rhd"]
 
-[ext_resource type="Script" path="res://managers/game_manager.gd" id="1_guw7a"]
-[ext_resource type="Script" path="res://managers/menu_manager.gd" id="2_0bpmo"]
+[ext_resource type="Script" uid="uid://cem26qt7g4oft" path="res://managers/game_manager.gd" id="1_guw7a"]
+[ext_resource type="Script" uid="uid://c0dye55j5trx6" path="res://managers/menu_manager.gd" id="2_0bpmo"]
 [ext_resource type="PackedScene" uid="uid://dwygvieydbisf" path="res://ui/pause_menu.tscn" id="2_jsh6r"]
 [ext_resource type="PackedScene" uid="uid://btxhx4sl07dxk" path="res://ui/main_menu.tscn" id="2_otpqp"]
-[ext_resource type="Script" path="res://ui/dead_menu.gd" id="4_3q656"]
+[ext_resource type="Script" uid="uid://b7qysd2snje7m" path="res://ui/dead_menu.gd" id="4_3q656"]
 [ext_resource type="PackedScene" uid="uid://dwi81671kemvf" path="res://ui/dead_menu.tscn" id="4_641ks"]
 
 [node name="GameManager" type="Node" node_paths=PackedStringArray("menu_manager")]
