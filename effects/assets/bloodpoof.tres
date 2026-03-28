@@ -1,4 +1,4 @@
-[gd_resource type="ParticleProcessMaterial" load_steps=5 format=3 uid="uid://b5po2ktr7exrb"]
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://b5po2ktr7exrb"]
 
 [sub_resource type="Gradient" id="Gradient_xln0m"]
 offsets = PackedFloat32Array(0, 0.316988, 0.7014, 1)
