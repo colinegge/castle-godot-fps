@@ -3,10 +3,10 @@ class_name PlayerCharacter
 
 signal player_died
 
-@export var health : Health
-@export var player_input : PlayerInput
-@export var weapon_manager : WeaponManager
-@export var sound : EnemySoundEffects
+@onready var health: Health = $Health
+@onready var player_input : PlayerInput = $PlayerInput
+@onready var weapon_manager : WeaponManager = $WeaponManager
+@onready var sound : EnemySoundEffects = $SoundEffects
 
 #transforms
 @onready var head := $Head

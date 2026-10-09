@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bdhwu86ylnh4x"]
+[gd_scene format=3 uid="uid://bdhwu86ylnh4x"]
 
 [sub_resource type="Gradient" id="Gradient_4e5al"]
 offsets = PackedFloat32Array(0, 0.132353, 0.758782)
@@ -79,9 +79,9 @@ _data = {
 &"explosion_effect": SubResource("Animation_s2rn8")
 }
 
-[node name="explosion_effect" type="Node3D"]
+[node name="explosion_effect" type="Node3D" unique_id=1431366795]
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=417240131]
 cast_shadow = 0
 emitting = false
 amount = 25
@@ -89,17 +89,16 @@ lifetime = 0.75
 one_shot = true
 explosiveness = 1.0
 fixed_fps = 0
+trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_vf8ys")
 draw_pass_1 = SubResource("SphereMesh_4mqj2")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="."]
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1622025518]
 light_color = Color(0.968627, 0.243137, 1, 1)
 light_energy = 5.0
 shadow_enabled = true
 omni_range = 13.3294
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_d33j1")
-}
-autoplay = "explosion_effect"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2086513087]
+libraries/ = SubResource("AnimationLibrary_d33j1")
+autoplay = &"explosion_effect"
