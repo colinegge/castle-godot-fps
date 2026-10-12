@@ -13,7 +13,23 @@ signal player_died
 @onready var camera := $Head/Camera
 @onready var aim_position := $Head/Camera/FirePoint
 
+#look state
+var yaw := 0.0
+var pitch := 0.0
+var move_input := Vector2.ZERO
+var camera_offset : Vector3
+
 func _ready() -> void:
+	# don't interpolate mouselook
+	camera_offset = head.position + camera.position
+	yaw = head.rotation.y
+	pitch = camera.rotation.x
+	head.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	camera.top_level = true
+	update_camera_transform()
+
+
 	weapon_manager.init(aim_position)
 	health.health_changed.connect(took_damage)
 	health.health_depleted.connect(die)
@@ -26,15 +42,24 @@ func _ready() -> void:
 	player_input.input_try_attack.connect(weapon_manager.try_attack)
 	player_input.input_switch_to_weapon.connect(weapon_manager.switch_to_weapon)
 	
-func update_direction(input_dir : Vector2) -> void:	
-	var new_direction = (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	set_direction(new_direction)
-	
+func update_direction(input_dir : Vector2) -> void:
+	move_input = input_dir
+
 func update_camera(motion : Vector2) -> void:
-	print("update camera")
-	head.rotate_y(-motion.x * player_input.mouse_sensitivity * .0001)
-	camera.rotate_x(-motion.y * player_input.mouse_sensitivity * .0001)
-	camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+	yaw -= motion.x * player_input.mouse_sensitivity * .0001
+	pitch = clamp(pitch - motion.y * player_input.mouse_sensitivity * .0001, deg_to_rad(-89), deg_to_rad(89))
+	head.rotation.y = yaw
+
+func update_camera_transform() -> void:
+	var origin := get_global_transform_interpolated() * camera_offset
+	camera.global_transform = Transform3D(Basis.from_euler(Vector3(pitch, yaw, 0)), origin)
+
+func _process(_delta: float) -> void:
+	update_camera_transform()
+
+func _physics_process(delta: float) -> void:
+	set_direction((Basis(Vector3.UP, yaw) * Vector3(move_input.x, 0, move_input.y)).normalized())
+	super(delta)
 
 func took_damage() -> void:
 	sound.on_hit()
