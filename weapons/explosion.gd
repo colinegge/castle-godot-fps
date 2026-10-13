@@ -20,7 +20,7 @@ func _explode() -> void:
 	
 	for body in get_overlapping_bodies():
 		if body is RigidBody3D:
-			var body_center = body.global_position + body.to_global(body.center_of_mass)
+			var body_center = body.to_global(body.center_of_mass)
 			force_dir = global_position.direction_to(body_center)
 			body.apply_central_impulse(force_dir * force)
 			

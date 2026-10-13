@@ -1,5 +1,5 @@
 extends AudioStreamPlayer
-class_name EnemySoundEffects
+class_name SoundEffects
 
 @export var hit_sound : AudioStream
 @export var death_sound : AudioStream

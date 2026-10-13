@@ -32,11 +32,12 @@ func init(_position:Node3D):
 	switch_to_weapon(default_weapon)
 	
 func switch_to_weapon(slot_index:int):
-	if slot_index < 0 or slot_index >= weapon_slots.size():
+	if slot_index < 0 or slot_index >= weapons.size():
 		return
-	if !weapon_slots[current_slot]:
+	if !weapon_slots.get(slot_index, false):
 		return
 	disable_all_weapons()
+	current_slot = slot_index
 	current_weapon = weapons[slot_index]
 	current_weapon.show()
 #	if cur_weapon.has_method("set_active"):
@@ -50,7 +51,6 @@ func disable_all_weapons():
 		weapon.hide()
 	
 func try_attack(attack_input_just_pressed: bool, attack_input_held: bool):
-	await get_tree().physics_frame
 	current_weapon.attack(attack_input_just_pressed, attack_input_held)
 	
 func on_weapon_fired(weapon):

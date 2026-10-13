@@ -29,14 +29,16 @@ func pause() -> void:
 	menu_manager.open_menu(menu_manager.pause_menu)
 	
 func on_player_died():
+	current_state = game_state.MENU
 	Engine.time_scale = 0.1
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	menu_manager.open_menu(menu_manager.dead_menu)
 
 func restart():
 	Engine.time_scale = 1
+	get_tree().paused = false
 	get_tree().reload_current_scene()
-	quit_to_main()
+	play()
 
 func quit_to_main() -> void:
 	current_state = game_state.MENU

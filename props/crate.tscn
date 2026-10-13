@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://bh5ayn68hsnfm"]
 
-[ext_resource type="Texture2D" uid="uid://dl4o211thu75n" path="res://textures/LittleMartianTextures/CRATE_3C.PNG" id="1_l14fl"]
+[ext_resource type="Texture2D" uid="uid://dl4o211thu75n" path="res://textures/LittleMartianTextures/CRATE_3C.png" id="1_l14fl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ml3i3"]
 

@@ -20,3 +20,6 @@ mono_crash.*.json
 *.old
 *.old.*
 
+
+# Godot editor temp saves
+*.tmp

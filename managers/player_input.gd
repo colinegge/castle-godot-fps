@@ -7,7 +7,8 @@ signal input_try_jump
 signal input_try_attack
 signal input_switch_to_weapon(weapon_index : int)
 
-@export var mouse_sensitivity := 50
+## degrees per pixel
+@export_range(0.01, 1.0, 0.005) var mouse_sensitivity : float = 0.115
 
 var hotkeys = {
 	KEY_1: 0,
@@ -36,10 +37,10 @@ func _unhandled_input(event) -> void:
 		if event.is_action_pressed("jump"):
 			input_try_jump.emit()
 
-	input_direction.emit(Input.get_vector("left", "right", "forward", "back"))
-	
-func _process(delta) -> void:
+func _physics_process(_delta) -> void:
 	if Game.current_state == Game.game_state.MENU:
+		input_direction.emit(Vector2.ZERO)
 		return
-		
+
+	input_direction.emit(Input.get_vector("left", "right", "forward", "back"))
 	input_try_attack.emit(Input.is_action_just_pressed("fire"), Input.is_action_pressed("fire"))

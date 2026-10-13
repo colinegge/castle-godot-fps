@@ -13,10 +13,15 @@ func spawn() -> void:
 	var new_enemy = enemies.pick_random().instantiate()
 	get_parent().add_child(new_enemy)
 	new_enemy.global_position = global_position
-	new_enemy.scale = Vector3(0,0,0)
-	var tween = get_tree().create_tween()
-	tween.tween_property(new_enemy, "scale", Vector3(1,1,1), 0.5)
-	
+	var tween = new_enemy.create_tween().set_parallel()
+	for child in new_enemy.get_children():
+		if child is VisualInstance3D or (child is Node3D and child.find_children("*", "VisualInstance3D", true, false).size() > 0):
+			if child is CollisionObject3D:
+				continue
+			var target_scale : Vector3 = child.scale
+			child.scale = Vector3.ZERO
+			tween.tween_property(child, "scale", target_scale, 0.5)
+
 	var effect = spawn_effect.instantiate()
 	get_tree().current_scene.add_child(effect)
 	effect.global_position = global_position

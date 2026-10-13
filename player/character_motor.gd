@@ -7,14 +7,17 @@ class_name CharacterMotor
 @export var acceleration_air := 1.0
 @export var gravity := 30.0
 @export var jump_velocity := 5.0
+@export var coyote_time := 0.1
+@export var jump_buffer_time := 0.1
 @export var turn_speed := 0.1
 
 #movement status
 @onready var acceleration := acceleration_ground
 var direction := Vector3()
-var gravity_vector := Vector3()
 var added_velocity := Vector3()
-var jump_queued := false
+var jump_buffer_timer := 0.0
+var time_since_grounded := 0.0
+var can_jump := false
 
 func set_direction(_direction : Vector3):
 	direction = _direction
@@ -32,29 +35,37 @@ func rotate_towards(_target : Vector3,_delta):
 	global_transform = Transform3D(Basis(wrotation), global_transform.origin)
 
 func try_jump():
-	jump_queued = true
+	jump_buffer_timer = jump_buffer_time
+
+func clear_jump_buffer():
+	jump_buffer_timer = 0.0
 	
 func add_velocity(_vector : Vector3):
 	added_velocity += _vector
 
 func _physics_process(delta):
-	
 	if is_on_floor():
 		acceleration = acceleration_ground
-		gravity_vector = Vector3.ZERO
-
-		if jump_queued:
-			added_velocity = Vector3.UP * jump_velocity
-
+		time_since_grounded = 0.0
+		can_jump = true
 	else:
 		acceleration = acceleration_air
-		gravity_vector = Vector3.DOWN * gravity * delta
-	
-	velocity = velocity.lerp(direction * move_speed, acceleration * delta)
+		time_since_grounded += delta
+		velocity.y -= gravity * delta
+
+	if jump_buffer_timer > 0.0 and can_jump and time_since_grounded <= coyote_time:
+		velocity.y = jump_velocity
+		can_jump = false
+		jump_buffer_timer = 0.0
+	else:
+		jump_buffer_timer = maxf(jump_buffer_timer - delta, 0.0)
+
+	var weight := 1.0 - exp(-acceleration * delta)
+	var horizontal := Vector3(velocity.x, 0, velocity.z).lerp(Vector3(direction.x, 0, direction.z) * move_speed, weight)
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
 	velocity += added_velocity
-	velocity += gravity_vector
-	
+
 	move_and_slide()
 
 	added_velocity = Vector3.ZERO
-	jump_queued = false

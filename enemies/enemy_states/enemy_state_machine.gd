@@ -50,14 +50,8 @@ func transition_to(state_name: String, msg: Dictionary = {}) -> void:
 	emit_signal("transitioned", state.name)
 
 func evaluate_transitions(_state : EnemyState) -> void:
-	if transitions_dictionary.has(_state.name):
-		for transition in transitions_dictionary[state.name]:
-			var to_state = transition.evaluate()
-			if to_state:
-				transition_to(to_state.name)
-	
-	for child in _state.get_children():
-			if child is EnemyStateTransition:
-				var to_state = child.evaluate()
-				if to_state != null:
-					transition_to(to_state.name)
+	for transition in transitions_dictionary.get(_state.name, []):
+		var to_state : EnemyState = transition.evaluate()
+		if to_state:
+			transition_to(to_state.name)
+			return

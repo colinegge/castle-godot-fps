@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://tcxaauvpfdyf" path="res://enemies/hitbox.tscn" id="4_nyjv5"]
 [ext_resource type="Script" uid="uid://baetjr7vdqrp0" path="res://enemies/gd_character_velocity.gd" id="10_v7xqg"]
 [ext_resource type="Script" uid="uid://ci4fsfsmgv0t4" path="res://enemies/damage_effects.gd" id="12_csyo5"]
-[ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://enemies/enemy_sound_effects.gd" id="12_ixmhm"]
+[ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://enemies/sound_effects.gd" id="12_ixmhm"]
 [ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="13_gjn2d"]
 [ext_resource type="AudioStream" uid="uid://wdx7omhsqvyw" path="res://prototyping/audio/half_life/agrunt/ag_pain1.wav" id="14_2oxg5"]
 [ext_resource type="PackedScene" uid="uid://blfy5p65t4u2a" path="res://effects/Particles_EnemyDed.tscn" id="17_8ucow"]

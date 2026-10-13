@@ -13,7 +13,7 @@
 [ext_resource type="Shader" uid="uid://bh4xhqj5ldbhu" path="res://shaders/Palette.gdshader" id="9_s74f4"]
 [ext_resource type="Texture2D" uid="uid://bsi6555vx7a0t" path="res://shaders/mulfok32-1x.png" id="10_ojuja"]
 [ext_resource type="Script" uid="uid://dm1rpv1tkgowt" path="res://enemies/hitbox.gd" id="11_rfr05"]
-[ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://enemies/enemy_sound_effects.gd" id="12_iejsq"]
+[ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://enemies/sound_effects.gd" id="12_iejsq"]
 [ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="13_odgc3"]
 [ext_resource type="AudioStream" uid="uid://wdx7omhsqvyw" path="res://prototyping/audio/half_life/agrunt/ag_pain1.wav" id="14_8wh2o"]
 [ext_resource type="Script" uid="uid://doh2hxm2bqr6j" path="res://managers/player_input.gd" id="15_oe6ka"]
@@ -38,7 +38,7 @@ jump_velocity = 10.0
 
 [node name="PlayerInput" type="Node" parent="." unique_id=1167116080]
 script = ExtResource("15_oe6ka")
-mouse_sensitivity = 20
+mouse_sensitivity = 0.115
 
 [node name="Head" type="Node3D" parent="." unique_id=2130683682]
 

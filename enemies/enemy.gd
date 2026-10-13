@@ -15,7 +15,7 @@ signal died
 @export var health : Health
 @export var damage_zone : Area3D
 @export var vfx : EnemyVisualEffects
-@export var sfx : EnemySoundEffects
+@export var sfx : SoundEffects
 @export var animation_player : AnimationPlayer
 
 @onready var alive := true

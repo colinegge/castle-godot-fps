@@ -19,9 +19,11 @@ func _process(delta):
 	pass
 	
 func take_damage(damage):
-	if(hp > 0):
-		hp -= damage
-		health_changed.emit()
-	else:
+	if hp <= 0:
+		return
+
+	hp = maxf(hp - damage, 0)
+	health_changed.emit()
+	if hp <= 0:
 		health_depleted.emit()
-		
+

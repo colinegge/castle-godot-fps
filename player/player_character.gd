@@ -6,21 +6,19 @@ signal player_died
 @onready var health: Health = $Health
 @onready var player_input : PlayerInput = $PlayerInput
 @onready var weapon_manager : WeaponManager = $WeaponManager
-@onready var sound : EnemySoundEffects = $SoundEffects
+@onready var sound : SoundEffects = $SoundEffects
 
 #transforms
 @onready var head := $Head
 @onready var camera := $Head/Camera
 @onready var aim_position := $Head/Camera/FirePoint
 
-#look state
 var yaw := 0.0
 var pitch := 0.0
 var move_input := Vector2.ZERO
 var camera_offset : Vector3
 
 func _ready() -> void:
-	# don't interpolate mouselook
 	camera_offset = head.position + camera.position
 	yaw = head.rotation.y
 	pitch = camera.rotation.x
@@ -46,8 +44,9 @@ func update_direction(input_dir : Vector2) -> void:
 	move_input = input_dir
 
 func update_camera(motion : Vector2) -> void:
-	yaw -= motion.x * player_input.mouse_sensitivity * .0001
-	pitch = clamp(pitch - motion.y * player_input.mouse_sensitivity * .0001, deg_to_rad(-89), deg_to_rad(89))
+	var radians_per_pixel := deg_to_rad(player_input.mouse_sensitivity)
+	yaw -= motion.x * radians_per_pixel
+	pitch = clamp(pitch - motion.y * radians_per_pixel, deg_to_rad(-89), deg_to_rad(89))
 	head.rotation.y = yaw
 
 func update_camera_transform() -> void:
@@ -68,7 +67,9 @@ func die() -> void:
 	Game.on_player_died()
 	sound.on_die()
 	player_died.emit()
-	
+	move_input = Vector2.ZERO
+	clear_jump_buffer()
+
 	player_input.input_direction.disconnect(update_direction)
 	player_input.input_look.disconnect(update_camera)
 	player_input.input_try_jump.disconnect(try_jump)
