@@ -14,7 +14,7 @@ func _ready():
 	add_child(attack_timer)
 
 func tick(_delta: float) -> void:
-	enemy.character_velocity.decelerate()
+	enemy.set_direction(Vector3.ZERO)
 	
 	enemy.aim_towards(enemy.aggro_target.global_position, _delta)
 	

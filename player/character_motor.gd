@@ -23,15 +23,14 @@ func set_direction(_direction : Vector3):
 	direction = _direction
 	
 func rotate_towards_velocity(_delta):
-	rotate_towards(transform.origin + velocity, _delta)
+	rotate_towards(global_position + velocity, _delta)
 
-#i don't know how this works yet
-func rotate_towards(_target : Vector3,_delta):
-	var global_pos = global_transform.origin
-	var player_pos = _target
-	var rotation_speed = turn_speed
-	var wtransform = global_transform.looking_at(Vector3(player_pos.x,global_pos.y,player_pos.z),Vector3(0,1,0))
-	var wrotation = Quaternion(global_transform.basis).slerp(Quaternion(wtransform.basis), rotation_speed)
+func rotate_towards(_target : Vector3, _delta, _speed := turn_speed):
+	var flat_target := Vector3(_target.x, global_position.y, _target.z)
+	if global_position.distance_squared_to(flat_target) < 0.0001:
+		return
+	var wtransform := global_transform.looking_at(flat_target, Vector3.UP)
+	var wrotation := Quaternion(global_transform.basis).slerp(Quaternion(wtransform.basis), _speed)
 	global_transform = Transform3D(Basis(wrotation), global_transform.origin)
 
 func try_jump():

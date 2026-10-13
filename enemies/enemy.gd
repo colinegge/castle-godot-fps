@@ -1,17 +1,15 @@
-extends CharacterBody3D
+extends CharacterMotor
 class_name Enemy
 
 signal took_damage
 signal died
 
 @export_category("Settings")
-@export var turn_speed := 0.1
 @export var aim_speed := 0.05
 
 @export_category("References")
 @export var ai : EnemyStateMachine
 @export var pathfinding : GDPathfinding
-@export var character_velocity : GDCharacterVelocity
 @export var health : Health
 @export var damage_zone : Area3D
 @export var vfx : EnemyVisualEffects
@@ -24,6 +22,8 @@ signal died
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	add_to_group("enemies")
+	# move after the ai picks a direction this tick
+	process_physics_priority = 1
 	aggro_target = Game.player
 	
 	ai.initialize(self)
@@ -48,7 +48,7 @@ func _on_animation_attackmethod(_name):
 
 func die():
 	$Hitbox.queue_free()
-	$CollisionShape.queue_free()
+	collision_layer = 0
 	alive = false
 	ai.transition_to("Dead")
 	health.health_depleted.disconnect(die)
@@ -64,11 +64,3 @@ func aim_towards(point: Vector3, delta:float):
 		turn_amount = angle
 	
 	rotate_object_local(Vector3.UP, - turn_amount*turn_dir)
-	
-func rotate_towards_velocity(_delta):
-	rotate_towards(global_position + velocity, _delta, turn_speed)
-
-func rotate_towards(_target : Vector3, _delta, _speed):
-	var wtransform = global_transform.looking_at(Vector3(_target.x,global_position.y,_target.z),Vector3(0,1,0))
-	var wrotation = Quaternion(global_transform.basis).slerp(Quaternion(wtransform.basis), _speed)
-	global_transform = Transform3D(Basis(wrotation), global_transform.origin)

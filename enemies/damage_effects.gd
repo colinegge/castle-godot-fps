@@ -14,5 +14,5 @@ func on_hit():
 
 func on_dead():
 	var new_particles = dead_particles.instantiate()
-	new_particles.global_position = owner.global_position + Vector3(0,1.5,0)
 	add_child(new_particles)
+	new_particles.global_position = owner.global_position + Vector3(0,1.5,0)
