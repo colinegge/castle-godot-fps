@@ -19,7 +19,9 @@ func initialize() -> void:
 	
 
 func select_random_unconnected_door() -> Door:
-	return doors[randi_range(0, doors.size()-1)] as Door
+	if doors.is_empty():
+		return null
+	return doors.pick_random()
 
 func connect_door(door:Door, exit:bool) -> void:
 	door.closed_door.queue_free()

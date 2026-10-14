@@ -34,14 +34,15 @@ func hit():
 	vfx.on_hit()
 	if(alive):
 		sfx.on_hit()
-#	chase player if hit from a distance
-	if(ai.state.name == "Idle"):
-		ai.transition_to("Chase")
+	if ai.state is IdleState:
+		var chase := ai.get_state_of_type(ChaseState)
+		if chase:
+			ai.transition_to_state(chase)
 		
 func attack():
 	animation_player.play("Attack1")
 	
-func _on_animation_attackmethod(_name):
+func _on_animation_attackmethod(_name = null):
 	for area in damage_zone.get_overlapping_areas():
 		if area is Hitbox:
 			area.hit(5.0)

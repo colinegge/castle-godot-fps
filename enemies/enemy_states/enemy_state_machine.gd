@@ -16,7 +16,7 @@ func initialize(_enemy : Enemy) -> void:
 	enemy = _enemy
 	initialize_states()
 	state = initial_state
-	state.enter()
+	enter_state(state)
 
 func _physics_process(delta):
 	if state:
@@ -43,15 +43,28 @@ func add_transitions(_state:EnemyState) -> void:
 func transition_to(state_name: String, msg: Dictionary = {}) -> void:
 	if not has_node(state_name):
 		return
-		
+	transition_to_state(get_node(state_name) as EnemyState)
+
+func transition_to_state(new_state: EnemyState) -> void:
 	state.exit()
-	state = get_node(state_name) as EnemyState
-	state.enter()
-	emit_signal("transitioned", state.name)
+	state = new_state
+	enter_state(state)
+	transitioned.emit(state.name)
+
+func enter_state(_state: EnemyState) -> void:
+	for transition in transitions_dictionary.get(_state.name, []):
+		transition.on_state_enter()
+	_state.enter()
+
+func get_state_of_type(type: Variant) -> EnemyState:
+	for child in get_children():
+		if is_instance_of(child, type):
+			return child
+	return null
 
 func evaluate_transitions(_state : EnemyState) -> void:
 	for transition in transitions_dictionary.get(_state.name, []):
 		var to_state : EnemyState = transition.evaluate()
 		if to_state:
-			transition_to(to_state.name)
+			transition_to_state(to_state)
 			return

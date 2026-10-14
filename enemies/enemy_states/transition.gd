@@ -5,5 +5,8 @@ class_name  EnemyStateTransition
 @export var to_state : EnemyState
 var enemy
 
+func on_state_enter() -> void:
+	pass
+
 func evaluate() -> EnemyState:
 	return null

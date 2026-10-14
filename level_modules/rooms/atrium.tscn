@@ -398,4 +398,3 @@ size = Vector3(26.5, 17, 22)
 bake_mask = 4294966271
 texture = ExtResource("13_m45gi")
 
-[connection signal="body_entered" from="Boundary" to="." method="_on_boundary_body_entered"]

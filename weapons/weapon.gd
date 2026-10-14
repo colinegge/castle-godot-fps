@@ -12,6 +12,7 @@ class_name Weapon
 @export var recoil_force := 0.2
 
 var aim_position : Node3D
+@onready var animation_player : AnimationPlayer = $AnimationPlayer
 
 var attack_timer : Timer
 var can_attack := true
@@ -28,10 +29,6 @@ func _ready():
 	attack_timer.one_shot = true
 	add_child(attack_timer)
 	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
-
 func init(_aimcast:Node3D):
 	aim_position = _aimcast
 	caster.set_cast_origin(aim_position)
@@ -48,8 +45,8 @@ func attack(attack_input_just_pressed: bool, attack_input_held: bool):
 
 	caster.fire(casts_per_attack, spread)
 
-	get_node("AnimationPlayer").stop()
-	get_node("AnimationPlayer").play("LightFlash")
+	animation_player.stop()
+	animation_player.play("LightFlash")
 	
 	fired.emit(self)
 	can_attack = false

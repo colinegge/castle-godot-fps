@@ -14,9 +14,6 @@ var hitboxes : Array
 func _ready():
 	hp = start_hp
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
 	
 func take_damage(damage):
 	if hp <= 0:
