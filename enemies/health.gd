@@ -23,4 +23,3 @@ func take_damage(damage):
 	health_changed.emit()
 	if hp <= 0:
 		health_depleted.emit()
-

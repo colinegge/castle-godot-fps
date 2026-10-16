@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://buemnbye4o4xv" path="res://weapons/shotgun.tscn" id="6_6jk8n"]
 [ext_resource type="AudioStream" path="res://weapons/pistol_shots.tres" id="9_pqu64"]
 [ext_resource type="Shader" uid="uid://bh4xhqj5ldbhu" path="res://shaders/Palette.gdshader" id="9_s74f4"]
-[ext_resource type="Texture2D" uid="uid://bsi6555vx7a0t" path="res://shaders/mulfok32-1x.png" id="10_ojuja"]
+[ext_resource type="Texture2D" uid="uid://bpq8oghjjjce0" path="res://shaders/darkseed-16-1x.png" id="10_a6bw2"]
 [ext_resource type="Script" uid="uid://dm1rpv1tkgowt" path="res://enemies/hitbox.gd" id="11_rfr05"]
 [ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://enemies/sound_effects.gd" id="12_iejsq"]
 [ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="13_odgc3"]
@@ -20,7 +20,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oxq4l"]
 shader = ExtResource("9_s74f4")
-shader_parameter/palette = ExtResource("10_ojuja")
+shader_parameter/palette = ExtResource("10_a6bw2")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wkc7r"]
 
@@ -38,7 +38,6 @@ jump_velocity = 10.0
 
 [node name="PlayerInput" type="Node" parent="." unique_id=1167116080]
 script = ExtResource("15_oe6ka")
-mouse_sensitivity = 0.115
 
 [node name="Head" type="Node3D" parent="." unique_id=2130683682]
 
@@ -135,7 +134,8 @@ weapon_container = NodePath("../Head/Camera/WeaponContainer")
 default_weapon = 1
 
 [node name="Hitbox" type="Area3D" parent="." unique_id=539773989]
-collision_mask = 7
+collision_layer = 256
+collision_mask = 0
 script = ExtResource("11_rfr05")
 
 [node name="HitBoxShape" type="CollisionShape3D" parent="Hitbox" unique_id=1875386641]

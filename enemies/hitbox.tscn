@@ -3,4 +3,6 @@
 [ext_resource type="Script" uid="uid://dm1rpv1tkgowt" path="res://enemies/hitbox.gd" id="1_sc7fj"]
 
 [node name="Hitbox" type="Area3D"]
+collision_layer = 256
+collision_mask = 0
 script = ExtResource("1_sc7fj")

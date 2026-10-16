@@ -44,7 +44,7 @@ func attack():
 	
 func _on_animation_attackmethod(_name = null):
 	for area in damage_zone.get_overlapping_areas():
-		if area is Hitbox:
+		if area is Hitbox and not area.owner.is_in_group("enemies"):
 			area.hit(5.0)
 
 func die():

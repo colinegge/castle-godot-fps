@@ -17,6 +17,8 @@ radius = 2.0
 script = ExtResource("2_84q8g")
 
 [node name="Hitbox" type="Area3D" parent="." index="3"]
+collision_layer = 256
+collision_mask = 0
 script = ExtResource("3_410ik")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" index="0"]
@@ -25,7 +27,7 @@ shape = SubResource("BoxShape3D_je8a6")
 
 [node name="Explosion" type="Area3D" parent="." index="4"]
 collision_layer = 0
-collision_mask = 15
+collision_mask = 271
 script = ExtResource("4_dtt8k")
 effect = ExtResource("5_6mrkb")
 radius = 3.0
