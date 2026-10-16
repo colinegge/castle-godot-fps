@@ -1,8 +1,8 @@
 [gd_scene load_steps=8 format=3 uid="uid://cjgmh0btsh7q0"]
 
 [ext_resource type="PackedScene" uid="uid://bh5ayn68hsnfm" path="res://props/crate.tscn" id="1_lwfq3"]
-[ext_resource type="Script" uid="uid://bawlqova26i8x" path="res://enemies/health.gd" id="2_84q8g"]
-[ext_resource type="Script" uid="uid://dm1rpv1tkgowt" path="res://enemies/hitbox.gd" id="3_410ik"]
+[ext_resource type="Script" uid="uid://bawlqova26i8x" path="res://components/health.gd" id="2_84q8g"]
+[ext_resource type="Script" uid="uid://dm1rpv1tkgowt" path="res://components/hitbox.gd" id="3_410ik"]
 [ext_resource type="Script" uid="uid://odi1dks16428" path="res://weapons/explosion.gd" id="4_dtt8k"]
 [ext_resource type="PackedScene" uid="uid://bdhwu86ylnh4x" path="res://effects/explosion_effect.tscn" id="5_6mrkb"]
 

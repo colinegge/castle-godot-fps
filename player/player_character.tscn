@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bbbbldww2lbj1" path="res://player/player_character.gd" id="1_lqsa3"]
 [ext_resource type="Script" uid="uid://doqlfdeohjyxe" path="res://player/lerp_container.gd" id="2_msjxy"]
 [ext_resource type="Script" uid="uid://db63d5ie0sg6c" path="res://weapons/weapon_manager.gd" id="2_q6m58"]
-[ext_resource type="Script" uid="uid://bawlqova26i8x" path="res://enemies/health.gd" id="2_ql7ik"]
+[ext_resource type="Script" uid="uid://bawlqova26i8x" path="res://components/health.gd" id="2_ql7ik"]
 [ext_resource type="PackedScene" uid="uid://wxs1tpvq12uh" path="res://weapons/pistol.tscn" id="3_qryiv"]
 [ext_resource type="Script" uid="uid://ccf3on6edpdka" path="res://player/subviewport_camera.gd" id="4_67ao8"]
 [ext_resource type="PackedScene" uid="uid://cvho6357sr0pl" path="res://weapons/machine_gun.tscn" id="5_flrvb"]
@@ -12,11 +12,11 @@
 [ext_resource type="AudioStream" path="res://weapons/pistol_shots.tres" id="9_pqu64"]
 [ext_resource type="Shader" uid="uid://bh4xhqj5ldbhu" path="res://shaders/Palette.gdshader" id="9_s74f4"]
 [ext_resource type="Texture2D" uid="uid://bpq8oghjjjce0" path="res://shaders/darkseed-16-1x.png" id="10_a6bw2"]
-[ext_resource type="Script" uid="uid://dm1rpv1tkgowt" path="res://enemies/hitbox.gd" id="11_rfr05"]
-[ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://enemies/sound_effects.gd" id="12_iejsq"]
+[ext_resource type="Script" uid="uid://dm1rpv1tkgowt" path="res://components/hitbox.gd" id="11_rfr05"]
+[ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://components/sound_effects.gd" id="12_iejsq"]
 [ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="13_odgc3"]
 [ext_resource type="AudioStream" uid="uid://wdx7omhsqvyw" path="res://prototyping/audio/half_life/agrunt/ag_pain1.wav" id="14_8wh2o"]
-[ext_resource type="Script" uid="uid://doh2hxm2bqr6j" path="res://managers/player_input.gd" id="15_oe6ka"]
+[ext_resource type="Script" uid="uid://doh2hxm2bqr6j" path="res://player/player_input.gd" id="15_oe6ka"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oxq4l"]
 shader = ExtResource("9_s74f4")

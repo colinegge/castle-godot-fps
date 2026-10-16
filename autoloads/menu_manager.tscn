@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" uid="uid://c0dye55j5trx6" path="res://autoloads/menu_manager.gd" id="2_0bpmo"]
+[ext_resource type="PackedScene" uid="uid://dwygvieydbisf" path="res://ui/pause_menu.tscn" id="2_jsh6r"]
+[ext_resource type="PackedScene" uid="uid://btxhx4sl07dxk" path="res://ui/main_menu.tscn" id="2_otpqp"]
+[ext_resource type="Script" uid="uid://b7qysd2snje7m" path="res://ui/dead_menu.gd" id="4_3q656"]
+[ext_resource type="PackedScene" uid="uid://dwi81671kemvf" path="res://ui/dead_menu.tscn" id="4_641ks"]
+
+[node name="Menus" type="Control" node_paths=PackedStringArray("main_menu", "pause_menu", "dead_menu")]
+process_mode = 3
+z_index = 5
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("2_0bpmo")
+main_menu = NodePath("MainMenu")
+pause_menu = NodePath("PauseMenu")
+dead_menu = NodePath("DeadMenu")
+
+[node name="DeadMenu" parent="." instance=ExtResource("4_641ks")]
+process_mode = 0
+visible = false
+layout_mode = 1
+mouse_filter = 1
+script = ExtResource("4_3q656")
+
+[node name="PauseMenu" parent="." instance=ExtResource("2_jsh6r")]
+process_mode = 0
+visible = false
+layout_mode = 1
+mouse_filter = 1
+
+[node name="MainMenu" parent="." instance=ExtResource("2_otpqp")]
+process_mode = 0
+layout_mode = 1
+mouse_filter = 1

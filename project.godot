@@ -21,9 +21,9 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Game="*res://managers/game_manager.tscn"
-Menus="*res://managers/menu_manager.tscn"
+Game="*res://autoloads/game_manager.tscn"
 EffectWarmup="*res://effects/effect_warmup.gd"
+Menus="*res://autoloads/menu_manager.tscn"
 
 [display]
 
@@ -33,7 +33,7 @@ window/stretch/mode="viewport"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/func_godot/plugin.cfg")
+enabled=PackedStringArray()
 
 [input]
 
@@ -92,6 +92,7 @@ world/region_use_async_iterations=false
 
 [physics]
 
+3d/run_on_separate_thread=true
 3d/physics_engine="Jolt Physics"
 common/physics_interpolation=true
 

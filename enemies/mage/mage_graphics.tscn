@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dkvulumhj3hsj" path="res://enemies/mage/mage.glb" id="1_diium"]
 [ext_resource type="Material" uid="uid://btmkx1bg38kit" path="res://enemies/skeleton/MonsterMaterial.tres" id="2_jkort"]
-[ext_resource type="Script" uid="uid://b4ov84b3hmckb" path="res://enemies/AnimationEvents.gd" id="2_rbxie"]
+[ext_resource type="Script" uid="uid://b4ov84b3hmckb" path="res://enemies/animation_events.gd" id="2_rbxie"]
 
 [node name="mage_graphics" instance=ExtResource("1_diium")]
 

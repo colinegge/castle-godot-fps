@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://2v78tc6h8rhd"]
+
+[ext_resource type="Script" uid="uid://cem26qt7g4oft" path="res://autoloads/game_manager.gd" id="1_guw7a"]
+
+[node name="GameManager" type="Node"]
+process_mode = 3
+script = ExtResource("1_guw7a")
+levels = Array[String](["mainlevel"])
+start_immediately = false

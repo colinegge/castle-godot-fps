@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://evau5gg1gsym"]
+
+[ext_resource type="Script" uid="uid://b0f5rjerbag7" path="res://enemies/states/enemy_state_machine.gd" id="1_fx3no"]
+[ext_resource type="Script" uid="uid://bf102iwk3v0kk" path="res://enemies/states/idle_state.gd" id="2_kl10j"]
+[ext_resource type="Script" uid="uid://dtcfakxuw8mc5" path="res://enemies/states/transition_check_range.gd" id="3_uj8gp"]
+[ext_resource type="Script" uid="uid://bti7qut5dvxiy" path="res://enemies/states/chase_state.gd" id="4_tqufy"]
+[ext_resource type="Script" uid="uid://d18c8lv4d1wg5" path="res://enemies/states/ranged_attack_state.gd" id="6_06dgu"]
+[ext_resource type="Script" uid="uid://c43wl6qjrs0ha" path="res://enemies/states/dead_state.gd" id="6_ttf8y"]
+[ext_resource type="Script" uid="uid://chvj6tfx2u5ik" path="res://enemies/states/stagger_state.gd" id="7_stagger"]
+[ext_resource type="Script" uid="uid://cbx7lut2wbdac" path="res://enemies/states/transition_timer.gd" id="8_recover"]
+[ext_resource type="Script" uid="uid://cxormpu8k37xn" path="res://enemies/states/strafe_state.gd" id="9_strafe"]
+
+[node name="MageBehavior" type="Node" unique_id=1095395131 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("1_fx3no")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="." unique_id=920551530]
+script = ExtResource("2_kl10j")
+
+[node name="InsideChaseRange" type="Node" parent="Idle" unique_id=585337162 node_paths=PackedStringArray("to_state")]
+script = ExtResource("3_uj8gp")
+range = 14.0
+to_state = NodePath("../../Chase")
+
+[node name="Chase" type="Node" parent="." unique_id=1178778961]
+script = ExtResource("4_tqufy")
+animation_name = "Walk"
+
+[node name="InsideAttackRange" type="Node" parent="Chase" unique_id=1686579045 node_paths=PackedStringArray("to_state")]
+script = ExtResource("3_uj8gp")
+range = 8.0
+to_state = NodePath("../../RangedAttack")
+
+[node name="RangedAttack" type="Node" parent="." unique_id=952748457]
+script = ExtResource("6_06dgu")
+attack_frequency = 1.5
+aim_threshold = 0.5
+
+[node name="OutsideAttackRange" type="Node" parent="RangedAttack" unique_id=227849500 node_paths=PackedStringArray("to_state")]
+script = ExtResource("3_uj8gp")
+comparison = 1
+range = 10.0
+to_state = NodePath("../../Chase")
+
+[node name="AfterShot" type="Node" parent="RangedAttack" unique_id=1241832231 node_paths=PackedStringArray("to_state")]
+script = ExtResource("8_recover")
+time = 1.2
+to_state = NodePath("../../Strafe")
+
+[node name="Strafe" type="Node" parent="." unique_id=1988614472]
+script = ExtResource("9_strafe")
+
+[node name="OutsideAttackRange" type="Node" parent="Strafe" unique_id=14625369 node_paths=PackedStringArray("to_state")]
+script = ExtResource("3_uj8gp")
+comparison = 1
+range = 10.0
+to_state = NodePath("../../Chase")
+
+[node name="StrafeDone" type="Node" parent="Strafe" unique_id=119265634 node_paths=PackedStringArray("to_state")]
+script = ExtResource("8_recover")
+time = 1.5
+to_state = NodePath("../../RangedAttack")
+
+[node name="Stagger" type="Node" parent="." unique_id=1245830829]
+script = ExtResource("7_stagger")
+
+[node name="Recover" type="Node" parent="Stagger" unique_id=1332684153 node_paths=PackedStringArray("to_state")]
+script = ExtResource("8_recover")
+time = 0.4
+to_state = NodePath("../../Chase")
+
+[node name="Dead" type="Node" parent="." unique_id=1976923754]
+script = ExtResource("6_ttf8y")

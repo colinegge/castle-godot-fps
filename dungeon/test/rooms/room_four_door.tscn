@@ -1,0 +1,105 @@
+[gd_scene load_steps=7 format=3 uid="uid://ht1skxdcyj21"]
+
+[ext_resource type="Script" uid="uid://besqfm0ytafgs" path="res://dungeon/room.gd" id="1_62456"]
+[ext_resource type="Material" uid="uid://c4kthlx651mnv" path="res://materials/grey_checker.tres" id="2_sn3eq"]
+[ext_resource type="PackedScene" uid="uid://4ha2io6yj0lw" path="res://dungeon/door.tscn" id="3_d5mj0"]
+[ext_resource type="PackedScene" uid="uid://cusv3ge1us8n0" path="res://dungeon/spawner.tscn" id="4_loxsn"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_fmtli"]
+vertices = PackedVector3Array(7.48948, 0.5, -1.0068, 7.73948, 0.5, -0.506804, 8.48948, 0.5, -0.506804, 8.73948, 0.5, -1.0068, 14.9895, 0.5, -7.2568, 15.4895, 0.5, -7.5068, 15.4895, 0.5, -8.2568, 14.9895, 0.5, -8.5068, 0.489481, 0.5, -8.2568, 0.489481, 0.5, -7.5068, 1.23948, 0.5, -7.2568, 1.23948, 0.5, -8.5068, 7.48948, 0.5, -14.7568, 1.23948, 0.5, -14.7568, 8.73948, 0.5, -14.7568, 8.48948, 0.5, -15.5068, 7.73948, 0.5, -15.5068, 1.23948, 0.5, -1.0068, 14.9895, 0.5, -1.0068, 14.9895, 0.5, -14.7568)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(8, 11, 9), PackedInt32Array(9, 11, 10), PackedInt32Array(4, 3, 7), PackedInt32Array(7, 3, 0), PackedInt32Array(7, 0, 10), PackedInt32Array(7, 10, 12), PackedInt32Array(11, 13, 12), PackedInt32Array(15, 14, 16), PackedInt32Array(16, 14, 12), PackedInt32Array(10, 11, 12), PackedInt32Array(12, 14, 7), PackedInt32Array(0, 17, 10), PackedInt32Array(4, 18, 3), PackedInt32Array(14, 19, 7)]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i0e7h"]
+size = Vector3(15, 3.5, 15)
+
+[node name="Room_FourDoor" type="Node3D"]
+script = ExtResource("1_62456")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_fmtli")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.25, -8)
+use_collision = true
+size = Vector3(16, 0.5, 16)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 7.75, 2, 4.5)
+use_collision = true
+size = Vector3(7, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D"]
+transform = Transform3D(0.00106086, -0.000251839, -0.999999, -0.000511089, 1, -0.000252374, 0.999999, 0.000511353, 0.00106073, 7.74363, 2.00307, -4.5)
+use_collision = true
+size = Vector3(7, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -7.75, 2, 4.5)
+use_collision = true
+size = Vector3(7, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D"]
+transform = Transform3D(0.00106086, -0.000251839, -0.999999, -0.000511089, 1, -0.000252374, 0.999999, 0.000511353, 0.00106073, -7.75637, 2.00307, -4.5)
+use_collision = true
+size = Vector3(7, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -4.25318, 2, 7.75319)
+use_collision = true
+size = Vector3(6.5, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D"]
+transform = Transform3D(-0.999999, -0.000511353, -0.00106069, -0.000511089, 1, -0.000252374, 0.00106081, -0.000251839, -0.999999, 4.24681, 2.00294, 7.74708)
+use_collision = true
+size = Vector3(6.5, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -4.25318, 2, -7.74681)
+use_collision = true
+size = Vector3(6.5, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D"]
+transform = Transform3D(-0.999999, -0.000511353, -0.00106069, -0.000511089, 1, -0.000252374, 0.00106081, -0.000251839, -0.999999, 4.24681, 2.00294, -7.75292)
+use_collision = true
+size = Vector3(6.5, 3.5, 0.5)
+material = ExtResource("2_sn3eq")
+
+[node name="Door" parent="." instance=ExtResource("3_d5mj0")]
+transform = Transform3D(1, 0, -1.74846e-07, 0, 1, 0, 1.74846e-07, 0, 1, 8, 0, 0)
+
+[node name="Door2" parent="." instance=ExtResource("3_d5mj0")]
+transform = Transform3D(-2.18557e-07, 0, -1, 0, 1, 0, 1, 0, -2.18557e-07, 0, 0, -8)
+
+[node name="Door3" parent="." instance=ExtResource("3_d5mj0")]
+transform = Transform3D(-1, 0, 2.62269e-07, 0, 1, 0, -2.62269e-07, 0, -1, 8, 0, -16)
+
+[node name="Door4" parent="." instance=ExtResource("3_d5mj0")]
+transform = Transform3D(3.0598e-07, 0, 1, 0, 1, 0, -1, 0, 3.0598e-07, 16, 0, -8)
+
+[node name="Boundary" type="Area3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 4, 0, -4)
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.75, 4)
+shape = SubResource("BoxShape3D_i0e7h")
+
+[node name="Spawner" parent="." instance=ExtResource("4_loxsn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -11.5)
+
+[node name="Spawner2" parent="." instance=ExtResource("4_loxsn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -11.5)
+
+[node name="Spawner3" parent="." instance=ExtResource("4_loxsn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -5)
+
+[node name="Spawner4" parent="." instance=ExtResource("4_loxsn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
