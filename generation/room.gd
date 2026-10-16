@@ -18,10 +18,23 @@ func initialize() -> void:
 			spawners.append(child as Spawner)
 	
 
-func select_random_unconnected_door() -> Door:
+# Boundary box in world space
+func get_bounds() -> AABB:
+	for child in boundary.get_children():
+		if child is CollisionShape3D and child.shape is BoxShape3D:
+			var size : Vector3 = child.shape.size
+			return child.global_transform * AABB(-size / 2.0, size)
+	return AABB()
+
+func select_random_unconnected_door(rng: RandomNumberGenerator) -> Door:
 	if doors.is_empty():
 		return null
-	return doors.pick_random()
+	return doors[rng.randi_range(0, doors.size() - 1)]
+
+func disable_navigation() -> void:
+	for child in get_children():
+		if child is NavigationRegion3D:
+			child.enabled = false
 
 func connect_door(door:Door, exit:bool) -> void:
 	door.closed_door.queue_free()

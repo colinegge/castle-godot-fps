@@ -1,6 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://fxp8f56hrihs"]
+[gd_scene load_steps=3 format=3 uid="uid://fxp8f56hrihs"]
 
 [ext_resource type="Script" uid="uid://jqarod3irdde" path="res://generation/dungeon_generator.gd" id="1_d4bjx"]
 
-[node name="DungeonGenerator" type="Node3D"]
+[sub_resource type="NavigationMesh" id="NavigationMesh_dungeon"]
+geometry_parsed_geometry_type = 1
+
+[node name="DungeonGenerator" type="Node3D" node_paths=PackedStringArray("navigation_region")]
 script = ExtResource("1_d4bjx")
+navigation_region = NodePath("NavigationRegion3D")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_dungeon")

@@ -7,24 +7,36 @@ signal generation_complete
 @export var start_room_scene : PackedScene
 @export var room_scenes : Array[PackedScene]
 @export var treasure_rooms : Array[PackedScene]
+@export var navigation_region : NavigationRegion3D
 
 @export_group("Settings")
+## 0 = random seed
+@export var generation_seed := 0
 @export var main_room_count := 10
 @export var attempts_limit := 10
 
 var start_room : Room
 var rooms: Array[Room]
+var rng := RandomNumberGenerator.new()
+var used_seed : int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	generate()
 
 func generate() -> void:
+	used_seed = generation_seed if generation_seed != 0 else randi()
+	rng.seed = used_seed
+	print_verbose("Dungeon seed: %d" % used_seed)
+
 	start_room = add_room(start_room_scene)
 	rooms.append(start_room)
 	start_room.global_position = Vector3.ZERO
-	await add_main_rooms()
+	add_main_rooms()
 	print_verbose("Dungeon generation complete: %d rooms" % rooms.size())
+	# wait a frame so freed rooms and blockers are gone before baking
+	await get_tree().process_frame
+	bake_navigation()
 	generation_complete.emit()
 
 func add_main_rooms() -> void:
@@ -34,9 +46,9 @@ func add_main_rooms() -> void:
 		if current_room == null:
 			break
 
-		var new_room := add_room(room_scenes.pick_random())
-		var out_door := current_room.select_random_unconnected_door()
-		var in_door := new_room.select_random_unconnected_door()
+		var new_room := add_room(pick(room_scenes))
+		var out_door := current_room.select_random_unconnected_door(rng)
+		var in_door := new_room.select_random_unconnected_door(rng)
 		if in_door == null:
 			new_room.queue_free()
 			attempts += 1
@@ -53,9 +65,7 @@ func add_main_rooms() -> void:
 		var relative_position := new_room.global_position - in_door.global_position
 		new_room.global_position = align_position + relative_position
 
-		await get_tree().physics_frame
-
-		if new_room.boundary.get_overlapping_areas().size() > 0:
+		if overlaps_rooms(new_room):
 			print_verbose("Overlapping rooms, attempt %d" % attempts)
 			new_room.queue_free()
 			attempts += 1
@@ -76,7 +86,29 @@ func pick_source_room(attempts: int) -> Room:
 		return null
 	if attempts < 3:
 		return open_rooms.back()
-	return open_rooms.pick_random()
+	return pick(open_rooms)
+
+# unified navmesh for whole dungeon
+func bake_navigation() -> void:
+	for room in rooms:
+		room.disable_navigation()
+
+	var navigation_mesh := navigation_region.navigation_mesh
+	var source_geometry := NavigationMeshSourceGeometryData3D.new()
+	NavigationServer3D.parse_source_geometry_data(navigation_mesh, source_geometry, self)
+	NavigationServer3D.bake_from_source_geometry_data(navigation_mesh, source_geometry)
+	navigation_region.navigation_mesh = navigation_mesh
+
+func pick(array: Array) -> Variant:
+	return array[rng.randi_range(0, array.size() - 1)]
+
+func overlaps_rooms(new_room: Room) -> bool:
+	# shrink so rooms touching at the door don't count as overlapping
+	var bounds := new_room.get_bounds().grow(-0.05)
+	for room in rooms:
+		if bounds.intersects(room.get_bounds()):
+			return true
+	return false
 
 func add_room(room_scene:PackedScene) -> Room:
 	var new_room := room_scene.instantiate() as Room
