@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Game="*res://managers/game_manager.tscn"
+Menus="*res://managers/menu_manager.tscn"
 EffectWarmup="*res://effects/effect_warmup.gd"
 
 [display]

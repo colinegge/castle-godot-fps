@@ -66,10 +66,11 @@ collision_mask = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.415682, -1.71493)
 shape = SubResource("BoxShape3D_5eij2")
 
-[node name="ProjectileLauncher" type="Node3D" parent="."]
+[node name="ProjectileLauncher" type="Node3D" parent="." node_paths=PackedStringArray("enemy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.138019, 1.06762, -2.49187)
 script = ExtResource("8_v6c0t")
 projectile_scene = ExtResource("9_1urfc")
+enemy = NodePath("..")
 
 [node name="CollisionShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.774237, -0.109702)

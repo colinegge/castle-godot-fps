@@ -24,7 +24,7 @@ var hotkeys = {
 }
 
 func _unhandled_input(event) -> void:
-	if Game.current_state == Game.game_state.MENU:
+	if Game.current_state != GameManager.game_state.PLAY:
 		return
 		
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -38,7 +38,7 @@ func _unhandled_input(event) -> void:
 			input_try_jump.emit()
 
 func _physics_process(_delta) -> void:
-	if Game.current_state == Game.game_state.MENU:
+	if Game.current_state != GameManager.game_state.PLAY:
 		input_direction.emit(Vector2.ZERO)
 		return
 

@@ -1,38 +1,40 @@
 extends Node
 class_name GameManager
 
-@export var menu_manager : MenuManager
+signal state_changed(state: game_state)
+signal player_spawned(player: PlayerCharacter)
+signal player_died
+
 @export var levels : Array[String]
 @export var start_immediately : bool = true
 
 var current_state : game_state
-var player : PlayerCharacter
-
-var paused : bool = false
 
 func _ready() -> void:
+	player_died.connect(_on_player_died)
 	if start_immediately:
 		play()
 	else:
 		quit_to_main()
-	
+
+func set_state(state: game_state) -> void:
+	current_state = state
+	state_changed.emit(state)
+
 func play() -> void:
-	current_state = game_state.PLAY
 	get_tree().paused = false
-	menu_manager.hide_menus()
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	set_state(game_state.PLAY)
 
 func pause() -> void:
-	current_state = game_state.MENU
 	get_tree().paused = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	menu_manager.open_menu(menu_manager.pause_menu)
-	
-func on_player_died():
-	current_state = game_state.MENU
+	set_state(game_state.PAUSED)
+
+func _on_player_died() -> void:
 	Engine.time_scale = 0.1
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	menu_manager.open_menu(menu_manager.dead_menu)
+	set_state(game_state.DEAD)
 
 func restart():
 	Engine.time_scale = 1
@@ -41,15 +43,16 @@ func restart():
 	play()
 
 func quit_to_main() -> void:
-	current_state = game_state.MENU
-	menu_manager.open_menu(menu_manager.main_menu)
+	set_state(game_state.MAIN_MENU)
 
 func quit() -> void:
 	get_tree().quit()
 
 enum game_state {
 	PLAY,
-	MENU,
+	MAIN_MENU,
+	PAUSED,
+	DEAD,
 	LOADING
 }
 

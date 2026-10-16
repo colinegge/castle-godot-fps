@@ -2,13 +2,13 @@ extends Node3D
 class_name ProjectileLauncher
 
 @export var projectile_scene : PackedScene
+@export var enemy : Enemy
 
 func launch_projectile_at_target():
 	var projectile = projectile_scene.instantiate() as Projectile
 	get_tree().current_scene.add_child(projectile)
 	
-	var t_pos = Game.player.global_position
-	projectile.start(global_position, t_pos)
+	projectile.start(global_position, enemy.aggro_target.global_position)
 
 #for rigidbodies eventually
 func calculate_launch_velocity(_target, _start) -> Vector3:

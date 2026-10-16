@@ -17,15 +17,19 @@ signal died
 @export var animation_player : AnimationPlayer
 
 @onready var alive := true
-@onready var aggro_target : PlayerCharacter
+var aggro_target : PlayerCharacter:
+	get:
+		# lazy lookup since enemies can spawn before player
+		if not is_instance_valid(aggro_target):
+			aggro_target = get_tree().get_first_node_in_group("Player") as PlayerCharacter
+		return aggro_target
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	add_to_group("enemies")
 	# move after the ai picks a direction this tick
 	process_physics_priority = 1
-	aggro_target = Game.player
-	
+
 	ai.initialize(self)
 	health.health_changed.connect(hit)
 	health.health_depleted.connect(die)

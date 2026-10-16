@@ -32,7 +32,7 @@ func _ready() -> void:
 	health.health_changed.connect(took_damage)
 	health.health_depleted.connect(die)
 	
-	Game.player = self
+	Game.player_spawned.emit(self)
 
 	player_input.input_direction.connect(update_direction)
 	player_input.input_look.connect(update_camera)
@@ -64,7 +64,7 @@ func took_damage() -> void:
 	sound.on_hit()
 	
 func die() -> void:
-	Game.on_player_died()
+	Game.player_died.emit()
 	sound.on_die()
 	player_died.emit()
 	move_input = Vector2.ZERO

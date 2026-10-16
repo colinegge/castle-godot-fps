@@ -9,15 +9,29 @@ class_name MenuManager
 
 var active_menu : Menu
 
+func _ready() -> void:
+	Game.state_changed.connect(_on_game_state_changed)
+	_on_game_state_changed(Game.current_state)
+
+func _on_game_state_changed(state: GameManager.game_state) -> void:
+	match state:
+		GameManager.game_state.MAIN_MENU:
+			open_menu(main_menu)
+		GameManager.game_state.PAUSED:
+			open_menu(pause_menu)
+		GameManager.game_state.DEAD:
+			open_menu(dead_menu)
+		_:
+			hide_menus()
+
 func open_menu(menu : Menu) -> void:
 	if active_menu != null:
 		active_menu.hide_menu()
 	active_menu = menu
 	active_menu.show_menu()
-	
-func hide_menus() : 
+
+func hide_menus() :
 	for menu in menus:
 		menu.hide_menu()
-		
+
 	active_menu = null
-	
