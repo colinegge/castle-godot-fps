@@ -18,17 +18,15 @@ func tick(_delta: float) -> void:
 	
 	enemy.aim_towards(enemy.aggro_target.global_position, _delta)
 	
-	if attack_timer.is_stopped():
+	if attack_timer.is_stopped() and check_if_facing(enemy.aggro_target.global_position):
 		attack()
 
-func check_if_facing(target) -> bool:
-	var facing_dir = -enemy.global_transform.basis.z
-	var my_pos = enemy.global_transform.origin
-
-	if abs(my_pos.direction_to(target).x - facing_dir.x) < deg_to_rad(aim_threshold):
-		return true
-	else: 
-		return false
+func check_if_facing(target: Vector3) -> bool:
+	var to_target := target - enemy.global_position
+	to_target.y = 0
+	var facing := -enemy.global_basis.z
+	facing.y = 0
+	return facing.angle_to(to_target) <= deg_to_rad(aim_threshold)
 
 func exit() -> void:
 	attack_timer.stop()

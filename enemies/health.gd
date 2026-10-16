@@ -4,6 +4,7 @@ class_name Health
 
 signal health_depleted
 signal health_changed
+signal damaged(info: DamageInfo)
 
 @export var start_hp : float = 100
 
@@ -15,11 +16,12 @@ func _ready():
 	hp = start_hp
 
 	
-func take_damage(damage):
+func take_damage(info: DamageInfo):
 	if hp <= 0:
 		return
 
-	hp = maxf(hp - damage, 0)
+	hp = maxf(hp - info.amount, 0)
 	health_changed.emit()
+	damaged.emit(info)
 	if hp <= 0:
 		health_depleted.emit()

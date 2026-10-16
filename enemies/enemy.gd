@@ -5,7 +5,8 @@ signal took_damage
 signal died
 
 @export_category("Settings")
-@export var aim_speed := 0.05
+## degrees per second
+@export var aim_speed := 100.0
 
 @export_category("References")
 @export var ai : EnemyStateMachine
@@ -31,14 +32,20 @@ func _ready():
 	process_physics_priority = 1
 
 	ai.initialize(self)
-	health.health_changed.connect(hit)
+	health.damaged.connect(hit)
 	health.health_depleted.connect(die)
-	
-func hit():
+
+func hit(info: DamageInfo):
 	vfx.on_hit()
 	if(alive):
 		sfx.on_hit()
-	if ai.state is IdleState:
+	if not alive or health.hp <= 0:
+		return
+	var stagger := ai.get_state_of_type(StaggerState) as StaggerState
+	if stagger and stagger.can_stagger(info):
+		stagger.stagger(info)
+		ai.transition_to_state(stagger)
+	elif ai.state is IdleState:
 		var chase := ai.get_state_of_type(ChaseState)
 		if chase:
 			ai.transition_to_state(chase)
@@ -49,7 +56,8 @@ func attack():
 func _on_animation_attackmethod(_name = null):
 	for area in damage_zone.get_overlapping_areas():
 		if area is Hitbox and not area.owner.is_in_group("enemies"):
-			area.hit(5.0)
+			var direction := global_position.direction_to(area.global_position)
+			area.hit(DamageInfo.new(5.0, self, area.global_position, direction, DamageInfo.Type.MELEE))
 
 func die():
 	$Hitbox.queue_free()

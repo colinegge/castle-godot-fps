@@ -1,7 +1,7 @@
 extends Area3D
 class_name Hitbox
 
-signal was_hit(damage:float)
+signal was_hit(info: DamageInfo)
 
-func hit(damage):
-	was_hit.emit(damage)
+func hit(info: DamageInfo):
+	was_hit.emit(info)

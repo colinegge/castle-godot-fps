@@ -47,7 +47,7 @@ func fire(_casts: int, _spread: float):
 
 		if result:	
 			if result.collider is Hitbox:
-				result.collider.hit(damage)
+				result.collider.hit(DamageInfo.new(damage, self, result.position, params.to - params.from, DamageInfo.Type.BULLET))
 				hit.emit(true, result.position, result.normal, result.collider)
 				spawn_impact_effect(true, result.position, result.normal, result.collider)
 			else:

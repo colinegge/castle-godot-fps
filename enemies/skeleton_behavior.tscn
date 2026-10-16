@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://xk4aklkbhhqf"]
+[gd_scene format=3 uid="uid://xk4aklkbhhqf"]
 
 [ext_resource type="Script" uid="uid://b0f5rjerbag7" path="res://enemies/enemy_states/enemy_state_machine.gd" id="1_y53at"]
 [ext_resource type="Script" uid="uid://bf102iwk3v0kk" path="res://enemies/enemy_states/idle_state.gd" id="2_w7iqf"]
@@ -6,36 +6,47 @@
 [ext_resource type="Script" uid="uid://bti7qut5dvxiy" path="res://enemies/enemy_states/chase_state.gd" id="4_0twa8"]
 [ext_resource type="Script" uid="uid://bgj0swl5geg8g" path="res://enemies/enemy_states/attack_state.gd" id="5_ovl32"]
 [ext_resource type="Script" uid="uid://c43wl6qjrs0ha" path="res://enemies/enemy_states/dead_state.gd" id="6_uiryo"]
+[ext_resource type="Script" uid="uid://chvj6tfx2u5ik" path="res://enemies/enemy_states/stagger_state.gd" id="7_stagger"]
+[ext_resource type="Script" uid="uid://cbx7lut2wbdac" path="res://enemies/enemy_states/transition_timer.gd" id="8_recover"]
 
-[node name="SkeletonBehavior" type="Node" node_paths=PackedStringArray("initial_state")]
+[node name="SkeletonBehavior" type="Node" unique_id=1083897565 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_y53at")
 initial_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="."]
+[node name="Idle" type="Node" parent="." unique_id=1542105837]
 script = ExtResource("2_w7iqf")
 
-[node name="InsideChaseRange" type="Node" parent="Idle" node_paths=PackedStringArray("to_state")]
+[node name="InsideChaseRange" type="Node" parent="Idle" unique_id=1863608462 node_paths=PackedStringArray("to_state")]
 script = ExtResource("3_ogoet")
 range = 12.0
 to_state = NodePath("../../Chase")
 
-[node name="Chase" type="Node" parent="."]
+[node name="Chase" type="Node" parent="." unique_id=245191302]
 script = ExtResource("4_0twa8")
 animation_name = "Run"
 
-[node name="InsideAttackRange" type="Node" parent="Chase" node_paths=PackedStringArray("to_state")]
+[node name="InsideAttackRange" type="Node" parent="Chase" unique_id=1469673249 node_paths=PackedStringArray("to_state")]
 script = ExtResource("3_ogoet")
 range = 2.5
 to_state = NodePath("../../Attack")
 
-[node name="Attack" type="Node" parent="."]
+[node name="Attack" type="Node" parent="." unique_id=80882977]
 script = ExtResource("5_ovl32")
 
-[node name="OutsideAttackRange" type="Node" parent="Attack" node_paths=PackedStringArray("to_state")]
+[node name="OutsideAttackRange" type="Node" parent="Attack" unique_id=990515451 node_paths=PackedStringArray("to_state")]
 script = ExtResource("3_ogoet")
 comparison = 1
 range = 3.0
 to_state = NodePath("../../Chase")
 
-[node name="Dead" type="Node" parent="."]
+[node name="Stagger" type="Node" parent="." unique_id=1302155242]
+script = ExtResource("7_stagger")
+knockback = 20.0
+
+[node name="Recover" type="Node" parent="Stagger" unique_id=279531426 node_paths=PackedStringArray("to_state")]
+script = ExtResource("8_recover")
+time = 0.4
+to_state = NodePath("../../Chase")
+
+[node name="Dead" type="Node" parent="." unique_id=1661721924]
 script = ExtResource("6_uiryo")

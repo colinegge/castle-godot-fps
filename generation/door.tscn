@@ -1,8 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://4ha2io6yj0lw"]
+[gd_scene load_steps=10 format=3 uid="uid://4ha2io6yj0lw"]
 
 [ext_resource type="Script" uid="uid://b4ouatdnt0ej7" path="res://generation/door.gd" id="1_h5to0"]
 [ext_resource type="Material" uid="uid://deiatm8yhmttg" path="res://materials/Door.tres" id="2_ki8ut"]
-[ext_resource type="Material" uid="uid://c4kthlx651mnv" path="res://materials/grey_checker.tres" id="2_mbb1b"]
 [ext_resource type="Script" uid="uid://dhna2nyjj5me7" path="res://generation/remove_on_start.gd" id="4_foqrf"]
 [ext_resource type="PackedScene" uid="uid://bscji6m8wwi2a" path="res://models/Column_Thin_Half_-col.glb" id="4_sspll"]
 [ext_resource type="PackedScene" uid="uid://bgh70uqj53gho" path="res://models/Column_Thin_-col.glb" id="5_wvdrk"]
@@ -12,6 +11,12 @@ size = Vector3(2, 1, 0.45)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jrsgx"]
 albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_closed"]
+size = Vector3(3, 4, 0.356323)
+
+[sub_resource type="BoxMesh" id="BoxMesh_closed"]
+size = Vector3(3, 4, 0.356323)
 
 [node name="Door" type="Node3D" node_paths=PackedStringArray("closed_door", "door_frame", "light")]
 transform = Transform3D(1, 0, -1.74846e-07, 0, 1, 0, 1.74846e-07, 0, 1, -1.04907e-06, 0, 4)
@@ -38,14 +43,17 @@ mesh = SubResource("PrismMesh_dddmh")
 surface_material_override/0 = SubResource("StandardMaterial3D_jrsgx")
 script = ExtResource("4_foqrf")
 
-[node name="ClosedDoor" type="CSGBox3D" parent="."]
+[node name="ClosedDoor" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85929e-07, 2, -0.146838)
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClosedDoor"]
+shape = SubResource("BoxShape3D_closed")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ClosedDoor"]
 layers = 1024
 material_override = ExtResource("2_ki8ut")
-use_collision = true
-collision_mask = 3
-size = Vector3(3, 4, 0.356323)
-material = ExtResource("2_mbb1b")
+mesh = SubResource("BoxMesh_closed")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
 transform = Transform3D(1, -1.74846e-07, -1.74846e-07, 1.74846e-07, -4.37114e-08, 1, -1.74846e-07, -1, -4.37114e-08, -3.49692e-07, 6.5, -2)

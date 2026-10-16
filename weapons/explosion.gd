@@ -11,9 +11,9 @@ func _ready() -> void:
 
 func _explode() -> void:
 	for area in get_overlapping_areas():
-		pass
 		if area is Hitbox:
-			area.hit(damage)
+			var direction := global_position.direction_to(area.global_position)
+			area.hit(DamageInfo.new(damage, self, area.global_position, direction, DamageInfo.Type.EXPLOSION))
 			
 	var force_dir : Vector3
 	var random_vector : Vector3
