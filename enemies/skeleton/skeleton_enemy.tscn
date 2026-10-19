@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="13_gjn2d"]
 [ext_resource type="AudioStream" uid="uid://wdx7omhsqvyw" path="res://prototyping/audio/half_life/agrunt/ag_pain1.wav" id="14_2oxg5"]
 [ext_resource type="PackedScene" uid="uid://blfy5p65t4u2a" path="res://effects/Particles_EnemyDed.tscn" id="17_8ucow"]
+[ext_resource type="PackedScene" uid="uid://bxvl238unosv7" path="res://effects/spawn_effect.tscn" id="20_spawnfx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_snvff"]
 radius = 0.49388
@@ -87,10 +88,12 @@ hit_sound = SubResource("AudioStreamWAV_m7n51")
 death_sound = ExtResource("13_gjn2d")
 yell_sound = ExtResource("14_2oxg5")
 
-[node name="VisualEffects" type="Node" parent="." node_paths=PackedStringArray("body")]
+[node name="VisualEffects" type="Node" parent="." node_paths=PackedStringArray("body", "visual_root")]
 script = ExtResource("12_csyo5")
 body = NodePath("../Body/Armature/Skeleton3D/Skeleton")
+visual_root = NodePath("../Body")
 dead_particles = ExtResource("17_8ucow")
+spawn_particles = ExtResource("20_spawnfx")
 
 [connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]
 

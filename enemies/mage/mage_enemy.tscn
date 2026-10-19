@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://ci4fsfsmgv0t4" path="res://enemies/damage_effects.gd" id="12_8etru"]
 [ext_resource type="PackedScene" uid="uid://j7qhx3cybae6" path="res://enemies/mage/mage_graphics.tscn" id="14_fllvp"]
 [ext_resource type="PackedScene" uid="uid://blfy5p65t4u2a" path="res://effects/Particles_EnemyDed.tscn" id="14_gykpn"]
+[ext_resource type="PackedScene" uid="uid://bxvl238unosv7" path="res://effects/spawn_effect.tscn" id="20_spawnfx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_snvff"]
 radius = 0.49388
@@ -83,10 +84,12 @@ hit_sound = SubResource("AudioStreamWAV_m7n51")
 death_sound = ExtResource("10_xtxv8")
 yell_sound = ExtResource("11_db8mq")
 
-[node name="VisualEffects" type="Node" parent="." unique_id=546041990 node_paths=PackedStringArray("body")]
+[node name="VisualEffects" type="Node" parent="." unique_id=546041990 node_paths=PackedStringArray("body", "visual_root")]
 script = ExtResource("12_8etru")
 body = NodePath("../mage_graphics/Armature/Skeleton3D/EvilMage")
+visual_root = NodePath("../mage_graphics")
 dead_particles = ExtResource("14_gykpn")
+spawn_particles = ExtResource("20_spawnfx")
 
 [node name="mage_graphics" parent="." unique_id=2057482700 instance=ExtResource("14_fllvp")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
