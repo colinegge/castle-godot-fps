@@ -5,6 +5,9 @@ var boundary : Area3D
 var doors : Array[Door]
 var connected_doors : Array[Door]
 var spawners : Array[Spawner]
+var entry_door : Door
+var exit_doors : Array[Door]
+var alive_enemies := 0
 
 var hasSpawned := false
 
@@ -31,24 +34,60 @@ func select_random_unconnected_door(rng: RandomNumberGenerator) -> Door:
 		return null
 	return doors[rng.randi_range(0, doors.size() - 1)]
 
+# Disable baked nav for individual tiles
 func disable_navigation() -> void:
 	for child in get_children():
 		if child is NavigationRegion3D:
 			child.enabled = false
 
-func connect_door(door:Door, exit:bool) -> void:
-	door.closed_door.queue_free()
-	door.light.visible = true
-	if(exit):
-		door.door_frame.queue_free()
+func connect_exit(door: Door) -> void:
 	doors.erase(door)
-	#connected_doors.append(door)
-	#door.connected_door = incoming_door
+	exit_doors.append(door)
+	door.open(true)
+
+func connect_entry(own_door: Door, shared_door: Door) -> void:
+	doors.erase(own_door)
+	own_door.remove_blocker()
+	entry_door = shared_door
+
+func apply_initial_doors() -> void:
+	if spawners.is_empty():
+		for door in exit_doors:
+			door.set_light(true)
+	else:
+		for door in exit_doors:
+			door.close(true)
 
 func on_boundary_entered(body:PhysicsBody3D):
 	if(hasSpawned):
 		return
 	if body is PlayerCharacter:
-		for spawner in spawners:
-			spawner.spawn()
 		hasSpawned = true
+		if spawners.is_empty():
+			return
+		for spawner in spawners:
+			var enemy := spawner.spawn()
+			alive_enemies += 1
+			enemy.died.connect(on_enemy_died)
+		lock()
+
+func lock() -> void:
+	if entry_door:
+		entry_door.close()
+	for door in exit_doors:
+		door.close()
+
+func on_enemy_died() -> void:
+	alive_enemies -= 1
+	if alive_enemies <= 0:
+		clear()
+
+func clear() -> void:
+	if exit_doors.is_empty():
+		if entry_door:
+			entry_door.open()
+			entry_door.set_light(true)
+		return
+	for door in exit_doors:
+		door.open()
+		door.set_light(true)

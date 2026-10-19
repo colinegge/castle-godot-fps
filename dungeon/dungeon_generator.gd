@@ -37,7 +37,23 @@ func generate() -> void:
 	# wait a frame so freed rooms and blockers are gone before baking
 	await get_tree().process_frame
 	bake_navigation()
+	for room in rooms:
+		room.apply_initial_doors()
+	hold_start_room()
 	generation_complete.emit()
+
+func hold_start_room() -> void:
+	for door in start_room.exit_doors:
+		door.close(true)
+	if Game.current_state == GameManager.game_state.PLAY:
+		start_room.clear()
+	else:
+		Game.state_changed.connect(_on_game_state_changed)
+
+func _on_game_state_changed(state: GameManager.game_state) -> void:
+	if state == GameManager.game_state.PLAY:
+		Game.state_changed.disconnect(_on_game_state_changed)
+		start_room.clear()
 
 func add_main_rooms() -> void:
 	var attempts := 0
@@ -73,8 +89,8 @@ func add_main_rooms() -> void:
 
 		attempts = 0
 		rooms.append(new_room)
-		current_room.connect_door(out_door, false)
-		new_room.connect_door(in_door, true)
+		current_room.connect_exit(out_door)
+		new_room.connect_entry(in_door, out_door)
 
 	if rooms.size() - 1 < main_room_count:
 		push_warning("Dungeon generated %d of %d rooms" % [rooms.size() - 1, main_room_count])
@@ -93,11 +109,20 @@ func bake_navigation() -> void:
 	for room in rooms:
 		room.disable_navigation()
 
+	var exit_doors : Array[Door] = []
+	for room in rooms:
+		for door in room.exit_doors:
+			door.remove_child(door.closed_door)
+			exit_doors.append(door)
+
 	var navigation_mesh := navigation_region.navigation_mesh
 	var source_geometry := NavigationMeshSourceGeometryData3D.new()
 	NavigationServer3D.parse_source_geometry_data(navigation_mesh, source_geometry, self)
 	NavigationServer3D.bake_from_source_geometry_data(navigation_mesh, source_geometry)
 	navigation_region.navigation_mesh = navigation_mesh
+
+	for door in exit_doors:
+		door.add_child(door.closed_door)
 
 func pick(array: Array) -> Variant:
 	return array[rng.randi_range(0, array.size() - 1)]

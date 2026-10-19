@@ -65,6 +65,7 @@ func die():
 	alive = false
 	ai.transition_to("Dead")
 	health.health_depleted.disconnect(die)
+	died.emit()
 	
 func aim_towards(point: Vector3, delta:float):
 	var l_point = to_local(point)

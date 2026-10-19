@@ -4,8 +4,8 @@ class_name Spawner
 @export var enemies : Array[PackedScene]
 @export var spawn_effect : PackedScene
 
-func spawn() -> void:
-	var new_enemy = enemies.pick_random().instantiate()
+func spawn() -> Enemy:
+	var new_enemy : Enemy = enemies.pick_random().instantiate()
 	get_parent().add_child(new_enemy)
 	new_enemy.global_position = global_position
 	var tween = new_enemy.create_tween().set_parallel()
@@ -20,3 +20,4 @@ func spawn() -> void:
 	var effect = spawn_effect.instantiate()
 	get_tree().current_scene.add_child(effect)
 	effect.global_position = global_position
+	return new_enemy

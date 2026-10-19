@@ -4,3 +4,68 @@ class_name Door
 @export var closed_door : Node3D
 @export var door_frame : Node3D
 @export var light : Light3D
+@export var clearance : Area3D
+@export var open_offset := Vector3(0, 4.2, 0)
+@export var move_time := 0.4
+
+var closed_position : Vector3
+var is_open := false
+var close_pending := false
+var tween : Tween
+
+func _ready() -> void:
+	closed_position = closed_door.position
+	set_physics_process(false)
+
+func open(instant := false) -> void:
+	is_open = true
+	close_pending = false
+	set_physics_process(false)
+	move_to(closed_position + open_offset, instant)
+
+func close(instant := false) -> void:
+	is_open = false
+	set_light(false)
+	if instant:
+		move_to(closed_position, true)
+		return
+	close_pending = true
+	set_physics_process(true)
+
+func set_light(on: bool) -> void:
+	light.visible = on
+
+func remove_blocker() -> void:
+	closed_door.queue_free()
+	door_frame.queue_free()
+	clearance.queue_free()
+
+func is_blocked() -> bool:
+	for body in clearance.get_overlapping_bodies():
+		if body is CharacterBody3D:
+			return true
+	return false
+
+func _physics_process(_delta: float) -> void:
+	if is_open:
+		set_physics_process(false)
+		return
+	if is_blocked():
+		if not close_pending:
+			close_pending = true
+			move_to(closed_position + open_offset, false)
+		return
+	if close_pending:
+		close_pending = false
+		move_to(closed_position, false)
+	elif not tween or not tween.is_running():
+		set_physics_process(false)
+
+func move_to(target: Vector3, instant: bool) -> void:
+	if tween:
+		tween.kill()
+	if instant:
+		closed_door.position = target
+		return
+	tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property(closed_door, "position", target, move_time)
