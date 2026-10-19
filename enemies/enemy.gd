@@ -3,6 +3,7 @@ class_name Enemy
 
 signal took_damage
 signal died
+signal spawned(child: Enemy)
 
 @export_category("Settings")
 ## degrees per second

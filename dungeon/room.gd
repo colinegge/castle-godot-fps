@@ -70,10 +70,13 @@ func on_boundary_entered(body:PhysicsBody3D):
 			var ring := floori(float(i) / spawners.size())
 			var angle := TAU * float(i) / float(maxi(encounter.size() - spawners.size(), 1))
 			var offset := Vector3(cos(angle), 0, sin(angle)) * 1.5 * ring
-			var enemy := spawners[i % spawners.size()].spawn(encounter[i], offset)
-			alive_enemies += 1
-			enemy.died.connect(on_enemy_died)
+			track(spawners[i % spawners.size()].spawn(encounter[i], offset))
 		lock()
+
+func track(enemy: Enemy) -> void:
+	alive_enemies += 1
+	enemy.died.connect(on_enemy_died)
+	enemy.spawned.connect(track)
 
 func lock() -> void:
 	if entry_door:

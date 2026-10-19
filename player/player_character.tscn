@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://buemnbye4o4xv" path="res://weapons/shotgun.tscn" id="6_6jk8n"]
 [ext_resource type="AudioStream" path="res://weapons/pistol_shots.tres" id="9_pqu64"]
 [ext_resource type="Shader" uid="uid://bh4xhqj5ldbhu" path="res://shaders/Palette.gdshader" id="9_s74f4"]
-[ext_resource type="Texture2D" uid="uid://bpq8oghjjjce0" path="res://shaders/darkseed-16-1x.png" id="10_a6bw2"]
+[ext_resource type="Texture2D" uid="uid://d30u2idn2scuq" path="res://shaders/punolite-plus-plus-1x.png" id="10_a6bw2"]
 [ext_resource type="Script" uid="uid://dm1rpv1tkgowt" path="res://components/hitbox.gd" id="11_rfr05"]
 [ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://components/sound_effects.gd" id="12_iejsq"]
 [ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="13_odgc3"]

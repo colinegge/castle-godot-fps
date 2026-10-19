@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b86t6xkuhftq2"]
+
+[ext_resource type="Script" uid="uid://c28nxmlyuufxj" path="res://enemies/spawn_on_death.gd" id="2_spawn"]
+[ext_resource type="PackedScene" uid="uid://cw0wpx27754st" path="res://enemies/slime/slime_enemy.tscn" id="3_spawnee"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hitbox"]
+radius = 1.0561523
+height = 2.1123047
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_attack"]
+size = Vector3(1.11817, 0.982706, 2.5571177)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.9794922
+height = 2.2390385
+
+[node name="BiggerSlime" unique_id=427961703 instance=ExtResource("3_spawnee")]
+move_speed = 8
+
+[node name="InsideAttackRange" parent="SkeletonBehavior/Chase" parent_id_path=PackedInt32Array(286301534, 245191302) index="0" unique_id=1469673249]
+range = 3.0
+
+[node name="OutsideAttackRange" parent="SkeletonBehavior/Attack" parent_id_path=PackedInt32Array(286301534, 80882977) index="0" unique_id=990515451]
+range = 3.5
+
+[node name="NavigationAgent3D" parent="Pathfinding" parent_id_path=PackedInt32Array(1430331639) index="0"]
+path_desired_distance = 1.3
+
+[node name="Health" parent="." index="2" unique_id=1262380655]
+start_hp = 120
+
+[node name="CollisionShape3D" parent="Hitbox" parent_id_path=PackedInt32Array(1251627279) index="0" unique_id=32647579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8728397, 0)
+shape = SubResource("CapsuleShape3D_hitbox")
+
+[node name="CollisionShape3D" parent="AttackZone" parent_id_path=PackedInt32Array(242331779) index="0" unique_id=375743995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.727444, -2.3146343)
+shape = SubResource("BoxShape3D_attack")
+
+[node name="CollisionShape" parent="." index="5" unique_id=25303383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1095042, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Slime_Graphics" parent="." index="8" unique_id=1824724799]
+transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, 0, 0, 0)
+
+[node name="SpawnOnDeath" type="Node3D" parent="." index="9" unique_id=1028406755 node_paths=PackedStringArray("enemy")]
+script = ExtResource("2_spawn")
+enemy = NodePath("..")
+spawnee = ExtResource("3_spawnee")
+spread = 2.1
+
+[editable path="SkeletonBehavior"]
+[editable path="Pathfinding"]
+[editable path="Slime_Graphics"]
