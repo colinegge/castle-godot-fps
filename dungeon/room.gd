@@ -7,6 +7,7 @@ var connected_doors : Array[Door]
 var spawners : Array[Spawner]
 var entry_door : Door
 var exit_doors : Array[Door]
+var encounter : Array[PackedScene]
 var alive_enemies := 0
 
 var hasSpawned := false
@@ -51,7 +52,7 @@ func connect_entry(own_door: Door, shared_door: Door) -> void:
 	entry_door = shared_door
 
 func apply_initial_doors() -> void:
-	if spawners.is_empty():
+	if encounter.is_empty():
 		for door in exit_doors:
 			door.set_light(true)
 	else:
@@ -63,10 +64,13 @@ func on_boundary_entered(body:PhysicsBody3D):
 		return
 	if body is PlayerCharacter:
 		hasSpawned = true
-		if spawners.is_empty():
+		if encounter.is_empty():
 			return
-		for spawner in spawners:
-			var enemy := spawner.spawn()
+		for i in encounter.size():
+			var ring := floori(float(i) / spawners.size())
+			var angle := TAU * float(i) / float(maxi(encounter.size() - spawners.size(), 1))
+			var offset := Vector3(cos(angle), 0, sin(angle)) * 1.5 * ring
+			var enemy := spawners[i % spawners.size()].spawn(encounter[i], offset)
 			alive_enemies += 1
 			enemy.died.connect(on_enemy_died)
 		lock()

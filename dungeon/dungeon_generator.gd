@@ -8,12 +8,16 @@ signal generation_complete
 @export var room_scenes : Array[PackedScene]
 @export var treasure_rooms : Array[PackedScene]
 @export var navigation_region : NavigationRegion3D
+@export var enemy_pool : Array[PackedScene]
+@export var room_overrides : Array[RoomOverride]
 
 @export_group("Settings")
 ## 0 = random seed
 @export var generation_seed := 0
 @export var main_room_count := 10
 @export var attempts_limit := 10
+@export_range(0.0, 1.0) var spawn_chance_min := 0.3
+@export_range(0.0, 1.0) var spawn_chance_max := 1.0
 
 var start_room : Room
 var rooms: Array[Room]
@@ -33,6 +37,7 @@ func generate() -> void:
 	rooms.append(start_room)
 	start_room.global_position = Vector3.ZERO
 	add_main_rooms()
+	assign_encounters()
 	print_verbose("Dungeon generation complete: %d rooms" % rooms.size())
 	# wait a frame so freed rooms and blockers are gone before baking
 	await get_tree().process_frame
@@ -41,6 +46,44 @@ func generate() -> void:
 		room.apply_initial_doors()
 	hold_start_room()
 	generation_complete.emit()
+
+func assign_encounters() -> void:
+	for i in range(1, rooms.size()):
+		var room := rooms[i]
+		if room.spawners.is_empty():
+			continue
+		shuffle(room.spawners)
+		var room_override := get_room_override(i)
+		if room_override and not room_override.enemies.is_empty():
+			room.encounter = room_override.enemies.duplicate()
+		else:
+			room.encounter = roll_random_encounter(i, room.spawners.size())
+		print_verbose("Room %d (%s): %d enemies" % [i, room.name, room.encounter.size()])
+
+func get_room_override(room_number: int) -> RoomOverride:
+	if room_number - 1 < room_overrides.size():
+		return room_overrides[room_number - 1]
+	return null
+
+func roll_random_encounter(room_number: int, capacity: int) -> Array[PackedScene]:
+	var result : Array[PackedScene] = []
+	if enemy_pool.is_empty():
+		return result
+	var progress := clampf(float(room_number - 1) / maxf(main_room_count - 1, 1), 0.0, 1.0)
+	var chance := lerpf(spawn_chance_min, spawn_chance_max, progress)
+	for i in capacity:
+		if rng.randf() < chance:
+			result.append(pick(enemy_pool))
+	if result.is_empty():
+		result.append(pick(enemy_pool))
+	return result
+
+func shuffle(array: Array) -> void:
+	for i in range(array.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var temp = array[i]
+		array[i] = array[j]
+		array[j] = temp
 
 func hold_start_room() -> void:
 	for door in start_room.exit_doors:
