@@ -27,7 +27,6 @@ func _ready() -> void:
 	camera.top_level = true
 	update_camera_transform()
 
-
 	weapon_manager.init(aim_position)
 	health.health_changed.connect(took_damage)
 	health.health_depleted.connect(die)
@@ -39,6 +38,7 @@ func _ready() -> void:
 	player_input.input_try_jump.connect(try_jump)
 	player_input.input_try_attack.connect(weapon_manager.try_attack)
 	player_input.input_switch_to_weapon.connect(weapon_manager.switch_to_weapon)
+	player_input.input_cycle_weapon.connect(weapon_manager.cycle_weapon)
 	
 func update_direction(input_dir : Vector2) -> void:
 	move_input = input_dir
@@ -75,3 +75,4 @@ func die() -> void:
 	player_input.input_try_jump.disconnect(try_jump)
 	player_input.input_try_attack.disconnect(weapon_manager.try_attack)
 	player_input.input_switch_to_weapon.disconnect(weapon_manager.switch_to_weapon)
+	player_input.input_cycle_weapon.disconnect(weapon_manager.cycle_weapon)

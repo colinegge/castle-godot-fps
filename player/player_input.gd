@@ -6,6 +6,7 @@ signal input_look(motion : Vector2)
 signal input_try_jump
 signal input_try_attack
 signal input_switch_to_weapon(weapon_index : int)
+signal input_cycle_weapon(direction : int)
 
 ## degrees per pixel
 @export_range(0.01, 1.0, 0.005) var mouse_sensitivity : float = 0.115
@@ -29,6 +30,12 @@ func _unhandled_input(event) -> void:
 		
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		input_look.emit(event.relative)
+
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			input_cycle_weapon.emit(1)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			input_cycle_weapon.emit(-1)
 	
 	if event is InputEventKey and event.pressed:
 		if event.keycode in hotkeys:

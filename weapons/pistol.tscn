@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://wxs1tpvq12uh"]
+[gd_scene format=3 uid="uid://wxs1tpvq12uh"]
 
 [ext_resource type="Script" uid="uid://bxatsqrp314fu" path="res://weapons/weapon.gd" id="1_1rq67"]
 [ext_resource type="Script" uid="uid://ddbacbh2et0s1" path="res://weapons/hitscan.gd" id="2_lohuc"]
@@ -51,14 +51,14 @@ _data = {
 &"RESET": SubResource("Animation_r27fl")
 }
 
-[node name="Pistol" type="Node3D" node_paths=PackedStringArray("caster")]
+[node name="Pistol" type="Node3D" unique_id=459657322 node_paths=PackedStringArray("caster")]
 transform = Transform3D(0.999992, 0.00346998, -0.00215554, -0.0034659, 0.999992, 0.00189829, 0.0021621, -0.0018908, 0.999996, 0, 0, 0)
 script = ExtResource("1_1rq67")
 damage = 20.0
 attack_rate = 0.01
 caster = NodePath("Hitscan")
 
-[node name="Hitscan" type="Node3D" parent="."]
+[node name="Hitscan" type="Node3D" parent="." unique_id=1539531659]
 transform = Transform3D(1, 1.56888e-10, 0, 1.66892e-10, 1, 0, -2.32831e-10, 0, 1, 0, 0, 0)
 script = ExtResource("2_lohuc")
 muzzle_flash = ExtResource("3_83ruq")
@@ -66,33 +66,32 @@ impact = ExtResource("5_jj2mn")
 blood_impact = ExtResource("6_8ihyq")
 physics_layer = 263
 
-[node name="Muzzle" type="Node3D" parent="Hitscan"]
+[node name="Muzzle" type="Node3D" parent="Hitscan" unique_id=1441725321]
 transform = Transform3D(1, -0.000600153, 0.000680486, 0.000598629, 0.999998, 0.00223132, -0.000681838, -0.00223091, 0.999999, -0.000421974, 0.000690968, -0.364763)
 
-[node name="Body" type="MeshInstance3D" parent="."]
+[node name="Body" type="MeshInstance3D" parent="." unique_id=2100008944]
 transform = Transform3D(0.999992, -0.00346589, 0.000954397, 0.00347, 0.999994, -0.000834636, -0.00215554, 0.00189829, 0.441417, 0, 0, 0)
 layers = 2
 cast_shadow = 0
 mesh = SubResource("BoxMesh_01hhu")
 
-[node name="Body2" type="MeshInstance3D" parent="Body"]
+[node name="Body2" type="MeshInstance3D" parent="Body" unique_id=817913598]
 transform = Transform3D(0.999508, -0.00106907, -0.000985082, 0.00346829, -0.2306, 0.243639, -0.00488088, -1.96451, -0.146772, -1.04442e-09, -0.143457, 0.390342)
 layers = 2
 cast_shadow = 0
 mesh = SubResource("BoxMesh_01hhu")
 skeleton = NodePath("../..")
 
-[node name="WeaponSounds" parent="." instance=ExtResource("6_esw81")]
+[node name="WeaponSounds" parent="." unique_id=1233473615 instance=ExtResource("6_esw81")]
 firing_sounds = ExtResource("7_n4xbt")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=347805093]
 root_node = NodePath("../OmniLight3D")
-libraries = {
-"": SubResource("AnimationLibrary_b3glj")
-}
+libraries/ = SubResource("AnimationLibrary_b3glj")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="."]
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=289292457]
 transform = Transform3D(1, 7.37373e-09, 1.11759e-08, 8.67658e-10, 1, -2.79397e-09, -6.98492e-10, 0, 1, -0.00110678, 0.000967902, -0.511898)
+light_energy = 0.0
 light_indirect_energy = 0.0
 shadow_enabled = true
 shadow_blur = 0.0
