@@ -1,7 +1,7 @@
-[gd_resource type="AudioStreamRandomizer" load_steps=2 format=3 uid="uid://drkrlalp4v5mb"]
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://drkrlalp4v5mb"]
 
-[ext_resource type="AudioStream" uid="uid://doiqxa71gnnn0" path="res://prototyping/audio/half_life/weapons/sbarrel1.wav" id="1_ix871"]
+[ext_resource type="AudioStream" uid="uid://bnewpe22v1lkd" path="res://sound/pistol_shot.wav" id="1_ehrtj"]
 
 [resource]
 streams_count = 1
-stream_0/stream = ExtResource("1_ix871")
+stream_0/stream = ExtResource("1_ehrtj")

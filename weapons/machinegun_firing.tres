@@ -1,9 +1,0 @@
-[gd_resource type="AudioStreamRandomizer" load_steps=3 format=3 uid="uid://dwkh8akfq8fsw"]
-
-[ext_resource type="AudioStream" uid="uid://cw8ykuykg7oqq" path="res://prototyping/audio/half_life/weapons/ric1.wav" id="1_vqjd0"]
-[ext_resource type="AudioStream" uid="uid://b2pfag1si5ns4" path="res://prototyping/audio/half_life/weapons/ric2.wav" id="2_yvyrq"]
-
-[resource]
-streams_count = 2
-stream_0/stream = ExtResource("1_vqjd0")
-stream_1/stream = ExtResource("2_yvyrq")

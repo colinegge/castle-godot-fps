@@ -8,8 +8,8 @@
 [ext_resource type="Script" uid="uid://bjlds7kf4cug6" path="res://enemies/projectile_launcher.gd" id="8_v6c0t"]
 [ext_resource type="PackedScene" uid="uid://bncq1bxnpg6ql" path="res://weapons/projectile.tscn" id="9_1urfc"]
 [ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://components/sound_effects.gd" id="9_l8gl7"]
-[ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="10_xtxv8"]
-[ext_resource type="AudioStream" uid="uid://wdx7omhsqvyw" path="res://prototyping/audio/half_life/agrunt/ag_pain1.wav" id="11_db8mq"]
+[ext_resource type="AudioStream" uid="uid://b5hb36t582m6b" path="res://sound/impact_wall.wav" id="10_xtxv8"]
+[ext_resource type="AudioStream" uid="uid://yj2vtoik22td" path="res://sound/footstep_04.wav" id="11_db8mq"]
 [ext_resource type="Script" uid="uid://ci4fsfsmgv0t4" path="res://enemies/damage_effects.gd" id="12_8etru"]
 [ext_resource type="PackedScene" uid="uid://j7qhx3cybae6" path="res://enemies/mage/mage_graphics.tscn" id="14_fllvp"]
 [ext_resource type="PackedScene" uid="uid://blfy5p65t4u2a" path="res://effects/Particles_EnemyDed.tscn" id="14_gykpn"]
@@ -80,9 +80,8 @@ shape = SubResource("CapsuleShape3D_rsquf")
 stream = SubResource("AudioStreamWAV_m7n51")
 max_polyphony = 16
 script = ExtResource("9_l8gl7")
-hit_sound = SubResource("AudioStreamWAV_m7n51")
+hit_sound = ExtResource("11_db8mq")
 death_sound = ExtResource("10_xtxv8")
-yell_sound = ExtResource("11_db8mq")
 
 [node name="VisualEffects" type="Node" parent="." unique_id=546041990 node_paths=PackedStringArray("body", "visual_root")]
 script = ExtResource("12_8etru")

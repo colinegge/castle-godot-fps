@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://symwn3ep1xx2"]
+
+[ext_resource type="AudioStream" uid="uid://bxl578h4s0hei" path="res://sound/smg_shot_01.wav" id="1_elak4"]
+[ext_resource type="AudioStream" uid="uid://d4hetmluv75xf" path="res://sound/smg_shot_02.wav" id="2_dpygt"]
+[ext_resource type="AudioStream" uid="uid://0cx2vrcjkd12" path="res://sound/smg_shot_03.wav" id="3_3a33g"]
+[ext_resource type="AudioStream" uid="uid://b4umc3vfsco7o" path="res://sound/smg_shot_04.wav" id="4_ex4j8"]
+
+[resource]
+streams_count = 4
+stream_0/stream = ExtResource("1_elak4")
+stream_1/stream = ExtResource("2_dpygt")
+stream_2/stream = ExtResource("3_3a33g")
+stream_3/stream = ExtResource("4_ex4j8")

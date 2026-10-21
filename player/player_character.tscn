@@ -9,14 +9,14 @@
 [ext_resource type="PackedScene" uid="uid://cvho6357sr0pl" path="res://weapons/machine_gun.tscn" id="5_flrvb"]
 [ext_resource type="Texture2D" uid="uid://qg4fl31boxhd" path="res://ui/dotsight.png" id="5_ub4vr"]
 [ext_resource type="PackedScene" uid="uid://buemnbye4o4xv" path="res://weapons/shotgun.tscn" id="6_6jk8n"]
-[ext_resource type="AudioStream" path="res://weapons/pistol_shots.tres" id="9_pqu64"]
+[ext_resource type="AudioStream" uid="uid://cqwck7u0i0ipd" path="res://weapons/pistol_shots.tres" id="9_pqu64"]
 [ext_resource type="Shader" uid="uid://bh4xhqj5ldbhu" path="res://shaders/Palette.gdshader" id="9_s74f4"]
 [ext_resource type="Texture2D" uid="uid://d30u2idn2scuq" path="res://shaders/punolite-plus-plus-1x.png" id="10_a6bw2"]
 [ext_resource type="Script" uid="uid://dm1rpv1tkgowt" path="res://components/hitbox.gd" id="11_rfr05"]
 [ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://components/sound_effects.gd" id="12_iejsq"]
-[ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="13_odgc3"]
-[ext_resource type="AudioStream" uid="uid://wdx7omhsqvyw" path="res://prototyping/audio/half_life/agrunt/ag_pain1.wav" id="14_8wh2o"]
 [ext_resource type="Script" uid="uid://doh2hxm2bqr6j" path="res://player/player_input.gd" id="15_oe6ka"]
+[ext_resource type="AudioStream" uid="uid://yj2vtoik22td" path="res://sound/footstep_04.wav" id="16_3dw1d"]
+[ext_resource type="AudioStream" uid="uid://b5hb36t582m6b" path="res://sound/impact_wall.wav" id="17_a6bw2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oxq4l"]
 shader = ExtResource("9_s74f4")
@@ -158,9 +158,8 @@ stream = ExtResource("9_pqu64")
 stream = SubResource("AudioStreamWAV_dlefa")
 max_polyphony = 16
 script = ExtResource("12_iejsq")
-hit_sound = SubResource("AudioStreamWAV_dlefa")
-death_sound = ExtResource("13_odgc3")
-yell_sound = ExtResource("14_8wh2o")
+hit_sound = ExtResource("16_3dw1d")
+death_sound = ExtResource("17_a6bw2")
 
 [connection signal="weapon_fired" from="WeaponManager" to="Head/Camera/WeaponContainer" method="on_weapon_fired"]
 [connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]

@@ -1,11 +1,13 @@
-[gd_resource type="AudioStreamRandomizer" load_steps=3 format=3]
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cqwck7u0i0ipd"]
 
-[ext_resource type="AudioStream" path="res://prototyping/audio/half_life/weapons/pl_gun1.wav" id="1_5j2py"]
-[ext_resource type="AudioStream" path="res://prototyping/audio/half_life/weapons/pl_gun2.wav" id="2_41f13"]
+[ext_resource type="AudioStream" uid="uid://bxl578h4s0hei" path="res://sound/smg_shot_01.wav" id="1_oqiqb"]
+[ext_resource type="AudioStream" uid="uid://d4hetmluv75xf" path="res://sound/smg_shot_02.wav" id="2_2cg5d"]
+[ext_resource type="AudioStream" uid="uid://0cx2vrcjkd12" path="res://sound/smg_shot_03.wav" id="3_2uyvx"]
+[ext_resource type="AudioStream" uid="uid://b4umc3vfsco7o" path="res://sound/smg_shot_04.wav" id="4_u0esm"]
 
 [resource]
-streams_count = 2
-stream_0/stream = ExtResource("1_5j2py")
-stream_0/weight = 1.0
-stream_1/stream = ExtResource("2_41f13")
-stream_1/weight = 1.0
+streams_count = 4
+stream_0/stream = ExtResource("1_oqiqb")
+stream_1/stream = ExtResource("2_2cg5d")
+stream_2/stream = ExtResource("3_2uyvx")
+stream_3/stream = ExtResource("4_u0esm")

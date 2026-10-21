@@ -8,8 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://tcxaauvpfdyf" path="res://components/hitbox.tscn" id="4_nyjv5"]
 [ext_resource type="Script" uid="uid://ci4fsfsmgv0t4" path="res://enemies/damage_effects.gd" id="12_csyo5"]
 [ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://components/sound_effects.gd" id="12_ixmhm"]
-[ext_resource type="AudioStream" uid="uid://dwfo6fkpkjl8v" path="res://prototyping/audio/half_life/common/bodysplat.wav" id="13_gjn2d"]
-[ext_resource type="AudioStream" uid="uid://wdx7omhsqvyw" path="res://prototyping/audio/half_life/agrunt/ag_pain1.wav" id="14_2oxg5"]
+[ext_resource type="AudioStream" uid="uid://b5hb36t582m6b" path="res://sound/impact_wall.wav" id="13_gjn2d"]
+[ext_resource type="AudioStream" uid="uid://yj2vtoik22td" path="res://sound/footstep_04.wav" id="14_2oxg5"]
 [ext_resource type="PackedScene" uid="uid://blfy5p65t4u2a" path="res://effects/Particles_EnemyDed.tscn" id="17_8ucow"]
 [ext_resource type="PackedScene" uid="uid://bxvl238unosv7" path="res://effects/spawn_effect.tscn" id="20_spawnfx"]
 
@@ -83,9 +83,8 @@ speed_scale = 1.5
 stream = SubResource("AudioStreamWAV_m7n51")
 max_polyphony = 16
 script = ExtResource("12_ixmhm")
-hit_sound = SubResource("AudioStreamWAV_m7n51")
+hit_sound = ExtResource("14_2oxg5")
 death_sound = ExtResource("13_gjn2d")
-yell_sound = ExtResource("14_2oxg5")
 
 [node name="VisualEffects" type="Node" parent="." unique_id=1898792004 node_paths=PackedStringArray("body", "visual_root")]
 script = ExtResource("12_csyo5")

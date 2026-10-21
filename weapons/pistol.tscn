@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c1116ibf8r7p8" path="res://effects/BulletImpact.tscn" id="5_jj2mn"]
 [ext_resource type="PackedScene" uid="uid://b78ndks4v25tv" path="res://effects/BloodImpact.tscn" id="6_8ihyq"]
 [ext_resource type="PackedScene" uid="uid://blfky51s3jnox" path="res://weapons/WeaponSounds.tscn" id="6_esw81"]
-[ext_resource type="AudioStream" path="res://weapons/pistol_shots.tres" id="7_n4xbt"]
+[ext_resource type="AudioStream" uid="uid://cqwck7u0i0ipd" path="res://weapons/pistol_shots.tres" id="7_n4xbt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mfmwq"]
 albedo_color = Color(0.196078, 0.196078, 0.196078, 1)
@@ -83,6 +83,7 @@ mesh = SubResource("BoxMesh_01hhu")
 skeleton = NodePath("../..")
 
 [node name="WeaponSounds" parent="." unique_id=1233473615 instance=ExtResource("6_esw81")]
+pitch_scale = 0.9
 firing_sounds = ExtResource("7_n4xbt")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=347805093]
