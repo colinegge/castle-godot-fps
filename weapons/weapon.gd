@@ -7,7 +7,7 @@ class_name Weapon
 @export var attack_rate : float = 1.0
 @export var automatic : bool
 @export var casts_per_attack := 1
-@export var spread := 0.0
+@export_range(0.0, 45.0, 0.1, "suffix:°") var spread := 0.0
 @export var caster : Node3D
 @export var recoil_force := 0.2
 

@@ -101,16 +101,10 @@ recoil_return_sharpness = 60.0
 max_recoil_distance = 2.0
 
 [node name="Pistol" parent="Head/Camera/WeaponContainer" unique_id=1836582365 instance=ExtResource("3_qryiv")]
-recoil_force = 0.1
 
 [node name="MachineGun" parent="Head/Camera/WeaponContainer" unique_id=411820765 instance=ExtResource("5_flrvb")]
-damage = 10.0
 
 [node name="Shotgun" parent="Head/Camera/WeaponContainer" unique_id=1890371799 instance=ExtResource("6_6jk8n")]
-damage = 5.0
-casts_per_attack = 10
-spread = 0.05
-recoil_force = 0.5
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Head/Camera" unique_id=1025799780]
 

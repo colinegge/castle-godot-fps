@@ -54,11 +54,12 @@ _data = {
 [node name="Shotgun" type="Node3D" unique_id=10952056 node_paths=PackedStringArray("caster")]
 transform = Transform3D(0.999992, 0.00346998, -0.00215554, -0.0034659, 0.999992, 0.00189829, 0.0021621, -0.0018908, 0.999996, 0, 0, 0)
 script = ExtResource("1_1rq67")
-damage = 1.0
+damage = 5.0
 attack_rate = 0.3
-casts_per_attack = 5
-spread = 100.0
+casts_per_attack = 10
+spread = 10.0
 caster = NodePath("Hitscan")
+recoil_force = 0.5
 
 [node name="Hitscan" type="Node3D" parent="." unique_id=238638361]
 transform = Transform3D(1, 1.56888e-10, 0, 1.66892e-10, 1, 0, -2.32831e-10, 0, 1, 0, 0, 0)

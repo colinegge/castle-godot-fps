@@ -25,12 +25,14 @@ func fire(_casts: int, _spread: float):
 	fired.emit()
 	spawn_muzzle_flash()
 	
-	var t = cast_origin.get_global_transform()
+	var t : Transform3D = cast_origin.get_global_transform().orthonormalized()
 	var space_state = get_world_3d().direct_space_state
 	
 	for i in _casts:
-		var spread = Vector3(randf_range(-_spread,_spread),randf_range(-_spread,_spread),randf_range(-_spread,_spread))
-		var offset_basis = t.basis.z + spread;
+		var angle := deg_to_rad(_spread) * sqrt(randf())
+		var around := randf() * TAU
+		var side := t.basis.x * cos(around) + t.basis.y * sin(around)
+		var direction := -t.basis.z * cos(angle) + side * sin(angle)
 		
 		var params := PhysicsRayQueryParameters3D.new()
 		
@@ -40,10 +42,9 @@ func fire(_casts: int, _spread: float):
 		params.hit_back_faces = false
 		
 		params.from = t.origin
-		params.to = t.origin + offset_basis * -1000
+		params.to = t.origin + direction * 1000
 
 		var result := space_state.intersect_ray(params)
-		var angle := params.to.angle_to(params.from)
 
 		if result:	
 			if result.collider is Hitbox:
