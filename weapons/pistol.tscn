@@ -66,7 +66,7 @@ script = ExtResource("2_lohuc")
 muzzle_flash = ExtResource("3_83ruq")
 impact = ExtResource("5_jj2mn")
 blood_impact = ExtResource("6_8ihyq")
-physics_layer = 263
+physics_layer = 259
 
 [node name="Muzzle" type="Node3D" parent="Hitscan" unique_id=1441725321]
 transform = Transform3D(1, -0.000600153, 0.000680486, 0.000598629, 0.999998, 0.00223132, -0.000681838, -0.00223091, 0.999999, -0.000421974, 0.000690968, -0.364763)
