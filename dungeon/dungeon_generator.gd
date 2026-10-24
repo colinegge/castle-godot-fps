@@ -29,7 +29,13 @@ func _ready() -> void:
 	generate()
 
 func generate() -> void:
-	used_seed = generation_seed if generation_seed != 0 else randi()
+	if Game.requested_seed != 0:
+		used_seed = Game.requested_seed
+	elif generation_seed != 0:
+		used_seed = generation_seed
+	else:
+		used_seed = randi()
+	Game.dungeon_seed = used_seed
 	rng.seed = used_seed
 	print_verbose("Dungeon seed: %d" % used_seed)
 
@@ -45,6 +51,8 @@ func generate() -> void:
 	for room in rooms:
 		room.apply_initial_doors()
 	hold_start_room()
+	if rooms.size() > 1:
+		rooms.back().cleared.connect(Game.dungeon_cleared.emit)
 	generation_complete.emit()
 
 func assign_encounters() -> void:

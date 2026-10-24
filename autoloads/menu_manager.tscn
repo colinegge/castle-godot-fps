@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://c0dye55j5trx6" path="res://autoloads/menu_manager.gd" id="2_0bpmo"]
 [ext_resource type="PackedScene" uid="uid://dwygvieydbisf" path="res://ui/pause_menu.tscn" id="2_jsh6r"]
 [ext_resource type="PackedScene" uid="uid://btxhx4sl07dxk" path="res://ui/main_menu.tscn" id="2_otpqp"]
-[ext_resource type="Script" uid="uid://b7qysd2snje7m" path="res://ui/dead_menu.gd" id="4_3q656"]
 [ext_resource type="PackedScene" uid="uid://dwi81671kemvf" path="res://ui/dead_menu.tscn" id="4_641ks"]
+[ext_resource type="PackedScene" path="res://ui/victory_menu.tscn" id="5_victr"]
 
-[node name="Menus" type="Control" node_paths=PackedStringArray("main_menu", "pause_menu", "dead_menu")]
+[node name="Menus" type="Control" node_paths=PackedStringArray("main_menu", "pause_menu", "dead_menu", "victory_menu")]
 process_mode = 3
 z_index = 5
 layout_mode = 3
@@ -20,13 +20,19 @@ script = ExtResource("2_0bpmo")
 main_menu = NodePath("MainMenu")
 pause_menu = NodePath("PauseMenu")
 dead_menu = NodePath("DeadMenu")
+victory_menu = NodePath("VictoryMenu")
 
 [node name="DeadMenu" parent="." instance=ExtResource("4_641ks")]
 process_mode = 0
 visible = false
 layout_mode = 1
 mouse_filter = 1
-script = ExtResource("4_3q656")
+
+[node name="VictoryMenu" parent="." instance=ExtResource("5_victr")]
+process_mode = 0
+visible = false
+layout_mode = 1
+mouse_filter = 1
 
 [node name="PauseMenu" parent="." instance=ExtResource("2_jsh6r")]
 process_mode = 0

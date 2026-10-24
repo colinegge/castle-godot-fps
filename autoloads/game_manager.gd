@@ -4,14 +4,18 @@ class_name GameManager
 signal state_changed(state: game_state)
 signal player_spawned(player: PlayerCharacter)
 signal player_died
+signal dungeon_cleared
 
 @export var levels : Array[String]
 @export var start_immediately : bool = true
 
 var current_state : game_state
+var dungeon_seed := 0
+var requested_seed := 0
 
 func _ready() -> void:
 	player_died.connect(_on_player_died)
+	dungeon_cleared.connect(_on_dungeon_cleared)
 	if start_immediately:
 		play()
 	else:
@@ -36,11 +40,25 @@ func _on_player_died() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	set_state(game_state.DEAD)
 
-func restart():
+func _on_dungeon_cleared() -> void:
+	if current_state != game_state.PLAY:
+		return
+	Engine.time_scale = 0.1
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	set_state(game_state.VICTORY)
+
+func restart(next_seed := 0) -> void:
+	requested_seed = next_seed
 	Engine.time_scale = 1
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 	play()
+
+func replay() -> void:
+	restart(dungeon_seed)
+
+func new_dungeon() -> void:
+	restart()
 
 func quit_to_main() -> void:
 	set_state(game_state.MAIN_MENU)
@@ -53,7 +71,8 @@ enum game_state {
 	MAIN_MENU,
 	PAUSED,
 	DEAD,
-	LOADING
+	LOADING,
+	VICTORY
 }
 
 func _unhandled_input(event: InputEvent) -> void:

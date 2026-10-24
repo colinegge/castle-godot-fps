@@ -1,9 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://dwygvieydbisf"]
+[gd_scene format=3 uid="uid://dwygvieydbisf"]
 
 [ext_resource type="Script" uid="uid://cfgqdlebs23le" path="res://ui/pause_menu.gd" id="2_e75ey"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_5a7de"]
-font_size = 64
+font_size = 256
 
 [sub_resource type="InputEventAction" id="InputEventAction_nwd2g"]
 action = &"ui_cancel"
@@ -12,7 +12,7 @@ pressed = true
 [sub_resource type="Shortcut" id="Shortcut_6ka5p"]
 events = [SubResource("InputEventAction_nwd2g")]
 
-[node name="PauseMenu" type="ColorRect" node_paths=PackedStringArray("play_button", "restart_button", "quit_button")]
+[node name="PauseMenu" type="ColorRect" unique_id=806906959 node_paths=PackedStringArray("play_button", "restart_button", "quit_button")]
 process_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +27,7 @@ play_button = NodePath("CenterContainer/VBoxContainer/ResumeButton")
 restart_button = NodePath("CenterContainer/VBoxContainer/RestartButton")
 quit_button = NodePath("CenterContainer/VBoxContainer/QuitButton")
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1246542466]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,36 +35,42 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=271115000]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2000065755]
 layout_mode = 2
-text = "    PAUSED    "
+text = "PAUSED"
 label_settings = SubResource("LabelSettings_5a7de")
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="CenterContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/VBoxContainer" unique_id=429949069]
+visible = false
 layout_mode = 2
 
-[node name="ResumeButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="ResumeButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1558366415]
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 48
 shortcut = SubResource("Shortcut_6ka5p")
 text = "RESUME"
 
-[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1309853614]
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 48
 text = "RESTART"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1202948117]
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 48
-text = "QUIT
-"
+text = "QUIT"

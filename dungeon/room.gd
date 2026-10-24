@@ -1,6 +1,8 @@
 extends Node3D
 class_name Room
 
+signal cleared
+
 var boundary : Area3D
 var doors : Array[Door]
 var connected_doors : Array[Door]
@@ -65,6 +67,7 @@ func on_boundary_entered(body:PhysicsBody3D):
 	if body is PlayerCharacter:
 		hasSpawned = true
 		if encounter.is_empty():
+			cleared.emit()
 			return
 		for i in encounter.size():
 			var ring := floori(float(i) / spawners.size())
@@ -90,6 +93,7 @@ func on_enemy_died() -> void:
 		clear()
 
 func clear() -> void:
+	cleared.emit()
 	if exit_doors.is_empty():
 		if entry_door:
 			entry_door.open()

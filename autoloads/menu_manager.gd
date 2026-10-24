@@ -4,8 +4,9 @@ class_name MenuManager
 @export var main_menu : Menu
 @export var pause_menu : Menu
 @export var dead_menu : Menu
+@export var victory_menu : Menu
 
-@onready var menus := [main_menu, pause_menu, dead_menu]
+@onready var menus := [main_menu, pause_menu, dead_menu, victory_menu]
 
 var active_menu : Menu
 
@@ -21,6 +22,8 @@ func _on_game_state_changed(state: GameManager.game_state) -> void:
 			open_menu(pause_menu)
 		GameManager.game_state.DEAD:
 			open_menu(dead_menu)
+		GameManager.game_state.VICTORY:
+			open_menu(victory_menu)
 		_:
 			hide_menus()
 
