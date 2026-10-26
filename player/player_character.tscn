@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://doh2hxm2bqr6j" path="res://player/player_input.gd" id="15_oe6ka"]
 [ext_resource type="AudioStream" uid="uid://yj2vtoik22td" path="res://sound/footstep_04.wav" id="16_3dw1d"]
 [ext_resource type="AudioStream" uid="uid://b5hb36t582m6b" path="res://sound/impact_wall.wav" id="17_a6bw2"]
+[ext_resource type="PackedScene" uid="uid://cwx13qv7a6alg" path="res://weapons/melee.tscn" id="18_melee"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oxq4l"]
 shader = ExtResource("9_s74f4")
@@ -100,6 +101,8 @@ recoil_sharpness = 75.0
 recoil_return_sharpness = 60.0
 max_recoil_distance = 2.0
 
+[node name="Melee" parent="Head/Camera/WeaponContainer" unique_id=901528911 instance=ExtResource("18_melee")]
+
 [node name="Pistol" parent="Head/Camera/WeaponContainer" unique_id=1836582365 instance=ExtResource("3_qryiv")]
 
 [node name="MachineGun" parent="Head/Camera/WeaponContainer" unique_id=411820765 instance=ExtResource("5_flrvb")]
@@ -125,7 +128,6 @@ start_hp = 10.0
 [node name="WeaponManager" type="Node3D" parent="." unique_id=633725036 node_paths=PackedStringArray("weapon_container")]
 script = ExtResource("2_q6m58")
 weapon_container = NodePath("../Head/Camera/WeaponContainer")
-default_weapon = 1
 
 [node name="Hitbox" type="Area3D" parent="." unique_id=539773989]
 collision_layer = 256

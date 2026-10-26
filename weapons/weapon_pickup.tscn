@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://r5acetypcm2s" path="res://weapons/weapon_pickup.gd" id="1_pickup"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pickup"]
+radius = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_pickup"]
+size = Vector3(0.15, 0.25, 0.7)
+
+[node name="WeaponPickup" type="Area3D" node_paths=PackedStringArray("model", "mesh", "light")]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_pickup")
+model = NodePath("Model")
+mesh = NodePath("Model/Mesh")
+light = NodePath("Model/OmniLight3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("SphereShape3D_pickup")
+
+[node name="Model" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("BoxMesh_pickup")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Model"]
+light_energy = 1.5
+omni_range = 3.0

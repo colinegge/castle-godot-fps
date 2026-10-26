@@ -10,6 +10,7 @@ class_name Weapon
 @export_range(0.0, 45.0, 0.1, "suffix:°") var spread := 0.0
 @export var caster : Node3D
 @export var recoil_force := 0.2
+@export var attack_animation := &"LightFlash"
 
 var aim_position : Node3D
 @onready var animation_player : AnimationPlayer = $AnimationPlayer
@@ -46,7 +47,7 @@ func attack(attack_input_just_pressed: bool, attack_input_held: bool):
 	caster.fire(casts_per_attack, spread)
 
 	animation_player.stop()
-	animation_player.play("LightFlash")
+	animation_player.play(attack_animation)
 	
 	fired.emit(self)
 	can_attack = false

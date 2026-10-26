@@ -1,16 +1,17 @@
 class_name WeaponManager
 extends Node
 
-enum WEAPONS {PISTOL, MACHINEGUN, SHOTGUN}
+enum WEAPONS {MELEE, PISTOL, MACHINEGUN, SHOTGUN}
 
 var weapon_slots:Dictionary = {
-	WEAPONS.PISTOL: true,
-	WEAPONS.MACHINEGUN: true,
-	WEAPONS.SHOTGUN: true
+	WEAPONS.MELEE: true,
+	WEAPONS.PISTOL: false,
+	WEAPONS.MACHINEGUN: false,
+	WEAPONS.SHOTGUN: false
 }
 
 @export var weapon_container : Node3D
-@export var default_weapon:WEAPONS = WEAPONS.PISTOL
+@export var default_weapon:WEAPONS = WEAPONS.MELEE
 @export var switch_duration := 0.12
 @export var lowered_offset := Vector3(0, -0.45, 0)
 @export var lowered_rotation := Vector3(deg_to_rad(-20.0), 0, 0)
@@ -28,6 +29,7 @@ var rest_rotations := {}
 var switch_tween : Tween
 
 signal weapon_fired(weapon)
+signal weapon_unlocked(slot_index)
 	
 func init(_position:Node3D):
 	aim_position = _position
@@ -48,6 +50,14 @@ func init(_position:Node3D):
 
 func is_slot_available(slot_index:int) -> bool:
 	return slot_index >= 0 and slot_index < weapons.size() and weapon_slots.get(slot_index, false)
+
+func unlock_weapon(slot_index:int):
+	if !weapon_slots.has(slot_index):
+		return
+	if !weapon_slots[slot_index]:
+		weapon_slots[slot_index] = true
+		weapon_unlocked.emit(slot_index)
+	switch_to_weapon(slot_index)
 
 func switch_to_weapon(slot_index:int):
 	if !is_slot_available(slot_index) or slot_index == current_slot:

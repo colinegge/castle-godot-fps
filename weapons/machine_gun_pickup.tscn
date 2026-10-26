@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://weapons/weapon_pickup.tscn" id="1_pickup"]
+
+[node name="MachineGunPickup" instance=ExtResource("1_pickup")]
+weapon = 2
+color = Color(1, 0.75, 0.25, 1)

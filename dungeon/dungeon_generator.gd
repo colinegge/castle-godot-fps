@@ -58,10 +58,12 @@ func generate() -> void:
 func assign_encounters() -> void:
 	for i in range(1, rooms.size()):
 		var room := rooms[i]
+		var room_override := get_room_override(i)
+		if room_override:
+			room.reward = room_override.reward
 		if room.spawners.is_empty():
 			continue
 		shuffle(room.spawners)
-		var room_override := get_room_override(i)
 		if room_override and not room_override.enemies.is_empty():
 			room.encounter = room_override.enemies.duplicate()
 		else:
