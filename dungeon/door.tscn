@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4ha2io6yj0lw"]
 
 [ext_resource type="Script" uid="uid://b4ouatdnt0ej7" path="res://dungeon/door.gd" id="1_h5to0"]
-[ext_resource type="Material" uid="uid://deiatm8yhmttg" path="res://materials/Door.tres" id="2_ki8ut"]
+[ext_resource type="Material" uid="uid://deiatm8yhmttg" path="res://dungeon/materials/wood_door.tres" id="2_ki8ut"]
 [ext_resource type="Script" uid="uid://dhna2nyjj5me7" path="res://dungeon/remove_on_start.gd" id="4_foqrf"]
 [ext_resource type="PackedScene" uid="uid://bscji6m8wwi2a" path="res://models/Column_Thin_Half_-col.glb" id="4_sspll"]
 [ext_resource type="PackedScene" uid="uid://bgh70uqj53gho" path="res://models/Column_Thin_-col.glb" id="5_wvdrk"]
@@ -57,6 +57,7 @@ sync_to_physics = false
 shape = SubResource("BoxShape3D_closed")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ClosedDoor" unique_id=1296730166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.942658e-08, 0, 0.11110687)
 layers = 1024
 material_override = ExtResource("2_ki8ut")
 mesh = SubResource("BoxMesh_closed")

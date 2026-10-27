@@ -1,4 +1,4 @@
-[gd_scene load_steps=151 format=4 uid="uid://fpignnhk0ycv"]
+[gd_scene format=4 uid="uid://fpignnhk0ycv"]
 
 [ext_resource type="PackedScene" uid="uid://bertqlp236lti" path="res://models/Floor_-col.glb" id="1_jits0"]
 [ext_resource type="Script" uid="uid://nl2oqbuybfnu" path="res://addons/func_godot/src/map/func_godot_map.gd" id="2_7xgar"]

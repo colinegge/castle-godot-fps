@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://deiatm8yhmttg"]
+
+[ext_resource type="Texture2D" uid="uid://c6tyqkhoqn40g" path="res://textures/Updated/castle_door.png" id="1_6iwl5"]
+
+[resource]
+albedo_texture = ExtResource("1_6iwl5")
+metallic_specular = 0.0
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
