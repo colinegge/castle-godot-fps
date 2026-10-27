@@ -5,5 +5,6 @@ class_name MainMenu
 @export var quit_button : Button
 
 func _ready() -> void:
+	super()
 	play_button.pressed.connect(Game.play)
 	quit_button.pressed.connect(Game.quit)

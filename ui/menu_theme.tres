@@ -1,0 +1,39 @@
+[gd_resource type="Theme" format=3 uid="uid://d2s0wfcguln4y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iao85"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3ymh7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ena0y"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_iao85"]
+
+[resource]
+Button/colors/font_focus_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_hover_color = Color(1, 0.76, 0.36, 1)
+Button/colors/font_hover_pressed_color = Color(0.8, 0.55, 0.22, 1)
+Button/colors/font_pressed_color = Color(0.8, 0.55, 0.22, 1)
+Button/styles/disabled = SubResource("StyleBoxEmpty_iao85")
+Button/styles/focus = SubResource("StyleBoxEmpty_3ymh7")
+Button/styles/hover = SubResource("StyleBoxEmpty_iao85")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_iao85")
+Button/styles/normal = SubResource("StyleBoxEmpty_iao85")
+Button/styles/pressed = SubResource("StyleBoxEmpty_iao85")
+OptionButton/colors/font_focus_color = Color(0.875, 0.875, 0.875, 1)
+OptionButton/colors/font_hover_color = Color(1, 0.76, 0.36, 1)
+OptionButton/colors/font_hover_pressed_color = Color(0.8, 0.55, 0.22, 1)
+OptionButton/colors/font_pressed_color = Color(0.8, 0.55, 0.22, 1)
+OptionButton/styles/disabled = SubResource("StyleBoxEmpty_iao85")
+OptionButton/styles/focus = SubResource("StyleBoxEmpty_ena0y")
+OptionButton/styles/hover = SubResource("StyleBoxEmpty_iao85")
+OptionButton/styles/hover_pressed = SubResource("StyleBoxEmpty_iao85")
+OptionButton/styles/normal = SubResource("StyleBoxEmpty_iao85")
+OptionButton/styles/pressed = SubResource("StyleBoxEmpty_iao85")
+PopupMenu/icons/radio_checked = SubResource("ImageTexture_iao85")
+PopupMenu/icons/radio_checked_disabled = SubResource("ImageTexture_iao85")
+PopupMenu/icons/radio_unchecked = SubResource("ImageTexture_iao85")
+PopupMenu/icons/radio_unchecked_disabled = SubResource("ImageTexture_iao85")

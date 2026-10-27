@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://mj8k0x1ibdn3" path="res://ui/main_menu.gd" id="2_cgw2e"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_5a7de"]
-font_size = 256
+font_size = 328
+font_color = Color(1, 0.627451, 0.16078432, 1)
 
 [sub_resource type="InputEventAction" id="InputEventAction_nwd2g"]
 action = &"ui_cancel"
@@ -12,7 +13,7 @@ pressed = true
 [sub_resource type="Shortcut" id="Shortcut_6ka5p"]
 events = [SubResource("InputEventAction_nwd2g")]
 
-[node name="MainMenu" type="ColorRect" unique_id=1925761709 node_paths=PackedStringArray("play_button", "quit_button")]
+[node name="MainMenu" type="ColorRect" unique_id=1925761709 node_paths=PackedStringArray("play_button", "quit_button", "settings_button")]
 process_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,6 +26,7 @@ color = Color(0, 0, 0, 0.392157)
 script = ExtResource("2_cgw2e")
 play_button = NodePath("CenterContainer/VBoxContainer/PlayButton")
 quit_button = NodePath("CenterContainer/VBoxContainer/QuitButton")
+settings_button = NodePath("CenterContainer/VBoxContainer/SettingsButton")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1798440940]
 layout_mode = 1
@@ -53,6 +55,14 @@ size_flags_vertical = 3
 theme_override_font_sizes/font_size = 48
 shortcut = SubResource("Shortcut_6ka5p")
 text = "BEGIN"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1464573948]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 48
+text = "SETTINGS"
 
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1298800074]
 custom_minimum_size = Vector2(600, 0)

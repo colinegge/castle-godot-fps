@@ -5,8 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://btxhx4sl07dxk" path="res://ui/main_menu.tscn" id="2_otpqp"]
 [ext_resource type="PackedScene" uid="uid://dwi81671kemvf" path="res://ui/dead_menu.tscn" id="4_641ks"]
 [ext_resource type="PackedScene" path="res://ui/victory_menu.tscn" id="5_victr"]
+[ext_resource type="PackedScene" path="res://ui/settings_menu.tscn" id="6_settings"]
 
-[node name="Menus" type="Control" node_paths=PackedStringArray("main_menu", "pause_menu", "dead_menu", "victory_menu")]
+[node name="Menus" type="Control" node_paths=PackedStringArray("main_menu", "pause_menu", "dead_menu", "victory_menu", "settings_menu")]
 process_mode = 3
 z_index = 5
 layout_mode = 3
@@ -21,6 +22,7 @@ main_menu = NodePath("MainMenu")
 pause_menu = NodePath("PauseMenu")
 dead_menu = NodePath("DeadMenu")
 victory_menu = NodePath("VictoryMenu")
+settings_menu = NodePath("SettingsMenu")
 
 [node name="DeadMenu" parent="." instance=ExtResource("4_641ks")]
 process_mode = 0
@@ -42,5 +44,11 @@ mouse_filter = 1
 
 [node name="MainMenu" parent="." instance=ExtResource("2_otpqp")]
 process_mode = 0
+layout_mode = 1
+mouse_filter = 1
+
+[node name="SettingsMenu" parent="." instance=ExtResource("6_settings")]
+process_mode = 0
+visible = false
 layout_mode = 1
 mouse_filter = 1

@@ -12,6 +12,8 @@ signal player_died
 @onready var head := $Head
 @onready var camera := $Head/Camera
 @onready var aim_position := $Head/Camera/FirePoint
+@onready var weapon_viewport : SubViewport = $Head/Camera/SubViewportContainer/WeaponViewport
+@onready var palette_overlay : ColorRect = $Head/Camera/CanvasLayer/ColorRect
 
 var yaw := 0.0
 var pitch := 0.0
@@ -31,6 +33,9 @@ func _ready() -> void:
 	health.health_changed.connect(took_damage)
 	health.health_depleted.connect(die)
 	
+	Settings.changed.connect(apply_settings)
+	apply_settings()
+
 	Game.player_spawned.emit(self)
 
 	player_input.input_direction.connect(update_direction)
@@ -44,10 +49,14 @@ func update_direction(input_dir : Vector2) -> void:
 	move_input = input_dir
 
 func update_camera(motion : Vector2) -> void:
-	var radians_per_pixel := deg_to_rad(player_input.mouse_sensitivity)
+	var radians_per_pixel := deg_to_rad(Settings.mouse_sensitivity)
 	yaw -= motion.x * radians_per_pixel
 	pitch = clamp(pitch - motion.y * radians_per_pixel, deg_to_rad(-89), deg_to_rad(89))
 	head.rotation.y = yaw
+
+func apply_settings() -> void:
+	palette_overlay.visible = Settings.quantize
+	Settings.apply_resolution(weapon_viewport)
 
 func update_camera_transform() -> void:
 	var origin := get_global_transform_interpolated() * camera_offset

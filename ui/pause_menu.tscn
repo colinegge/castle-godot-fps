@@ -12,7 +12,7 @@ pressed = true
 [sub_resource type="Shortcut" id="Shortcut_6ka5p"]
 events = [SubResource("InputEventAction_nwd2g")]
 
-[node name="PauseMenu" type="ColorRect" unique_id=806906959 node_paths=PackedStringArray("play_button", "restart_button", "quit_button")]
+[node name="PauseMenu" type="ColorRect" unique_id=806906959 node_paths=PackedStringArray("play_button", "restart_button", "quit_button", "settings_button")]
 process_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,6 +26,7 @@ script = ExtResource("2_e75ey")
 play_button = NodePath("CenterContainer/VBoxContainer/ResumeButton")
 restart_button = NodePath("CenterContainer/VBoxContainer/RestartButton")
 quit_button = NodePath("CenterContainer/VBoxContainer/QuitButton")
+settings_button = NodePath("CenterContainer/VBoxContainer/SettingsButton")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1246542466]
 layout_mode = 1
@@ -66,6 +67,14 @@ size_flags_horizontal = 4
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 48
 text = "RESTART"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 48
+text = "SETTINGS"
 
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1202948117]
 custom_minimum_size = Vector2(600, 0)

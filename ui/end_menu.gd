@@ -7,6 +7,7 @@ class_name EndMenu
 @export var seed_label : Label
 
 func _ready() -> void:
+	super()
 	replay_button.pressed.connect(Game.replay)
 	play_button.pressed.connect(Game.new_dungeon)
 	quit_button.pressed.connect(Game.quit)

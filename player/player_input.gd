@@ -8,9 +8,6 @@ signal input_try_attack
 signal input_switch_to_weapon(weapon_index : int)
 signal input_cycle_weapon(direction : int)
 
-## degrees per pixel
-@export_range(0.01, 1.0, 0.005) var mouse_sensitivity : float = 0.115
-
 var hotkeys = {
 	KEY_1: 0,
 	KEY_2: 1,
