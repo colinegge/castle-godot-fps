@@ -1,5 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://dgiw5n3wserxh"]
-
-[ext_resource type="PackedScene" uid="uid://bertqlp236lti" path="res://models/Floor_-col.glb" id="1_qoc3t"]
-
-[node name="Floor_-col" instance=ExtResource("1_qoc3t")]

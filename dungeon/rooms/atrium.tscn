@@ -1,25 +1,21 @@
 [gd_scene format=3 uid="uid://c20dljvabthii"]
 
 [ext_resource type="Script" uid="uid://besqfm0ytafgs" path="res://dungeon/room.gd" id="1_k7xqg"]
-[ext_resource type="PackedScene" uid="uid://bertqlp236lti" path="res://models/Floor_-col.glb" id="2_vw6h2"]
-[ext_resource type="PackedScene" uid="uid://bcejxbxrdil2g" path="res://models/Window_-col.glb" id="3_vc0bm"]
-[ext_resource type="PackedScene" uid="uid://d2nb0e7swwt52" path="res://models/Wall_-col.glb" id="4_uyrso"]
-[ext_resource type="PackedScene" uid="uid://cmqinqn3qt33w" path="res://models/Ramp_-col.glb" id="5_4sj2s"]
-[ext_resource type="PackedScene" uid="uid://dc4olrkp2d11i" path="res://models/Door_Frame_Big_-col.glb" id="6_fhxw4"]
-[ext_resource type="PackedScene" uid="uid://djxweghx2a18d" path="res://models/Wall_Half_Height_-col.glb" id="8_ydt5e"]
-[ext_resource type="PackedScene" uid="uid://d2ywdwb34jrh5" path="res://models/Floor_Wood_-col.glb" id="9_7xhmd"]
-[ext_resource type="PackedScene" uid="uid://bgh70uqj53gho" path="res://models/Column_Thin_-col.glb" id="10_0nhan"]
-[ext_resource type="PackedScene" uid="uid://bscji6m8wwi2a" path="res://models/Column_Thin_Half_-col.glb" id="11_tutqs"]
+[ext_resource type="PackedScene" uid="uid://b1gd53id5kuaj" path="res://dungeon/tiles/floor.tscn" id="2_vw6h2"]
+[ext_resource type="PackedScene" uid="uid://c1m72rctppahv" path="res://dungeon/tiles/window.tscn" id="3_vc0bm"]
+[ext_resource type="PackedScene" uid="uid://c56odn030mb2y" path="res://dungeon/tiles/wall.tscn" id="4_uyrso"]
+[ext_resource type="PackedScene" uid="uid://7a15e77qrbu6" path="res://dungeon/tiles/ramp.tscn" id="5_4sj2s"]
+[ext_resource type="PackedScene" uid="uid://be8qi2vept6lf" path="res://dungeon/tiles/door_frame_big.tscn" id="6_fhxw4"]
+[ext_resource type="PackedScene" uid="uid://c0qatefxf2jek" path="res://dungeon/tiles/wall_half_height.tscn" id="8_ydt5e"]
+[ext_resource type="PackedScene" uid="uid://djfcu7oc6w4ts" path="res://dungeon/tiles/floor_wood.tscn" id="9_7xhmd"]
+[ext_resource type="PackedScene" uid="uid://bukg1opntwytt" path="res://dungeon/tiles/column_thin.tscn" id="10_0nhan"]
+[ext_resource type="PackedScene" uid="uid://d3svq1d8ln12a" path="res://dungeon/tiles/column_thin_half.tscn" id="11_tutqs"]
 [ext_resource type="PackedScene" uid="uid://4ha2io6yj0lw" path="res://dungeon/door.tscn" id="12_cyugm"]
 [ext_resource type="PackedScene" uid="uid://cusv3ge1us8n0" path="res://dungeon/spawner.tscn" id="12_jc4fu"]
 [ext_resource type="CompressedTexture3D" uid="uid://du0g551ar7t7m" path="res://dungeon/rooms/sdf/atrium.GPUParticlesCollisionSDF3D_data.exr" id="13_m45gi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4a75a"]
 size = Vector3(24.5, 15.7000885, 20.027832)
-
-[sub_resource type="NavigationMesh" id="NavigationMesh_noxs5"]
-vertices = PackedVector3Array(0.7499998, 15.25, -19.5, 0.7499998, 15, -1, 4.5, 15, -1, 4.5, 15.25, -19.5, 8.25, 3.75, -19, 8.25, 3.75, -15.5, 10.5, 3, -15.25, 11.5, 3, -19, 10.5, 2, -13, 14.5, 2, -13, 14.5, 3, -15.25, 16.75, 3.75, -15.5, 16.75, 3.75, -19, 11.75, 3, -19.5, 14.25, 3, -19.25, 14.760013, 3, -17.014013, 20.5, 15.25, -19.5, 20.5, 15, -0.75, 24.25, 15, -0.75, 24.25, 15.25, -19.5, 1.2499998, 0.5, -16.25, 0.7499998, 0.5, -16, 0.7499998, 0.5, -14, 1.2499998, 0.5, -13.75, 2.9999998, 0.5, -15.5, 2.9999998, 0.5, -16.75, 1.2499998, 0.5, -11.25, 0.7499998, 0.5, -11, 0.7499998, 0.5, -9, 1.2499998, 0.5, -8.75, 1.2499998, 0.5, -6.25, 2.9999998, 0.5, -7.5, 2.9999998, 0.5, -8.75, 2.9999998, 0.5, -12.75, 2.9999998, 0.5, -11.5, 4.25, 0.5, -17, 4.25, 0.5, -19, 3.9999998, 0.5, -9, 3.9999998, 0.5, -11.25, 3.9999998, 0.5, -13, 3.9999998, 0.5, -15.25, 2.9999998, 0.5, -3.5, 0.7499998, 0.5, -6, 0.7499998, 0.5, -0.75, 3.9999998, 0.5, -0.75, 0.9999998, 0.5, -19, 2.9999998, 0.5, -4.75, 4.5, 0.5, -5, 4.5, 0.5, -7.25, 3.9999998, 0.5, -3.25, 1.2499998, 5.5, -16.25, 0.7499998, 5.5, -16, 0.7499998, 5.5, -14.25, 4.5, 5.5, -14.25, 4.75, 5.5, -15.5, 0.9999998, 5.5, -19, 5.3500004, 5.25, -19, 4.75, 0.5, -16.75, 9.5, 0.5, -16.25, 10.25, 0.5, -16.5, 10.25, 0.5, -19, 4.75, 0.5, -15.5, 4.75, 0.5, -12.75, 9.5, 0.5, -11, 4.75, 0.5, -11.5, 4.25, 0.5, -11.25, 15, 0.5, -16.5, 15.25, 0.5, -15.25, 15.75, 0.5, -15, 19.5, 0.5, -15.5, 19.5, 0.5, -16.75, 20.25, 0.5, -17, 20.25, 0.5, -19, 13.75, 0.5, -16.5, 11.25, 0.5, -16.25, 11.25, 0.5, -15.25, 13.5, 0.5, -15.25, 15.75, 0.5, -11, 19.5, 0.5, -11.5, 19.5, 0.5, -12.75, 20.25, 0.5, -13, 20.25, 0.5, -15.25, 20, 0.5, -11.25, 20.25, 5.5, -15.5, 20.5, 5.5, -14.25, 24.25, 5.5, -14.25, 24.25, 5.5, -19, 20.5, 5.5, -19, 23.75, 0.5, -8.75, 24.25, 0.5, -9, 24.25, 0.5, -11, 23.75, 0.5, -11.25, 21.25, 0.5, -16.75, 24.25, 0.5, -19, 23.75, 0.5, -13.75, 21.25, 0.5, -12.75, 21.25, 0.5, -11.75, 21.25, 0.5, -15.75, 20.25, 0.5, -11.25, 20.25, 0.5, -9, 21.25, 0.5, -8.75, 20.25, 0.5, -7.25, 20.25, 0.5, -5, 21.25, 0.5, -4.75, 23.75, 0.5, -6.25, 21.25, 0.5, -7.75, 21.25, 0.5, -3.75, 23.75, 0.5, -1.25, 24.25, 0.5, -6, 24.25, 0.5, -14, 20.25, 0.5, -3.25, 20.25, 0.5, -0.75, 24.25, 0.5, -0.75, 1.2499998, 5.5, -11.25, 0.7499998, 5.5, -11, 0.7499998, 5.5, -9, 1.2499998, 5.5, -8.75, 4.5, 5.5, -5.75, 1.2499998, 5.5, -13.75, 0.9999998, 5.5, -6, 23.75, 5.5, -1.25, 24.25, 5.5, -0.75, 24.5, 5.5, -1.25, 24.25, 5.5, -6, 23.75, 5.5, -13.75, 23.75, 5.5, -11.25, 20.5, 5.5, -0.75, 21.25, 5.5, -1.25, 23.75, 5.5, -6.25, 24.25, 5.5, -11, 19.5, 0.5, -8.75, 11.75, 0.5, -0.5, 19.5, 0.5, -3.5, 19.5, 0.5, -4.75, 14.5, 1, -11, 10.5, 1, -11, 11, 0.5, -1, 11.725, 0.5, -9.525, 19.5, 0.5, -7.5, 4.75, 0.5, -8.75, 4.75, 0.5, -3.5, 8.730036, 0.5, -7.992038, 0.24999982, 5.5, -3.25, 0.24999982, 5.5, -1.75, 0.7499998, 5.5, -1.75, 0.9999998, 5.5, -3.5, 4.75, 5.5, -4.5, 0.9999998, 5.5, -1, 6.75, 6.25, -1, 6.75, 6.25, -4.5, 5.3125, 5.5, -1, 14.5, 8, -1, 14.5, 8, -4.5, 10.625, 8, -1, 10.625, 8, -4.5)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(10, 9, 6), PackedInt32Array(6, 9, 8), PackedInt32Array(7, 15, 6), PackedInt32Array(6, 15, 10), PackedInt32Array(10, 15, 11), PackedInt32Array(11, 15, 12), PackedInt32Array(12, 15, 14), PackedInt32Array(14, 7, 13), PackedInt32Array(7, 14, 15), PackedInt32Array(19, 18, 16), PackedInt32Array(16, 18, 17), PackedInt32Array(20, 25, 21), PackedInt32Array(21, 25, 24), PackedInt32Array(21, 24, 22), PackedInt32Array(22, 24, 23), PackedInt32Array(27, 26, 28), PackedInt32Array(28, 26, 29), PackedInt32Array(32, 31, 29), PackedInt32Array(29, 31, 30), PackedInt32Array(34, 26, 33), PackedInt32Array(33, 26, 23), PackedInt32Array(25, 36, 35), PackedInt32Array(32, 29, 37), PackedInt32Array(37, 29, 38), PackedInt32Array(38, 29, 34), PackedInt32Array(34, 29, 26), PackedInt32Array(33, 23, 39), PackedInt32Array(39, 23, 24), PackedInt32Array(39, 24, 40), PackedInt32Array(44, 43, 41), PackedInt32Array(41, 43, 42), PackedInt32Array(20, 45, 25), PackedInt32Array(25, 45, 36), PackedInt32Array(47, 46, 48), PackedInt32Array(48, 46, 31), PackedInt32Array(31, 46, 30), PackedInt32Array(30, 46, 42), PackedInt32Array(42, 46, 41), PackedInt32Array(41, 49, 44), PackedInt32Array(51, 50, 52), PackedInt32Array(52, 50, 53), PackedInt32Array(53, 50, 54), PackedInt32Array(4, 5, 56), PackedInt32Array(56, 5, 54), PackedInt32Array(56, 54, 50), PackedInt32Array(56, 50, 55), PackedInt32Array(35, 36, 57), PackedInt32Array(57, 36, 58), PackedInt32Array(58, 36, 59), PackedInt32Array(59, 36, 60), PackedInt32Array(40, 61, 39), PackedInt32Array(39, 61, 62), PackedInt32Array(58, 61, 57), PackedInt32Array(61, 58, 62), PackedInt32Array(62, 58, 63), PackedInt32Array(63, 65, 64), PackedInt32Array(63, 64, 62), PackedInt32Array(67, 66, 68), PackedInt32Array(68, 66, 69), PackedInt32Array(69, 66, 70), PackedInt32Array(71, 70, 72), PackedInt32Array(72, 70, 66), PackedInt32Array(72, 66, 73), PackedInt32Array(72, 73, 60), PackedInt32Array(75, 74, 76), PackedInt32Array(76, 74, 73), PackedInt32Array(79, 78, 77), PackedInt32Array(81, 80, 79), PackedInt32Array(81, 79, 69), PackedInt32Array(69, 79, 68), PackedInt32Array(68, 79, 77), PackedInt32Array(59, 60, 74), PackedInt32Array(74, 60, 73), PackedInt32Array(78, 82, 77), PackedInt32Array(85, 84, 83), PackedInt32Array(83, 11, 12), PackedInt32Array(12, 87, 83), PackedInt32Array(83, 87, 86), PackedInt32Array(83, 86, 85), PackedInt32Array(89, 88, 90), PackedInt32Array(90, 88, 91), PackedInt32Array(71, 72, 92), PackedInt32Array(92, 72, 93), PackedInt32Array(96, 95, 91), PackedInt32Array(91, 95, 94), PackedInt32Array(80, 81, 95), PackedInt32Array(95, 81, 97), PackedInt32Array(95, 97, 94), PackedInt32Array(99, 98, 100), PackedInt32Array(100, 98, 96), PackedInt32Array(100, 96, 91), PackedInt32Array(100, 91, 88), PackedInt32Array(102, 101, 103), PackedInt32Array(103, 101, 105), PackedInt32Array(103, 105, 104), PackedInt32Array(104, 105, 88), PackedInt32Array(104, 108, 103), PackedInt32Array(103, 108, 106), PackedInt32Array(106, 108, 107), PackedInt32Array(88, 105, 100), PackedInt32Array(94, 97, 109), PackedInt32Array(109, 97, 92), PackedInt32Array(109, 92, 93), PackedInt32Array(110, 106, 111), PackedInt32Array(111, 106, 107), PackedInt32Array(107, 112, 111), PackedInt32Array(114, 113, 115), PackedInt32Array(115, 113, 116), PackedInt32Array(116, 113, 117), PackedInt32Array(117, 113, 53), PackedInt32Array(118, 52, 53), PackedInt32Array(113, 118, 53), PackedInt32Array(117, 119, 116), PackedInt32Array(121, 120, 122), PackedInt32Array(122, 120, 123), PackedInt32Array(84, 85, 124), PackedInt32Array(84, 124, 125), PackedInt32Array(127, 126, 128), PackedInt32Array(128, 126, 125), PackedInt32Array(125, 126, 84), PackedInt32Array(123, 120, 128), PackedInt32Array(128, 120, 127), PackedInt32Array(125, 129, 128), PackedInt32Array(98, 99, 82), PackedInt32Array(82, 99, 130), PackedInt32Array(82, 130, 77), PackedInt32Array(135, 137, 136), PackedInt32Array(136, 137, 131), PackedInt32Array(131, 133, 132), PackedInt32Array(133, 137, 134), PackedInt32Array(134, 137, 135), PackedInt32Array(137, 133, 131), PackedInt32Array(102, 133, 101), PackedInt32Array(101, 133, 138), PackedInt32Array(77, 138, 134), PackedInt32Array(134, 138, 133), PackedInt32Array(110, 111, 132), PackedInt32Array(132, 111, 131), PackedInt32Array(77, 130, 138), PackedInt32Array(135, 8, 134), PackedInt32Array(134, 8, 9), PackedInt32Array(38, 65, 37), PackedInt32Array(37, 65, 139), PackedInt32Array(139, 65, 63), PackedInt32Array(135, 141, 63), PackedInt32Array(63, 141, 139), PackedInt32Array(139, 141, 47), PackedInt32Array(47, 141, 140), PackedInt32Array(140, 141, 136), PackedInt32Array(136, 141, 135), PackedInt32Array(49, 140, 44), PackedInt32Array(44, 140, 136), PackedInt32Array(47, 48, 139), PackedInt32Array(143, 142, 144), PackedInt32Array(144, 142, 145), PackedInt32Array(117, 146, 119), PackedInt32Array(119, 146, 145), PackedInt32Array(144, 145, 147), PackedInt32Array(147, 145, 146), PackedInt32Array(147, 146, 150), PackedInt32Array(150, 146, 148), PackedInt32Array(148, 146, 149), PackedInt32Array(149, 154, 148), PackedInt32Array(148, 154, 153), PackedInt32Array(153, 154, 152), PackedInt32Array(153, 152, 151)]
 
 [node name="Atrium" type="Node3D" unique_id=1292748252]
 script = ExtResource("1_k7xqg")
@@ -52,8 +48,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, -7.5)
 [node name="Spawner4" parent="." unique_id=1516466846 instance=ExtResource("12_jc4fu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 5, -17.5)
 
+[node name="Spawner11" parent="." unique_id=1585498058 instance=ExtResource("12_jc4fu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 3, -17.5)
+
+[node name="Spawner5" parent="." unique_id=362995076 instance=ExtResource("12_jc4fu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 5, -17.5)
+
 [node name="Spawner6" parent="." unique_id=1637370539 instance=ExtResource("12_jc4fu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 5, -10.5)
+
+[node name="Spawner8" parent="." unique_id=1542829498 instance=ExtResource("12_jc4fu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 5, -10.5)
+
+[node name="Spawner9" parent="." unique_id=1349553866 instance=ExtResource("12_jc4fu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 5, -2.5)
+
+[node name="Spawner10" parent="." unique_id=329826290 instance=ExtResource("12_jc4fu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 5, -2.5)
 
 [node name="Spawner7" parent="." unique_id=2052577016 instance=ExtResource("12_jc4fu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 7.5, -2.5)
@@ -67,329 +78,326 @@ collision_mask = 10
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 7.291237, 10.014893)
 shape = SubResource("BoxShape3D_4a75a")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1284028515]
-navigation_mesh = SubResource("NavigationMesh_noxs5")
+[node name="Geo" type="Node3D" parent="." unique_id=1923003759]
 
-[node name="Geo" type="Node3D" parent="NavigationRegion3D" unique_id=1923003759]
-
-[node name="Floor_-col2" parent="NavigationRegion3D/Geo" unique_id=1985597117 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col2" parent="Geo" unique_id=1985597117 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
 
-[node name="Floor_-col31" parent="NavigationRegion3D/Geo" unique_id=342692561 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col31" parent="Geo" unique_id=342692561 instance=ExtResource("2_vw6h2")]
 
-[node name="Floor_-col3" parent="NavigationRegion3D/Geo" unique_id=101915705 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col3" parent="Geo" unique_id=101915705 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
 
-[node name="Floor_-col4" parent="NavigationRegion3D/Geo" unique_id=374648919 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col4" parent="Geo" unique_id=374648919 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
 
-[node name="Floor_-col5" parent="NavigationRegion3D/Geo" unique_id=1338970855 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col5" parent="Geo" unique_id=1338970855 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
 
-[node name="Floor_-col32" parent="NavigationRegion3D/Geo" unique_id=1532367829 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col32" parent="Geo" unique_id=1532367829 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
 
-[node name="Floor_-col6" parent="NavigationRegion3D/Geo" unique_id=873830420 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col6" parent="Geo" unique_id=873830420 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -10)
 
-[node name="Floor_-col7" parent="NavigationRegion3D/Geo" unique_id=1057728693 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col7" parent="Geo" unique_id=1057728693 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -15)
 
-[node name="Floor_-col8" parent="NavigationRegion3D/Geo" unique_id=2063065188 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col8" parent="Geo" unique_id=2063065188 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -5)
 
-[node name="Floor_-col33" parent="NavigationRegion3D/Geo" unique_id=1423125482 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col33" parent="Geo" unique_id=1423125482 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
 
-[node name="Floor_-col9" parent="NavigationRegion3D/Geo" unique_id=283171851 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col9" parent="Geo" unique_id=283171851 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -10)
 
-[node name="Floor_-col10" parent="NavigationRegion3D/Geo" unique_id=1762715299 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col10" parent="Geo" unique_id=1762715299 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -15)
 
-[node name="Floor_-col11" parent="NavigationRegion3D/Geo" unique_id=475298016 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col11" parent="Geo" unique_id=475298016 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -5)
 
-[node name="Floor_-col34" parent="NavigationRegion3D/Geo" unique_id=97877824 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col34" parent="Geo" unique_id=97877824 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
 
-[node name="Floor_-col12" parent="NavigationRegion3D/Geo" unique_id=601074253 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col12" parent="Geo" unique_id=601074253 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -10)
 
-[node name="Floor_-col13" parent="NavigationRegion3D/Geo" unique_id=1237832205 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col13" parent="Geo" unique_id=1237832205 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -15)
 
-[node name="Floor_-col14" parent="NavigationRegion3D/Geo" unique_id=718416884 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col14" parent="Geo" unique_id=718416884 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -5)
 
-[node name="Floor_-col35" parent="NavigationRegion3D/Geo" unique_id=885159270 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col35" parent="Geo" unique_id=885159270 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
 
-[node name="Floor_-col15" parent="NavigationRegion3D/Geo" unique_id=370935255 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col15" parent="Geo" unique_id=370935255 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -10)
 
-[node name="Floor_-col16" parent="NavigationRegion3D/Geo" unique_id=1937443001 instance=ExtResource("2_vw6h2")]
+[node name="Floor_-col16" parent="Geo" unique_id=1937443001 instance=ExtResource("2_vw6h2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -15)
 
-[node name="Window_-col7" parent="NavigationRegion3D/Geo" unique_id=418116573 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col7" parent="Geo" unique_id=418116573 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 25, 0, -15)
 
-[node name="Window_-col8" parent="NavigationRegion3D/Geo" unique_id=1751117653 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col8" parent="Geo" unique_id=1751117653 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 25, 0, -10)
 
-[node name="Window_-col9" parent="NavigationRegion3D/Geo" unique_id=1206094732 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col9" parent="Geo" unique_id=1206094732 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 25, 0, -5)
 
-[node name="Wall_-col5" parent="NavigationRegion3D/Geo" unique_id=604123945 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col5" parent="Geo" unique_id=604123945 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 25, 0, -20)
 
-[node name="Window_-col10" parent="NavigationRegion3D/Geo" unique_id=897102618 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col10" parent="Geo" unique_id=897102618 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 25, 5, -15)
 
-[node name="Window_-col11" parent="NavigationRegion3D/Geo" unique_id=966954760 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col11" parent="Geo" unique_id=966954760 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 25, 5, -10)
 
-[node name="Window_-col12" parent="NavigationRegion3D/Geo" unique_id=1683359672 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col12" parent="Geo" unique_id=1683359672 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 25, 5, 0)
 
-[node name="Window_-col19" parent="NavigationRegion3D/Geo" unique_id=543835726 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col19" parent="Geo" unique_id=543835726 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 5, 5, 0)
 
-[node name="Wall_-col6" parent="NavigationRegion3D/Geo" unique_id=1578954535 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col6" parent="Geo" unique_id=1578954535 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 25, 5, -20)
 
-[node name="Window_-col13" parent="NavigationRegion3D/Geo" unique_id=678090419 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col13" parent="Geo" unique_id=678090419 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(1, 0, 2.13163e-14, 0, 1, 0, -2.13163e-14, 0, 1, 0, 0, -5)
 
-[node name="Window_-col14" parent="NavigationRegion3D/Geo" unique_id=890755470 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col14" parent="Geo" unique_id=890755470 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(1, 0, 2.13163e-14, 0, 1, 0, -2.13163e-14, 0, 1, 0, 0, -10)
 
-[node name="Window_-col15" parent="NavigationRegion3D/Geo" unique_id=1517732133 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col15" parent="Geo" unique_id=1517732133 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(1, 0, 2.13163e-14, 0, 1, 0, -2.13163e-14, 0, 1, 9.53674e-07, 0, -15)
 
-[node name="Wall_-col7" parent="NavigationRegion3D/Geo" unique_id=1292840999 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col7" parent="Geo" unique_id=1292840999 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1, 0, 2.13163e-14, 0, 1, 0, -2.13163e-14, 0, 1, -9.53674e-07, 0, 0)
 
-[node name="Window_-col16" parent="NavigationRegion3D/Geo" unique_id=963143618 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col16" parent="Geo" unique_id=963143618 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(1, 0, 2.13163e-14, 0, 1, 0, -2.13163e-14, 0, 1, 0, 5, -5)
 
-[node name="Window_-col17" parent="NavigationRegion3D/Geo" unique_id=1002897518 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col17" parent="Geo" unique_id=1002897518 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(1, 0, 2.13163e-14, 0, 1, 0, -2.13163e-14, 0, 1, 0, 5, -10)
 
-[node name="Window_-col18" parent="NavigationRegion3D/Geo" unique_id=581345119 instance=ExtResource("3_vc0bm")]
+[node name="Window_-col18" parent="Geo" unique_id=581345119 instance=ExtResource("3_vc0bm")]
 transform = Transform3D(1, 0, 2.13163e-14, 0, 1, 0, -2.13163e-14, 0, 1, 9.53674e-07, 5, -15)
 
-[node name="Wall_-col9" parent="NavigationRegion3D/Geo" unique_id=1802714239 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col9" parent="Geo" unique_id=1802714239 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 15, 0, -20)
 
-[node name="Wall_-col10" parent="NavigationRegion3D/Geo" unique_id=29141616 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col10" parent="Geo" unique_id=29141616 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 20, 0, -20)
 
-[node name="Wall_-col14" parent="NavigationRegion3D/Geo" unique_id=283198649 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col14" parent="Geo" unique_id=283198649 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, -20)
 
-[node name="Wall_-col16" parent="NavigationRegion3D/Geo" unique_id=1194159293 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col16" parent="Geo" unique_id=1194159293 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5, 0, -20)
 
-[node name="Wall_-col15" parent="NavigationRegion3D/Geo" unique_id=972398331 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col15" parent="Geo" unique_id=972398331 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 20, 5, -20)
 
-[node name="Wall_-col17" parent="NavigationRegion3D/Geo" unique_id=2134657171 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col17" parent="Geo" unique_id=2134657171 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 15, 5, -20)
 
-[node name="Wall_-col20" parent="NavigationRegion3D/Geo" unique_id=825997037 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col20" parent="Geo" unique_id=825997037 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 5, -20)
 
-[node name="Wall_-col21" parent="NavigationRegion3D/Geo" unique_id=2124579078 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col21" parent="Geo" unique_id=2124579078 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5, 5, -20)
 
-[node name="Wall_-col22" parent="NavigationRegion3D/Geo" unique_id=957452740 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col22" parent="Geo" unique_id=957452740 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 15.0077, 5, -5.11087e-07)
 
-[node name="Wall_-col23" parent="NavigationRegion3D/Geo" unique_id=774269916 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col23" parent="Geo" unique_id=774269916 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 10.0077, 5, -5.11087e-07)
 
-[node name="Wall_-col25" parent="NavigationRegion3D/Geo" unique_id=1993160916 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col25" parent="Geo" unique_id=1993160916 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 20.0077, 5, 5.37986e-07)
 
-[node name="Wall_-col30" parent="NavigationRegion3D/Geo" unique_id=1559161294 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col30" parent="Geo" unique_id=1559161294 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 25.0077, -9.53674e-07, 8.87677e-07)
 
-[node name="Wall_-col32" parent="NavigationRegion3D/Geo" unique_id=808329806 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col32" parent="Geo" unique_id=808329806 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 20.0077, -9.53674e-07, 8.87677e-07)
 
-[node name="Wall_-col31" parent="NavigationRegion3D/Geo" unique_id=424253809 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col31" parent="Geo" unique_id=424253809 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 5.00769, 0, 8.87677e-07)
 
-[node name="Wall_-col33" parent="NavigationRegion3D/Geo" unique_id=679572940 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col33" parent="Geo" unique_id=679572940 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 10.0077, 0, 8.87677e-07)
 
-[node name="Ramp_-col" parent="NavigationRegion3D/Geo" unique_id=1194045898 instance=ExtResource("5_4sj2s")]
+[node name="Ramp_-col" parent="Geo" unique_id=1194045898 instance=ExtResource("5_4sj2s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -10)
 
-[node name="Ramp_-col2" parent="NavigationRegion3D/Geo" unique_id=85957211 instance=ExtResource("5_4sj2s")]
+[node name="Ramp_-col2" parent="Geo" unique_id=85957211 instance=ExtResource("5_4sj2s")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 15, 2.5, -20)
 
-[node name="Ramp_-col3" parent="NavigationRegion3D/Geo" unique_id=1517368167 instance=ExtResource("5_4sj2s")]
+[node name="Ramp_-col3" parent="Geo" unique_id=1517368167 instance=ExtResource("5_4sj2s")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10, 2.5, -15)
 
-[node name="Door_Frame_Big_-col" parent="NavigationRegion3D/Geo" unique_id=1221227983 instance=ExtResource("6_fhxw4")]
+[node name="Door_Frame_Big_-col" parent="Geo" unique_id=1221227983 instance=ExtResource("6_fhxw4")]
 transform = Transform3D(3.0598e-07, 0, 1, 0, 1, 0, -1, 0, 3.0598e-07, 15.0077, 0, 1.34496e-08)
 
-[node name="Door_Frame_Big_-col4" parent="NavigationRegion3D/Geo" unique_id=1410106548 instance=ExtResource("6_fhxw4")]
+[node name="Door_Frame_Big_-col4" parent="Geo" unique_id=1410106548 instance=ExtResource("6_fhxw4")]
 transform = Transform3D(-2.18557e-07, 0, -1, 0, 1, 0, 1, 0, -2.18557e-07, 10.0077, 2.5, -20)
 
-[node name="Door_Frame_Big_-col2" parent="NavigationRegion3D/Geo" unique_id=2004479313 instance=ExtResource("6_fhxw4")]
+[node name="Door_Frame_Big_-col2" parent="Geo" unique_id=2004479313 instance=ExtResource("6_fhxw4")]
 transform = Transform3D(1, 0, -3.49691e-07, 0, 1, 0, 3.49691e-07, 0, 1, 0.00768995, 5, 0)
 
-[node name="Door_Frame_Big_-col3" parent="NavigationRegion3D/Geo" unique_id=1461087371 instance=ExtResource("6_fhxw4")]
+[node name="Door_Frame_Big_-col3" parent="Geo" unique_id=1461087371 instance=ExtResource("6_fhxw4")]
 transform = Transform3D(-1, 0, 2.62269e-07, 0, 1, 0, -2.62269e-07, 0, -1, 25.0077, 5, -5)
 
-[node name="Wall_Half_Height_-col" parent="NavigationRegion3D/Geo" unique_id=1034372306 instance=ExtResource("8_ydt5e")]
+[node name="Wall_Half_Height_-col" parent="Geo" unique_id=1034372306 instance=ExtResource("8_ydt5e")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 15, -0.0371661, -19.75)
 
-[node name="Wall_Half_Height_-col2" parent="NavigationRegion3D/Geo" unique_id=2000030034 instance=ExtResource("8_ydt5e")]
+[node name="Wall_Half_Height_-col2" parent="Geo" unique_id=2000030034 instance=ExtResource("8_ydt5e")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 15, 7.5, -19.75)
 
-[node name="Wall_-col8" parent="NavigationRegion3D/Geo" unique_id=300089534 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col8" parent="Geo" unique_id=300089534 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 25, 10, -20)
 
-[node name="Wall_-col11" parent="NavigationRegion3D/Geo" unique_id=488945251 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col11" parent="Geo" unique_id=488945251 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 25, 10, -15)
 
-[node name="Wall_-col12" parent="NavigationRegion3D/Geo" unique_id=1057416366 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col12" parent="Geo" unique_id=1057416366 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 25, 10, -10)
 
-[node name="Wall_-col13" parent="NavigationRegion3D/Geo" unique_id=166628489 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col13" parent="Geo" unique_id=166628489 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 25, 10, -5)
 
-[node name="Wall_-col35" parent="NavigationRegion3D/Geo" unique_id=2061471207 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col35" parent="Geo" unique_id=2061471207 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 10, -20)
 
-[node name="Wall_-col36" parent="NavigationRegion3D/Geo" unique_id=29024989 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col36" parent="Geo" unique_id=29024989 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 10, -15)
 
-[node name="Wall_-col37" parent="NavigationRegion3D/Geo" unique_id=1129723514 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col37" parent="Geo" unique_id=1129723514 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 10, -10)
 
-[node name="Wall_-col38" parent="NavigationRegion3D/Geo" unique_id=1553156651 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col38" parent="Geo" unique_id=1553156651 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 10, -5)
 
-[node name="Wall_-col18" parent="NavigationRegion3D/Geo" unique_id=313078444 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col18" parent="Geo" unique_id=313078444 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 20, 10, -20)
 
-[node name="Wall_-col19" parent="NavigationRegion3D/Geo" unique_id=1259077944 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col19" parent="Geo" unique_id=1259077944 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 15, 10, -20)
 
-[node name="Wall_-col24" parent="NavigationRegion3D/Geo" unique_id=2085243315 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col24" parent="Geo" unique_id=2085243315 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 10, -20)
 
-[node name="Wall_-col26" parent="NavigationRegion3D/Geo" unique_id=1914470702 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col26" parent="Geo" unique_id=1914470702 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5, 10, -20)
 
-[node name="Wall_-col40" parent="NavigationRegion3D/Geo" unique_id=1134722472 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col40" parent="Geo" unique_id=1134722472 instance=ExtResource("4_uyrso")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10, 10, -20)
 
-[node name="Wall_-col27" parent="NavigationRegion3D/Geo" unique_id=1786701614 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col27" parent="Geo" unique_id=1786701614 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 15.0077, 10, -5.11087e-07)
 
-[node name="Wall_-col28" parent="NavigationRegion3D/Geo" unique_id=284297656 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col28" parent="Geo" unique_id=284297656 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 10.0077, 10, -5.11087e-07)
 
-[node name="Wall_-col39" parent="NavigationRegion3D/Geo" unique_id=1078446060 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col39" parent="Geo" unique_id=1078446060 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 5.0077, 10, -5.11087e-07)
 
-[node name="Wall_-col29" parent="NavigationRegion3D/Geo" unique_id=625992551 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col29" parent="Geo" unique_id=625992551 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 20.0077, 10, 5.37986e-07)
 
-[node name="Wall_-col34" parent="NavigationRegion3D/Geo" unique_id=2041975879 instance=ExtResource("4_uyrso")]
+[node name="Wall_-col34" parent="Geo" unique_id=2041975879 instance=ExtResource("4_uyrso")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 25.0077, 10, 5.37986e-07)
 
-[node name="Floor_Wood_-col10" parent="NavigationRegion3D/Geo" unique_id=1800059504 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col10" parent="Geo" unique_id=1800059504 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, -15)
 
-[node name="Ramp_-col4" parent="NavigationRegion3D/Geo" unique_id=898511255 instance=ExtResource("5_4sj2s")]
+[node name="Ramp_-col4" parent="Geo" unique_id=898511255 instance=ExtResource("5_4sj2s")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5, 5, -5)
 
-[node name="Floor_Wood_-col27" parent="NavigationRegion3D/Geo" unique_id=1006488623 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col27" parent="Geo" unique_id=1006488623 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 7.5, 0)
 
-[node name="Floor_Wood_-col12" parent="NavigationRegion3D/Geo" unique_id=545858600 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col12" parent="Geo" unique_id=545858600 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, -10)
 
-[node name="Floor_Wood_-col13" parent="NavigationRegion3D/Geo" unique_id=1401789623 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col13" parent="Geo" unique_id=1401789623 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, -5)
 
-[node name="Floor_Wood_-col14" parent="NavigationRegion3D/Geo" unique_id=510252898 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col14" parent="Geo" unique_id=510252898 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, 0)
 
-[node name="Floor_Wood_-col19" parent="NavigationRegion3D/Geo" unique_id=827562484 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col19" parent="Geo" unique_id=827562484 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 14.5, -15)
 
-[node name="Floor_Wood_-col20" parent="NavigationRegion3D/Geo" unique_id=528140201 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col20" parent="Geo" unique_id=528140201 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 14.5, -10)
 
-[node name="Floor_Wood_-col21" parent="NavigationRegion3D/Geo" unique_id=72012679 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col21" parent="Geo" unique_id=72012679 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 14.5, -5)
 
-[node name="Floor_Wood_-col22" parent="NavigationRegion3D/Geo" unique_id=738636411 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col22" parent="Geo" unique_id=738636411 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 14.5, 0)
 
-[node name="Floor_Wood_-col23" parent="NavigationRegion3D/Geo" unique_id=923639882 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col23" parent="Geo" unique_id=923639882 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.5, -15)
 
-[node name="Floor_Wood_-col24" parent="NavigationRegion3D/Geo" unique_id=980654047 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col24" parent="Geo" unique_id=980654047 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.5, -10)
 
-[node name="Floor_Wood_-col25" parent="NavigationRegion3D/Geo" unique_id=2068454165 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col25" parent="Geo" unique_id=2068454165 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.5, -5)
 
-[node name="Floor_Wood_-col26" parent="NavigationRegion3D/Geo" unique_id=586550797 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col26" parent="Geo" unique_id=586550797 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.5, 0)
 
-[node name="Floor_Wood_-col15" parent="NavigationRegion3D/Geo" unique_id=1997066959 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col15" parent="Geo" unique_id=1997066959 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -15)
 
-[node name="Floor_Wood_-col16" parent="NavigationRegion3D/Geo" unique_id=1458771427 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col16" parent="Geo" unique_id=1458771427 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -10)
 
-[node name="Floor_Wood_-col17" parent="NavigationRegion3D/Geo" unique_id=396650048 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col17" parent="Geo" unique_id=396650048 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -5)
 
-[node name="Floor_Wood_-col18" parent="NavigationRegion3D/Geo" unique_id=1724137234 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col18" parent="Geo" unique_id=1724137234 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 
-[node name="Floor_Wood_-col11" parent="NavigationRegion3D/Geo" unique_id=2053459834 instance=ExtResource("9_7xhmd")]
+[node name="Floor_Wood_-col11" parent="Geo" unique_id=2053459834 instance=ExtResource("9_7xhmd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.5, -15)
 
-[node name="Column_Thin_-col" parent="NavigationRegion3D/Geo" unique_id=1715808465 instance=ExtResource("10_0nhan")]
+[node name="Column_Thin_-col" parent="Geo" unique_id=1715808465 instance=ExtResource("10_0nhan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.00720301, -4)
 
-[node name="Column_Thin_-col2" parent="NavigationRegion3D/Geo" unique_id=1241625528 instance=ExtResource("10_0nhan")]
+[node name="Column_Thin_-col2" parent="Geo" unique_id=1241625528 instance=ExtResource("10_0nhan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.00720301, -8)
 
-[node name="Column_Thin_-col3" parent="NavigationRegion3D/Geo" unique_id=777668541 instance=ExtResource("10_0nhan")]
+[node name="Column_Thin_-col3" parent="Geo" unique_id=777668541 instance=ExtResource("10_0nhan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.00720301, -12)
 
-[node name="Column_Thin_-col4" parent="NavigationRegion3D/Geo" unique_id=2061657827 instance=ExtResource("10_0nhan")]
+[node name="Column_Thin_-col4" parent="Geo" unique_id=2061657827 instance=ExtResource("10_0nhan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.00720301, -16)
 
-[node name="Column_Thin_-col5" parent="NavigationRegion3D/Geo" unique_id=1895159847 instance=ExtResource("10_0nhan")]
+[node name="Column_Thin_-col5" parent="Geo" unique_id=1895159847 instance=ExtResource("10_0nhan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.00720301, -4)
 
-[node name="Column_Thin_-col6" parent="NavigationRegion3D/Geo" unique_id=960409145 instance=ExtResource("10_0nhan")]
+[node name="Column_Thin_-col6" parent="Geo" unique_id=960409145 instance=ExtResource("10_0nhan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.00720301, -8)
 
-[node name="Column_Thin_-col7" parent="NavigationRegion3D/Geo" unique_id=1892449465 instance=ExtResource("10_0nhan")]
+[node name="Column_Thin_-col7" parent="Geo" unique_id=1892449465 instance=ExtResource("10_0nhan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.00720301, -12)
 
-[node name="Column_Thin_-col8" parent="NavigationRegion3D/Geo" unique_id=1234754214 instance=ExtResource("10_0nhan")]
+[node name="Column_Thin_-col8" parent="Geo" unique_id=1234754214 instance=ExtResource("10_0nhan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.00720301, -16)
 
-[node name="Column_Thin_Half_-col" parent="NavigationRegion3D/Geo" unique_id=158401000 instance=ExtResource("11_tutqs")]
+[node name="Column_Thin_Half_-col" parent="Geo" unique_id=158401000 instance=ExtResource("11_tutqs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -15.5)
 
-[node name="Column_Thin_Half_-col2" parent="NavigationRegion3D/Geo" unique_id=1209769867 instance=ExtResource("11_tutqs")]
+[node name="Column_Thin_Half_-col2" parent="Geo" unique_id=1209769867 instance=ExtResource("11_tutqs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1, 0, -15.5)
 
 [node name="GPUParticlesCollisionSDF3D" type="GPUParticlesCollisionSDF3D" parent="." unique_id=1893178844]
@@ -397,4 +405,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.25, 7.5, -10)
 size = Vector3(26.5, 17, 22)
 bake_mask = 4294966271
 texture = ExtResource("13_m45gi")
-

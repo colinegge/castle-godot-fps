@@ -4,6 +4,7 @@
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_dungeon"]
 geometry_parsed_geometry_type = 1
+agent_radius = 1.0
 
 [node name="DungeonGenerator" type="Node3D" unique_id=1935270271 node_paths=PackedStringArray("navigation_region")]
 script = ExtResource("1_d4bjx")

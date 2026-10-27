@@ -1,10 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://bajed7nbpj5hk"]
+[gd_scene format=3 uid="uid://bajed7nbpj5hk"]
 
 [ext_resource type="PackedScene" uid="uid://fxp8f56hrihs" path="res://dungeon/dungeon_generator.tscn" id="2_cswvg"]
 [ext_resource type="PackedScene" uid="uid://xpscab487tse" path="res://dungeon/rooms/start_room.tscn" id="2_s3j2n"]
 [ext_resource type="PackedScene" uid="uid://dlt4h5hjpbjnl" path="res://player/player_character.tscn" id="3_ll2du"]
-[ext_resource type="PackedScene" uid="uid://bhflumb2drefk" path="res://dungeon/rooms/room_square_4.tscn" id="3_wt40u"]
-[ext_resource type="PackedScene" uid="uid://brkus0pug5txd" path="res://dungeon/rooms/room_tall_2.tscn" id="4_ps5vx"]
+[ext_resource type="PackedScene" uid="uid://bhflumb2drefk" path="res://dungeon/rooms/room_square.tscn" id="3_wt40u"]
+[ext_resource type="PackedScene" uid="uid://brkus0pug5txd" path="res://dungeon/rooms/room_tall.tscn" id="4_ps5vx"]
 [ext_resource type="PackedScene" uid="uid://c20dljvabthii" path="res://dungeon/rooms/atrium.tscn" id="5_kur5h"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u6nyk"]

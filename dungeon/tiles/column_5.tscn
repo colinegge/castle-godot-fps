@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ncoa1s74f0a"]
+
+[ext_resource type="PackedScene" uid="uid://b3ojwmg2xiaue" path="res://models/updated/Column_5_-col.glb" id="1_model"]
+[ext_resource type="Material" uid="uid://bo78vx6ylvsj" path="res://dungeon/materials/wood_planks.tres" id="2_material"]
+
+[node name="Column5" instance=ExtResource("1_model")]
+
+[node name="Column_5 " parent="." index="0"]
+surface_material_override/0 = ExtResource("2_material")

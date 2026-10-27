@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c1m72rctppahv"]
+
+[ext_resource type="PackedScene" uid="uid://dwxxune2vcpet" path="res://models/updated/Window_-col.glb" id="1_model"]
+[ext_resource type="Material" uid="uid://b1hw5kibr0tij" path="res://dungeon/materials/stone_wall.tres" id="2_material"]
+
+[node name="Window" instance=ExtResource("1_model")]
+
+[node name="Window " parent="." index="0"]
+surface_material_override/0 = ExtResource("2_material")

@@ -159,9 +159,6 @@ func pick_source_room(attempts: int) -> Room:
 
 # unified navmesh for whole dungeon
 func bake_navigation() -> void:
-	for room in rooms:
-		room.disable_navigation()
-
 	var exit_doors : Array[Door] = []
 	for room in rooms:
 		for door in room.exit_doors:

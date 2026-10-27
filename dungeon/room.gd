@@ -38,12 +38,6 @@ func select_random_unconnected_door(rng: RandomNumberGenerator) -> Door:
 		return null
 	return doors[rng.randi_range(0, doors.size() - 1)]
 
-# Disable baked nav for individual tiles
-func disable_navigation() -> void:
-	for child in get_children():
-		if child is NavigationRegion3D:
-			child.enabled = false
-
 func connect_exit(door: Door) -> void:
 	doors.erase(door)
 	exit_doors.append(door)

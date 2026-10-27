@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b1gd53id5kuaj"]
+
+[ext_resource type="PackedScene" uid="uid://dbjlm2og713cr" path="res://models/updated/Floor_-col.glb" id="1_model"]
+[ext_resource type="Material" uid="uid://du18e0fsc04m" path="res://dungeon/materials/stone_floor.tres" id="2_material"]
+
+[node name="Floor" instance=ExtResource("1_model")]
+
+[node name="Floor " parent="." index="0"]
+surface_material_override/0 = ExtResource("2_material")
