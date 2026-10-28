@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://dq553erfbou23"]
 
 [ext_resource type="PackedScene" path="res://weapons/weapon_pickup.tscn" id="1_pickup"]
+[ext_resource type="PackedScene" uid="uid://kebb8mynhmjr" path="res://weapons/pistol_gfx.tscn" id="2_gfx"]
 
 [node name="PistolPickup" unique_id=2134504561 instance=ExtResource("1_pickup")]
 weapon = 1
 color = Color(0.4, 0.7, 1, 1)
+
+[node name="Pistol" parent="Model" instance=ExtResource("2_gfx")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

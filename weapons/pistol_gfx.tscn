@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://kebb8mynhmjr"]
+
+[ext_resource type="PackedScene" uid="uid://b02lalag8p74y" path="res://models/weapons/Pistol.glb" id="1_td102"]
+[ext_resource type="Material" uid="uid://b4e1vxr40wk0w" path="res://weapons/weapons_material.tres" id="2_vsl7t"]
+
+[node name="Pistol2" unique_id=1917133359 instance=ExtResource("1_td102")]
+
+[node name="Pistol" parent="." index="0" unique_id=233259790]
+material_override = ExtResource("2_vsl7t")

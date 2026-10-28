@@ -7,13 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b78ndks4v25tv" path="res://effects/BloodImpact.tscn" id="6_8ihyq"]
 [ext_resource type="PackedScene" uid="uid://blfky51s3jnox" path="res://weapons/WeaponSounds.tscn" id="6_esw81"]
 [ext_resource type="AudioStream" uid="uid://cqwck7u0i0ipd" path="res://weapons/pistol_shots.tres" id="7_n4xbt"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mfmwq"]
-albedo_color = Color(0.196078, 0.196078, 0.196078, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_01hhu"]
-material = SubResource("StandardMaterial3D_mfmwq")
-size = Vector3(0.1, 0.1, 1)
+[ext_resource type="PackedScene" uid="uid://kebb8mynhmjr" path="res://weapons/pistol_gfx.tscn" id="8_qvlev"]
 
 [sub_resource type="Animation" id="Animation_swawb"]
 resource_name = "LightFlash"
@@ -61,7 +55,7 @@ caster = NodePath("Hitscan")
 recoil_force = 0.1
 
 [node name="Hitscan" type="Node3D" parent="." unique_id=1539531659]
-transform = Transform3D(1, 1.56888e-10, 0, 1.66892e-10, 1, 0, -2.32831e-10, 0, 1, 0, 0, 0)
+transform = Transform3D(1.0000005, 1.0882104e-09, 0, 1.0986696e-09, 1, 0, -1.1641532e-09, 0, 1.0000005, -0.0013840921, 0.03845487, -0.5801995)
 script = ExtResource("2_lohuc")
 muzzle_flash = ExtResource("3_83ruq")
 impact = ExtResource("5_jj2mn")
@@ -70,19 +64,6 @@ physics_layer = 259
 
 [node name="Muzzle" type="Node3D" parent="Hitscan" unique_id=1441725321]
 transform = Transform3D(1, -0.000600153, 0.000680486, 0.000598629, 0.999998, 0.00223132, -0.000681838, -0.00223091, 0.999999, -0.000421974, 0.000690968, -0.364763)
-
-[node name="Body" type="MeshInstance3D" parent="." unique_id=2100008944]
-transform = Transform3D(0.999992, -0.00346589, 0.000954397, 0.00347, 0.999994, -0.000834636, -0.00215554, 0.00189829, 0.441417, 0, 0, 0)
-layers = 2
-cast_shadow = 0
-mesh = SubResource("BoxMesh_01hhu")
-
-[node name="Body2" type="MeshInstance3D" parent="Body" unique_id=817913598]
-transform = Transform3D(0.999508, -0.00106907, -0.000985082, 0.00346829, -0.2306, 0.243639, -0.00488088, -1.96451, -0.146772, -1.04442e-09, -0.143457, 0.390342)
-layers = 2
-cast_shadow = 0
-mesh = SubResource("BoxMesh_01hhu")
-skeleton = NodePath("../..")
 
 [node name="WeaponSounds" parent="." unique_id=1233473615 instance=ExtResource("6_esw81")]
 pitch_scale = 0.9
@@ -93,11 +74,40 @@ root_node = NodePath("../OmniLight3D")
 libraries/ = SubResource("AnimationLibrary_b3glj")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=289292457]
-transform = Transform3D(1, 7.37373e-09, 1.11759e-08, 8.67658e-10, 1, -2.79397e-09, -6.98492e-10, 0, 1, -0.00110678, 0.000967902, -0.511898)
+transform = Transform3D(0.9999997, 6.4424057e-09, 1.1874363e-08, 1.79989e-09, 1.0000002, -2.7939677e-09, -1.3969839e-09, 0, 0.99999994, -0.0022486434, 0.039210938, -0.9800645)
 light_energy = 0.0
 light_indirect_energy = 0.0
 shadow_enabled = true
 shadow_blur = 0.0
 omni_range = 10.0
 
+[node name="Pistol2" parent="." unique_id=1917133359 instance=ExtResource("8_qvlev")]
+transform = Transform3D(-1.4636453, -0.010145859, -1.9388273e-05, -0.010145864, 1.4636344, 0.005556938, -1.9129366e-05, 0.0055569382, -1.4636701, -0.0009593465, 0.04857294, -0.36686477)
+
+[node name="Pistol" parent="Pistol2" index="0" unique_id=233259790]
+layers = 2
+cast_shadow = 0
+
+[node name="BarrelL_001" parent="Pistol2/Pistol" index="0" unique_id=1046698339]
+layers = 2
+cast_shadow = 0
+
+[node name="FiringPinL_001" parent="Pistol2/Pistol" index="1" unique_id=1109302111]
+layers = 2
+cast_shadow = 0
+
+[node name="FiringPinL_002" parent="Pistol2/Pistol" index="2" unique_id=1525785453]
+layers = 2
+cast_shadow = 0
+
+[node name="Trigger_001" parent="Pistol2/Pistol" index="3" unique_id=183112454]
+layers = 2
+cast_shadow = 0
+
+[node name="TriggerGuard_001" parent="Pistol2/Pistol" index="4" unique_id=1850496090]
+layers = 2
+cast_shadow = 0
+
 [connection signal="fired" from="." to="WeaponSounds" method="on_fired"]
+
+[editable path="Pistol2"]

@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://fxp8f56hrihs"]
 
 [ext_resource type="Script" uid="uid://jqarod3irdde" path="res://dungeon/dungeon_generator.gd" id="1_d4bjx"]
+[ext_resource type="Script" uid="uid://c4vx0vu1gkm5r" path="res://dungeon/room_override.gd" id="2_lai6y"]
+
+[sub_resource type="PackedScene" id="PackedScene_uyp55"]
+
+[sub_resource type="Resource" id="Resource_aniwi"]
+script = ExtResource("2_lai6y")
+enemies = Array[PackedScene]([null])
+reward = SubResource("PackedScene_uyp55")
+metadata/_custom_type_script = "uid://c4vx0vu1gkm5r"
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_dungeon"]
 geometry_parsed_geometry_type = 1
@@ -9,7 +18,7 @@ agent_radius = 1.0
 [node name="DungeonGenerator" type="Node3D" unique_id=1935270271 node_paths=PackedStringArray("navigation_region")]
 script = ExtResource("1_d4bjx")
 navigation_region = NodePath("NavigationRegion3D")
-main_room_count = 3
+room_overrides = Array[ExtResource("2_lai6y")]([SubResource("Resource_aniwi"), null, null, null, null, null, null, null, null, null])
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=593200414]
 navigation_mesh = SubResource("NavigationMesh_dungeon")

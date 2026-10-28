@@ -83,14 +83,16 @@ size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
 [node name="WeaponCamera" type="Camera3D" parent="Head/Camera/SubViewportContainer/WeaponViewport" unique_id=1702381039]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 cull_mask = 2
+fov = 50.0
 script = ExtResource("4_67ao8")
 
 [node name="FirePoint" type="Node3D" parent="Head/Camera" unique_id=1104974181]
 
 [node name="HandPosition" type="Node3D" parent="Head/Camera" unique_id=1577129559]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -1.07221)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -0.75)
 
 [node name="WeaponContainer" type="Node3D" parent="Head/Camera" unique_id=1580648586 node_paths=PackedStringArray("player_input", "target_position")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -0.75)
@@ -103,12 +105,20 @@ recoil_return_sharpness = 60.0
 max_recoil_distance = 2.0
 
 [node name="Melee" parent="Head/Camera/WeaponContainer" unique_id=901528911 instance=ExtResource("18_melee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
 
 [node name="Pistol" parent="Head/Camera/WeaponContainer" unique_id=1836582365 instance=ExtResource("3_qryiv")]
+transform = Transform3D(1.0000004, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0.095, 0.23, 0.075)
+
+[node name="Pistol2" parent="Head/Camera/WeaponContainer/Pistol" index="4" unique_id=1917133359]
+transform = Transform3D(-1.4636453, -0.010145859, -1.9386413e-05, -0.010145865, 1.4636345, 0.005556938, -1.911074e-05, 0.0055569373, -1.4636699, -0.0020378828, 0.041362643, -0.36632562)
 
 [node name="MachineGun" parent="Head/Camera/WeaponContainer" unique_id=411820765 instance=ExtResource("5_flrvb")]
+transform = Transform3D(1.0000004, 0, 0, 0, 0.9999998, 0, 0, 0, 1.0000001, 0.095, 0.19, 0.245)
 
 [node name="Shotgun" parent="Head/Camera/WeaponContainer" unique_id=1890371799 instance=ExtResource("6_6jk8n")]
+transform = Transform3D(1.0000004, 0, 0, 0, 0.9999998, 0, 0, 0, 1.0000001, 0.095, 0.15, 0.185)
+visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Head/Camera" unique_id=1025799780]
 
@@ -159,3 +169,6 @@ death_sound = ExtResource("17_a6bw2")
 
 [connection signal="weapon_fired" from="WeaponManager" to="Head/Camera/WeaponContainer" method="on_weapon_fired"]
 [connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]
+
+[editable path="Head/Camera/WeaponContainer/Pistol"]
+[editable path="Head/Camera/WeaponContainer/Pistol/Pistol2"]
