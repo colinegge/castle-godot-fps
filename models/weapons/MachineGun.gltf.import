@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bx0is2skpq2op"
-path="res://.godot/imported/FiringPinL_003.glb-27ff5c61e82f83399a3ee656d10f3e67.scn"
+uid="uid://b3iey8jbj6eun"
+path="res://.godot/imported/MachineGun.gltf-d262013004111d91fa961b44e69641da.scn"
 
 [deps]
 
-source_file="res://models/weapons/FiringPinL_003.glb"
-dest_files=["res://.godot/imported/FiringPinL_003.glb-27ff5c61e82f83399a3ee656d10f3e67.scn"]
+source_file="res://models/weapons/MachineGun.gltf"
+dest_files=["res://.godot/imported/MachineGun.gltf-d262013004111d91fa961b44e69641da.scn"]
 
 [params]
 

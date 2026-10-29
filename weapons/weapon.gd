@@ -11,6 +11,7 @@ class_name Weapon
 @export var caster : Node3D
 @export var recoil_force := 0.2
 @export var attack_animation := &"LightFlash"
+@export_flags_3d_render var view_layers := 2
 
 var aim_position : Node3D
 @onready var animation_player : AnimationPlayer = $AnimationPlayer
@@ -24,6 +25,9 @@ signal empty
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	for mesh: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):
+		mesh.layers = view_layers
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	attack_timer = Timer.new()
 	attack_timer.wait_time = attack_rate
 	attack_timer.timeout.connect(attack_finished)

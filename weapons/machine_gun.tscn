@@ -8,13 +8,14 @@
 [ext_resource type="PackedScene" uid="uid://blfky51s3jnox" path="res://weapons/WeaponSounds.tscn" id="6_bkfjc"]
 [ext_resource type="AudioStream" uid="uid://cqwck7u0i0ipd" path="res://weapons/pistol_shots.tres" id="8_cqu7j"]
 [ext_resource type="PackedScene" uid="uid://mhn0lx3yvt8b" path="res://weapons/machine_gun_gfx.tscn" id="8_j4qpo"]
+[ext_resource type="Script" uid="uid://ftccrpebumkg" path="res://weapons/barrel_spinner.gd" id="9_spin"]
 
 [sub_resource type="Animation" id="Animation_swawb"]
 resource_name = "LightFlash"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:light_energy")
+tracks/0/path = NodePath("OmniLight3D:light_energy")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -29,7 +30,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:light_energy")
+tracks/0/path = NodePath("OmniLight3D:light_energy")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -63,14 +64,13 @@ blood_impact = ExtResource("6_8ihyq")
 physics_layer = 259
 
 [node name="Muzzle" type="Node3D" parent="Hitscan" unique_id=1988610904]
-transform = Transform3D(1.0000004, -0.0006001524, 0.00068048434, 0.0005986281, 0.9999972, 0.00223132, -0.0006818372, -0.0022309108, 0.99999934, -0.0014607421, 0.001277446, -0.67560816)
+transform = Transform3D(1.0000004, -0.0006001524, 0.00068048434, 0.0005986281, 0.9999972, 0.00223132, -0.0006818372, -0.0022309108, 0.99999934, 0.000377, 0.00154, -0.581223)
 
 [node name="WeaponSounds" parent="." unique_id=1578103171 instance=ExtResource("6_bkfjc")]
 pitch_scale = 1.1
 firing_sounds = ExtResource("8_cqu7j")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=867163763]
-root_node = NodePath("../OmniLight3D")
 libraries/ = SubResource("AnimationLibrary_b3glj")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1757095282]
@@ -82,45 +82,11 @@ shadow_blur = 0.0
 omni_range = 10.0
 
 [node name="MachineGun2" parent="." unique_id=382096643 instance=ExtResource("8_j4qpo")]
-transform = Transform3D(-0.99997616, -0.006931748, -1.3246667e-05, -0.0069317506, 0.999969, 0.0037965528, -1.3070181e-05, 0.0037965532, -0.9999931, -0.00031477946, -0.062064398, -0.24594264)
+transform = Transform3D(-1.125396, -0.007801, -0.000015, -0.007801, 1.125388, 0.004273, -0.000015, 0.004273, -1.125415, -0.002339, -0.024678, -0.238674)
 
-[node name="MachineGun" parent="MachineGun2" index="0" unique_id=1179122688]
-transform = Transform3D(1.1254227, -8.8903107e-10, -4.656613e-10, 5.370566e-10, 1.1254227, -6.9849193e-10, -4.656613e-10, 4.656613e-10, 1.1254227, 0.0017645935, 0.037426703, -0.0071270466)
-layers = 2
-cast_shadow = 0
-
-[node name="BarrelL_002" parent="MachineGun2/MachineGun" index="0" unique_id=2027617301]
-layers = 2
-cast_shadow = 0
-
-[node name="BarrelL_0022" parent="MachineGun2/MachineGun" index="1" unique_id=1358383188]
-layers = 2
-cast_shadow = 0
-
-[node name="BarrelL_0023" parent="MachineGun2/MachineGun" index="2" unique_id=1306516610]
-layers = 2
-cast_shadow = 0
-
-[node name="BarrelL_0024" parent="MachineGun2/MachineGun" index="3" unique_id=1368300238]
-layers = 2
-cast_shadow = 0
-
-[node name="BarrelL_0025" parent="MachineGun2/MachineGun" index="4" unique_id=1236911756]
-layers = 2
-cast_shadow = 0
-
-[node name="BarrelL_0026" parent="MachineGun2/MachineGun" index="5" unique_id=1507196230]
-layers = 2
-cast_shadow = 0
-
-[node name="Trigger_002" parent="MachineGun2/MachineGun" index="6" unique_id=1210550047]
-layers = 2
-cast_shadow = 0
-
-[node name="TriggerGuard_002" parent="MachineGun2/MachineGun" index="7" unique_id=1626853983]
-layers = 2
-cast_shadow = 0
+[node name="BarrelSpinner" type="Node" parent="." node_paths=PackedStringArray("weapon", "barrels")]
+script = ExtResource("9_spin")
+weapon = NodePath("..")
+barrels = NodePath("../MachineGun2/MachineGun/Barrels")
 
 [connection signal="fired" from="." to="WeaponSounds" method="on_fired"]
-
-[editable path="MachineGun2"]

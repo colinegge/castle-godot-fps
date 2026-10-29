@@ -1,9 +1,5 @@
 [gd_scene format=3 uid="uid://mhn0lx3yvt8b"]
 
 [ext_resource type="PackedScene" uid="uid://cpjdqdl1p8r7c" path="res://models/weapons/MachineGun.glb" id="1_ncvcb"]
-[ext_resource type="Material" uid="uid://b4e1vxr40wk0w" path="res://weapons/weapons_material.tres" id="2_1ny7v"]
 
 [node name="MachineGun2" unique_id=382096643 instance=ExtResource("1_ncvcb")]
-
-[node name="MachineGun" parent="." index="0" unique_id=1179122688]
-material_override = ExtResource("2_1ny7v")

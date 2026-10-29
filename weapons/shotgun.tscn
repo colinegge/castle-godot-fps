@@ -14,7 +14,7 @@ resource_name = "LightFlash"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:light_energy")
+tracks/0/path = NodePath("OmniLight3D:light_energy")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -23,13 +23,37 @@ tracks/0/keys = {
 "update": 0,
 "values": [10.0, 0.0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shotgun2/Shotgun/FiringPinL_001:rotation:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.08, 0.25),
+"transitions": PackedFloat32Array(2, 1, 0.5, 1),
+"update": 0,
+"values": [0.0, -0.7, -0.7, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shotgun2/Shotgun/FiringPinR:rotation:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.08, 0.25),
+"transitions": PackedFloat32Array(2, 1, 0.5, 1),
+"update": 0,
+"values": [0.0, -0.7, -0.7, 0.0]
+}
 
 [sub_resource type="Animation" id="Animation_r27fl"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:light_energy")
+tracks/0/path = NodePath("OmniLight3D:light_energy")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -37,6 +61,30 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(),
 "update": 0,
 "values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shotgun2/Shotgun/FiringPinL_001:rotation:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shotgun2/Shotgun/FiringPinR:rotation:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_b3glj"]
@@ -64,14 +112,13 @@ blood_impact = ExtResource("6_8ihyq")
 physics_layer = 259
 
 [node name="Muzzle" type="Node3D" parent="Hitscan" unique_id=142270097]
-transform = Transform3D(1, -0.000600152, 0.000680485, 0.000598628, 0.999997, 0.00223132, -0.000681837, -0.00223091, 0.999999, -0.000902109, 0.000788911, -0.417235)
+transform = Transform3D(1, -0.000600152, 0.000680485, 0.000598628, 0.999997, 0.00223132, -0.000681837, -0.00223091, 0.999999, -0.000915, 0.064388, -1.468343)
 
 [node name="WeaponSounds" parent="." unique_id=321231050 instance=ExtResource("6_wxr38")]
 stream = ExtResource("7_nbomp")
 firing_sounds = ExtResource("7_nbomp")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=385558958]
-root_node = NodePath("../OmniLight3D")
 libraries/ = SubResource("AnimationLibrary_b3glj")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=426875439]
@@ -83,37 +130,6 @@ shadow_blur = 0.0
 omni_range = 15.0
 
 [node name="Shotgun2" parent="." unique_id=182247899 instance=ExtResource("8_3wis8")]
-transform = Transform3D(-1.186234, -0.008222866, -1.5507452e-05, -0.008222872, 1.1862248, 0.0045037074, -1.5711412e-05, 0.0045037065, -1.186254, 0.0009131512, -0.033488605, 0.36971676)
-
-[node name="Shotgun" parent="Shotgun2" index="0" unique_id=131147060]
-transform = Transform3D(0.9999998, -2.5011104e-11, 4.656613e-10, 4.6838977e-10, 1, 2.3283064e-10, 0, -3.4924597e-10, 1.0000001, 0.0009820684, 0.016494744, 0.5433613)
-layers = 2
-cast_shadow = 0
-
-[node name="BarrelL" parent="Shotgun2/Shotgun" index="0" unique_id=15006574]
-layers = 2
-cast_shadow = 0
-
-[node name="BarrelR" parent="Shotgun2/Shotgun" index="1" unique_id=327830488]
-layers = 2
-cast_shadow = 0
-
-[node name="FiringPinL" parent="Shotgun2/Shotgun" index="2" unique_id=1254344545]
-layers = 2
-cast_shadow = 0
-
-[node name="FiringPinR" parent="Shotgun2/Shotgun" index="3" unique_id=956103311]
-layers = 2
-cast_shadow = 0
-
-[node name="Trigger" parent="Shotgun2/Shotgun" index="4" unique_id=1414370120]
-layers = 2
-cast_shadow = 0
-
-[node name="TriggerGuard" parent="Shotgun2/Shotgun" index="5" unique_id=1401353984]
-layers = 2
-cast_shadow = 0
+transform = Transform3D(-1.186234, -0.008223, -0.000016, -0.008223, 1.186225, 0.004504, -0.000016, 0.004504, -1.186254, -0.000396, -0.011483, -0.274773)
 
 [connection signal="fired" from="." to="WeaponSounds" method="on_fired"]
-
-[editable path="Shotgun2"]

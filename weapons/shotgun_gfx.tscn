@@ -1,33 +1,5 @@
 [gd_scene format=3 uid="uid://7kuxbksv7piy"]
 
 [ext_resource type="PackedScene" uid="uid://4wylkj0p5rx8" path="res://models/weapons/Shotgun.glb" id="1_8lbjb"]
-[ext_resource type="Material" uid="uid://b4e1vxr40wk0w" path="res://weapons/weapons_material.tres" id="2_seoxn"]
 
 [node name="Shotgun2" unique_id=182247899 instance=ExtResource("1_8lbjb")]
-
-[node name="Shotgun" parent="." index="0" unique_id=1142701905]
-material_override = ExtResource("2_seoxn")
-
-[node name="BarrelL" parent="Shotgun" index="0" unique_id=425182057]
-material_override = ExtResource("2_seoxn")
-surface_material_override/0 = ExtResource("2_seoxn")
-
-[node name="BarrelR" parent="Shotgun" index="1" unique_id=1165495392]
-material_override = ExtResource("2_seoxn")
-surface_material_override/0 = ExtResource("2_seoxn")
-
-[node name="FiringPinL" parent="Shotgun" index="2" unique_id=1930302409]
-material_override = ExtResource("2_seoxn")
-surface_material_override/0 = ExtResource("2_seoxn")
-
-[node name="FiringPinR" parent="Shotgun" index="3" unique_id=232674001]
-material_override = ExtResource("2_seoxn")
-surface_material_override/0 = ExtResource("2_seoxn")
-
-[node name="Trigger" parent="Shotgun" index="4" unique_id=1760158846]
-material_override = ExtResource("2_seoxn")
-surface_material_override/0 = ExtResource("2_seoxn")
-
-[node name="TriggerGuard" parent="Shotgun" index="5" unique_id=1383208977]
-material_override = ExtResource("2_seoxn")
-surface_material_override/0 = ExtResource("2_seoxn")
