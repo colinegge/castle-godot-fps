@@ -13,44 +13,68 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Body:rotation")
+tracks/0/path = NodePath("Sword/Sword:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.5, 0, 0.77607)]
+"values": [Vector3(0.04973717, -0.13591112, 0.32455325)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sword/Sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.20175396, -0.45028496, 0.45971483)]
 }
 
 [sub_resource type="Animation" id="Animation_swing"]
 resource_name = "Swing"
-length = 0.4
-tracks/0/type = "value"
+length = 0.5
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Body:rotation")
+tracks/0/path = NodePath("Melee")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.18, 0.4),
-"transitions": PackedFloat32Array(0.5, 1, 2, 1),
-"update": 0,
-"values": [Vector3(0.5, 0, 0.77607), Vector3(1.2, -0.6, 1.17607), Vector3(-0.2, 0.9, 0.47607), Vector3(0.5, 0, 0.77607)]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Melee")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0.13),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
 "method": &"strike"
 }]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sword/Sword:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.22787511, 0.2291553, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.04973717, -0.13591112, 0.32455325), Vector3(0.11538388, -0.077371374, 0.3429882), Vector3(-0.22052816, -0.2775927, 0.10603072), Vector3(-0.30936342, -0.4224714, 0.046057902), Vector3(0.04973717, -0.13591112, 0.32455325)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sword/Sword:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.10049548, 0.227235, 0.22851521, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.06747024, -0.71060926, 0.49492633), Vector3(-0.20175397, -0.450285, -0.09424597), Vector3(-0.22026679, -0.84272593, -0.0048459126), Vector3(-0.34170124, -0.8079011, 1.5426853), Vector3(-0.15996867, -0.8115386, 1.5344626), Vector3(-0.06747024, -0.71060926, 0.49492633)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_melee"]
@@ -80,18 +104,14 @@ collision_mask = 257
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 shape = SubResource("BoxShape3D_reach")
 
-[node name="Body" type="Node3D" parent="." unique_id=792569408]
-transform = Transform3D(0.71367186, -0.70048046, 0, 0.61472905, 0.6263063, -0.4794258, 0.33582804, 0.3421527, 0.87758297, 0.15975067, 0, 0)
+[node name="Sword" parent="." unique_id=430084282 instance=ExtResource("4_sword")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19023803, 0, -0.43640608)
 
-[node name="Sword" parent="Body" unique_id=1548382787 instance=ExtResource("4_sword")]
-transform = Transform3D(1.3, 0, 0, 0, 0, 1.3, 0, -1.3, 0, 0, 0, 0)
-
-[node name="Sword" parent="Body/Sword" index="0" unique_id=498751788]
-transform = Transform3D(0.96309966, 0.26558006, -0.043661706, -0.23048238, 0.73005396, -0.64334995, -0.13898554, 0.62967336, 0.7643261, -0.07165882, 0.010880865, -0.058413293)
+[node name="Sword" parent="Sword" index="0" unique_id=498751788]
+transform = Transform3D(1.1598822, -0.44075558, -0.5849083, 0.59629196, 1.2044024, 0.27488315, 0.42522827, -0.48668206, 1.2099717, 0.04973717, -0.13591112, 0.32455325)
 layers = 2
-cast_shadow = 0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=858538736]
 libraries/ = SubResource("AnimationLibrary_melee")
 
-[editable path="Body/Sword"]
+[editable path="Sword"]
