@@ -64,7 +64,7 @@ blood_impact = ExtResource("6_8ihyq")
 physics_layer = 259
 
 [node name="Muzzle" type="Node3D" parent="Hitscan" unique_id=1988610904]
-transform = Transform3D(1.0000004, -0.0006001524, 0.00068048434, 0.0005986281, 0.9999972, 0.00223132, -0.0006818372, -0.0022309108, 0.99999934, 0.000377, 0.00154, -0.581223)
+transform = Transform3D(1.0000008, -0.0006001524, 0.00068048434, 0.00059862784, 0.99999744, 0.002231319, -0.0006818377, -0.0022309113, 0.9999998, -2.8240145e-05, 0.08492929, -0.6349814)
 
 [node name="WeaponSounds" parent="." unique_id=1578103171 instance=ExtResource("6_bkfjc")]
 pitch_scale = 1.1
@@ -82,9 +82,9 @@ shadow_blur = 0.0
 omni_range = 10.0
 
 [node name="MachineGun2" parent="." unique_id=382096643 instance=ExtResource("8_j4qpo")]
-transform = Transform3D(-1.125396, -0.007801, -0.000015, -0.007801, 1.125388, 0.004273, -0.000015, 0.004273, -1.125415, -0.002339, -0.024678, -0.238674)
+transform = Transform3D(-1.125396, -0.007801, -1.5e-05, -0.007801, 1.125388, 0.004273, -1.5e-05, 0.004273, -1.125415, -0.002339, -0.024678, -0.238674)
 
-[node name="BarrelSpinner" type="Node" parent="." node_paths=PackedStringArray("weapon", "barrels")]
+[node name="BarrelSpinner" type="Node" parent="." unique_id=748874367 node_paths=PackedStringArray("weapon", "barrels")]
 script = ExtResource("9_spin")
 weapon = NodePath("..")
 barrels = NodePath("../MachineGun2/MachineGun/Barrels")

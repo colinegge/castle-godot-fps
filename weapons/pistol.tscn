@@ -87,7 +87,7 @@ blood_impact = ExtResource("6_8ihyq")
 physics_layer = 259
 
 [node name="Muzzle" type="Node3D" parent="Hitscan" unique_id=1441725321]
-transform = Transform3D(1, -0.000600153, 0.000680486, 0.000598629, 0.999998, 0.00223132, -0.000681838, -0.00223091, 0.999999, -0.000664, 0.004692, -0.344873)
+transform = Transform3D(1.0000002, -0.00060015335, 0.000680486, 0.000598629, 0.9999981, 0.0022313194, -0.0006818386, -0.00223091, 0.9999992, -0.0008373009, 0.0048435517, -0.42502642)
 
 [node name="WeaponSounds" parent="." unique_id=1233473615 instance=ExtResource("6_esw81")]
 pitch_scale = 0.9
@@ -105,6 +105,6 @@ shadow_blur = 0.0
 omni_range = 10.0
 
 [node name="Pistol2" parent="." unique_id=1917133359 instance=ExtResource("8_qvlev")]
-transform = Transform3D(-1.463645, -0.010146, -0.000019, -0.010146, 1.463634, 0.005557, -0.000019, 0.005557, -1.46367, -0.001734, -0.002474, -0.38552)
+transform = Transform3D(-1.463645, -0.010146, -1.9e-05, -0.010146, 1.463634, 0.005557, -1.9e-05, 0.005557, -1.46367, -0.001734, -0.002474, -0.38552)
 
 [connection signal="fired" from="." to="WeaponSounds" method="on_fired"]

@@ -1,0 +1,39 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dexaotrqwj1cx"]
+
+[ext_resource type="Shader" uid="uid://dgdxv7q001sgj" path="res://shaders/particle_dissolve.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://dsfcm7p3icl31" path="res://effects/textures/fx_noise.png" id="2_noise"]
+
+[sub_resource type="Gradient" id="Gradient_burn"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.4, 0.05, 1, 0.3, 0.05, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_burn"]
+gradient = SubResource("Gradient_burn")
+
+[sub_resource type="Gradient" id="Gradient_color"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.75, 0.73, 0.72, 1, 0.42, 0.4, 0.4, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_color"]
+gradient = SubResource("Gradient_color")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/noise_texture = ExtResource("2_noise")
+shader_parameter/noise_scale = 1.0
+shader_parameter/noise_scroll = Vector2(0, 0.15)
+shader_parameter/use_triplanar = false
+shader_parameter/triplanar_sharpness = 4.0
+shader_parameter/randomize_per_particle = true
+shader_parameter/color_gradient = SubResource("GradientTexture1D_color")
+shader_parameter/use_vertex_color = true
+shader_parameter/emission_strength = 0.5
+shader_parameter/backlight = 0.0
+shader_parameter/dissolve_from_vertex_alpha = true
+shader_parameter/dissolve_amount = 0.0
+shader_parameter/edge_softness = 0.05
+shader_parameter/burn_edges = false
+shader_parameter/burn_gradient = SubResource("GradientTexture1D_burn")
+shader_parameter/burn_width = 0.1
+shader_parameter/burn_emission = 2.0

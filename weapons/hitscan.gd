@@ -2,6 +2,7 @@ class_name Hitscan
 extends Node3D
 
 @export var muzzle_flash : PackedScene
+@export var flash_scale := 1.0
 @export var impact : PackedScene #= preload("res://effects/BulletImpact.tscn")
 @export var blood_impact : PackedScene #= preload("res://effects/BloodImpact.tscn")
 @export_flags_3d_physics var physics_layer
@@ -61,8 +62,9 @@ func fire(_casts: int, _spread: float):
 
 func spawn_muzzle_flash():
 	var new_flash = muzzle_flash.instantiate()
-	add_child(new_flash)
-	new_flash.global_transform.origin = muzzle.global_transform.origin
+	muzzle.add_child(new_flash)
+	if new_flash.has_method("set_flash_scale"):
+		new_flash.set_flash_scale(flash_scale)
 
 func spawn_impact_effect(isenemy,hitposition, hitnormal, collider):
 	var impact_select

@@ -1,8 +1,8 @@
 [gd_resource type="ParticleProcessMaterial" format=3 uid="uid://0q8kxyfrth44"]
 
 [sub_resource type="Gradient" id="Gradient_xln0m"]
-offsets = PackedFloat32Array(0, 0.316988, 0.7014, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.117749)
+offsets = PackedFloat32Array(0, 0.053956833, 0.64928055)
+colors = PackedColorArray(1, 1, 1, 0, 0.8431839, 0.8431839, 0.84318376, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_c6v0r"]
 gradient = SubResource("Gradient_xln0m")
@@ -25,9 +25,10 @@ initial_velocity_max = 2.0
 angular_velocity_min = -48.65
 angular_velocity_max = 48.65
 gravity = Vector3(0, 0, 0)
-scale_min = 0.3
-scale_max = 0.4
+scale_min = 0.099999994
+scale_max = 0.19999999
 scale_curve = SubResource("CurveTexture_21l7s")
+color = Color(0.86036915, 0.8603692, 0.8603692, 1)
 color_ramp = SubResource("GradientTexture1D_c6v0r")
 turbulence_noise_strength = 4.45
 turbulence_noise_scale = 9.61

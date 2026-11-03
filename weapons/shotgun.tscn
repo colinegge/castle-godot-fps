@@ -104,15 +104,16 @@ caster = NodePath("Hitscan")
 recoil_force = 0.5
 
 [node name="Hitscan" type="Node3D" parent="." unique_id=238638361]
-transform = Transform3D(1, 1.56888e-10, 0, 1.66892e-10, 1, 0, -2.32831e-10, 0, 1, 0, 0, 0)
+transform = Transform3D(1.0000001, 3.8971848e-10, 0, 4.0017767e-10, 1, 0, -4.656613e-10, 0, 1.0000001, -0.0020166915, 0.001763633, -0.9327387)
 script = ExtResource("2_lohuc")
 muzzle_flash = ExtResource("3_83ruq")
+flash_scale = 1.5
 impact = ExtResource("5_jj2mn")
 blood_impact = ExtResource("6_8ihyq")
 physics_layer = 259
 
 [node name="Muzzle" type="Node3D" parent="Hitscan" unique_id=142270097]
-transform = Transform3D(1, -0.000600152, 0.000680485, 0.000598628, 0.999997, 0.00223132, -0.000681837, -0.00223091, 0.999999, -0.000915, 0.064388, -1.468343)
+transform = Transform3D(1.0000006, -0.0006001522, 0.00068048516, 0.0005986288, 0.9999973, 0.0022313185, -0.00068183837, -0.0022309108, 0.9999996, -0.00020883465, 0.06377047, -1.1417353)
 
 [node name="WeaponSounds" parent="." unique_id=321231050 instance=ExtResource("6_wxr38")]
 stream = ExtResource("7_nbomp")
@@ -130,6 +131,6 @@ shadow_blur = 0.0
 omni_range = 15.0
 
 [node name="Shotgun2" parent="." unique_id=182247899 instance=ExtResource("8_3wis8")]
-transform = Transform3D(-1.186234, -0.008223, -0.000016, -0.008223, 1.186225, 0.004504, -0.000016, 0.004504, -1.186254, -0.000396, -0.011483, -0.274773)
+transform = Transform3D(-1.186234, -0.008223, -1.6e-05, -0.008223, 1.186225, 0.004504, -1.6e-05, 0.004504, -1.186254, -0.000396, -0.011483, -0.274773)
 
 [connection signal="fired" from="." to="WeaponSounds" method="on_fired"]

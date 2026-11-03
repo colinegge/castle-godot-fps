@@ -1,15 +1,37 @@
-[gd_scene load_steps=3 format=3 uid="uid://c1116ibf8r7p8"]
+[gd_scene format=3 uid="uid://c1116ibf8r7p8"]
 
-[ext_resource type="Texture2D" uid="uid://dc6ahxuuqnbcp" path="res://addons/kenney_particle_pack/light_02.png" id="1_ub3y0"]
-[ext_resource type="PackedScene" uid="uid://e26etar2qhf5" path="res://effects/Particles_Poof.tscn" id="2_0ojka"]
+[ext_resource type="Texture2D" uid="uid://dghp8xyy7g66i" path="res://effects/textures/bullet_hole.png" id="1_x1g30"]
+[ext_resource type="Material" uid="uid://dexaotrqwj1cx" path="res://effects/assets/mat_poof_dissolve.tres" id="2_e253i"]
+[ext_resource type="Material" uid="uid://0q8kxyfrth44" path="res://effects/assets/poof.tres" id="3_6m4t8"]
+[ext_resource type="ArrayMesh" uid="uid://c03p1wq8x7grl" path="res://effects/smoke_mesh.tres" id="4_qoq3i"]
+[ext_resource type="Script" uid="uid://yxlsihy3bywl" path="res://effects/fx_particle.gd" id="5_5p51k"]
 
-[node name="BulletImpact" type="Node3D"]
+[node name="BulletImpact" type="Node3D" unique_id=1443011146]
 
-[node name="BulletImpactDecal" type="Decal" parent="."]
+[node name="BulletImpactDecal" type="Decal" parent="." unique_id=366718618]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
 size = Vector3(0.2, 0.2, 0.2)
-texture_albedo = ExtResource("1_ub3y0")
-modulate = Color(0, 0, 0, 1)
+texture_albedo = ExtResource("1_x1g30")
 
-[node name="Particles_Poof" parent="." instance=ExtResource("2_0ojka")]
+[node name="Particles_Poof" type="GPUParticles3D" parent="." unique_id=1060749020]
 transform = Transform3D(1, 0, 0, 0, 1.31134e-07, 1, 0, -1, 1.31134e-07, 0, 0, 0)
+material_override = ExtResource("2_e253i")
+transparency = 0.26
+emitting = false
+amount = 5
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.97
+fixed_fps = 60
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = ExtResource("3_6m4t8")
+draw_pass_1 = ExtResource("4_qoq3i")
+script = ExtResource("5_5p51k")
+
+[node name="Timer" type="Timer" parent="Particles_Poof" unique_id=1376238908]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Particles_Poof/Timer" to="Particles_Poof" method="_on_timer_timeout"]

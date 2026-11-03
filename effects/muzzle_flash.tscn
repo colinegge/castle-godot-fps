@@ -1,26 +1,68 @@
-[gd_scene load_steps=5 format=3 uid="uid://dlle8clnyh4c7"]
+[gd_scene format=3 uid="uid://dlle8clnyh4c7"]
 
 [ext_resource type="Material" uid="uid://0q8kxyfrth44" path="res://effects/assets/poof.tres" id="1_oo2ol"]
-[ext_resource type="Material" uid="uid://cril70g2emk5l" path="res://effects/assets/mat_poof_particles_simple.tres" id="2_djksr"]
+[ext_resource type="ArrayMesh" uid="uid://c03p1wq8x7grl" path="res://effects/smoke_mesh.tres" id="2_fi5cc"]
 [ext_resource type="Script" uid="uid://yxlsihy3bywl" path="res://effects/fx_particle.gd" id="3_21aop"]
+[ext_resource type="Material" uid="uid://dexaotrqwj1cx" path="res://effects/assets/mat_poof_dissolve.tres" id="4_dslv"]
+[ext_resource type="Material" uid="uid://bl7vwvjolr5q7" path="res://effects/assets/mat_muzzle_flash.tres" id="5_flash"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_n61bj"]
-material = ExtResource("2_djksr")
+[sub_resource type="Gradient" id="Gradient_flash"]
+offsets = PackedFloat32Array(0, 0.42625898, 0.4820144, 1)
+colors = PackedColorArray(4.2604575, 4.1935577, 4.210283, 1, 1, 0.6, 0.15, 1, 1, 0.59337354, 0.1473494, 0.97349393, 1, 0.35, 0.05, 0)
 
-[node name="Particles_Poof_Simple" type="GPUParticles3D"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_flash"]
+gradient = SubResource("Gradient_flash")
+
+[sub_resource type="Curve" id="Curve_flash"]
+_data = [Vector2(0, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_flash"]
+curve = SubResource("Curve_flash")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_flash"]
+angle_max = 360.0
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_flash")
+color_ramp = SubResource("GradientTexture1D_flash")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_flash"]
+material = ExtResource("5_flash")
+size = Vector2(0.5, 0.5)
+
+[node name="Particles_Poof_Simple" type="GPUParticles3D" unique_id=1491974471 node_paths=PackedStringArray("flash")]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+material_override = ExtResource("4_dslv")
 transparency = 0.26
 emitting = false
-lifetime = 0.29
+amount = 3
+lifetime = 0.4
 one_shot = true
 explosiveness = 0.97
 fixed_fps = 60
 transform_align = 1
+transform_align_channel_filter = 1
 process_material = ExtResource("1_oo2ol")
-draw_pass_1 = SubResource("SphereMesh_n61bj")
+draw_pass_1 = ExtResource("2_fi5cc")
 script = ExtResource("3_21aop")
+flash = NodePath("Flash")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Flash" type="GPUParticles3D" parent="." unique_id=40623820]
+layers = 2
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.08
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_flash")
+draw_pass_1 = SubResource("QuadMesh_flash")
+
+[node name="Timer" type="Timer" parent="." unique_id=814722719]
 wait_time = 5.0
 one_shot = true
 autostart = true

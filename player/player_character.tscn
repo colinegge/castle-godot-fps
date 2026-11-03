@@ -136,6 +136,7 @@ script = ExtResource("2_ql7ik")
 [node name="WeaponManager" type="Node3D" parent="." unique_id=633725036 node_paths=PackedStringArray("weapon_container")]
 script = ExtResource("2_q6m58")
 weapon_container = NodePath("../Head/Camera/WeaponContainer")
+unlock_all = true
 
 [node name="Hitbox" type="Area3D" parent="." unique_id=539773989]
 collision_layer = 256

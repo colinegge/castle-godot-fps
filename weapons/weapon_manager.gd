@@ -15,6 +15,7 @@ var weapon_slots:Dictionary = {
 @export var switch_duration := 0.12
 @export var lowered_offset := Vector3(0, -0.45, 0)
 @export var lowered_rotation := Vector3(deg_to_rad(-20.0), 0, 0)
+@export var unlock_all := false
 
 @onready var weapons:Array = weapon_container.get_children()
 
@@ -33,6 +34,10 @@ signal weapon_unlocked(slot_index)
 	
 func init(_position:Node3D):
 	aim_position = _position
+
+	if unlock_all:
+		for slot in weapon_slots:
+			weapon_slots[slot] = true
 
 	for weapon in weapons:
 		if(weapon is Weapon):
