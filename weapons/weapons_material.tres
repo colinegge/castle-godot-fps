@@ -4,3 +4,7 @@
 
 [resource]
 albedo_texture = ExtResource("1_6lubn")
+emission_enabled = true
+emission = Color(0.45581734, 0.45581734, 0.45581716, 1)
+emission_operator = 1
+emission_texture = ExtResource("1_6lubn")

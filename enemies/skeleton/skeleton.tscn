@@ -1,7 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://db46s13fnhxwu"]
+[gd_scene format=3 uid="uid://db46s13fnhxwu"]
 
 [ext_resource type="PackedScene" uid="uid://p80eem0u7kd1" path="res://enemies/skeleton/skeleton.glb" id="1_48jro"]
-[ext_resource type="Material" uid="uid://btmkx1bg38kit" path="res://enemies/skeleton/MonsterMaterial.tres" id="2_nqgup"]
+[ext_resource type="Material" uid="uid://btmkx1bg38kit" path="res://enemies/MonsterMaterial.tres" id="2_nqgup"]
 
 [node name="skeleton" instance=ExtResource("1_48jro")]
 

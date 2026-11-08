@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://6hrpjj8d12yg"]
+
+[ext_resource type="Shader" uid="uid://dgdxv7q001sgj" path="res://shaders/particle_dissolve.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://dsfcm7p3icl31" path="res://effects/textures/fx_noise.png" id="2_noise"]
+[ext_resource type="ArrayMesh" uid="uid://c03p1wq8x7grl" path="res://effects/smoke_mesh.tres" id="3_smoke"]
+
+[sub_resource type="Gradient" id="Gradient_burn"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.4, 0.05, 1, 0.3, 0.05, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_burn"]
+gradient = SubResource("Gradient_burn")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fire"]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/noise_texture = ExtResource("2_noise")
+shader_parameter/noise_scale = 1.0
+shader_parameter/noise_scroll = Vector2(0, -0.6)
+shader_parameter/use_triplanar = false
+shader_parameter/triplanar_sharpness = 4.0
+shader_parameter/randomize_per_particle = true
+shader_parameter/use_vertex_color = true
+shader_parameter/emission_strength = 4.0
+shader_parameter/backlight = 0.0
+shader_parameter/dissolve_from_vertex_alpha = true
+shader_parameter/dissolve_amount = 0.0
+shader_parameter/edge_softness = 0.05
+shader_parameter/burn_edges = true
+shader_parameter/burn_gradient = SubResource("GradientTexture1D_burn")
+shader_parameter/burn_width = 0.1
+shader_parameter/burn_emission = 3.0
+
+[sub_resource type="Gradient" id="Gradient_fire"]
+offsets = PackedFloat32Array(0, 0.25, 0.6, 1)
+colors = PackedColorArray(1, 0.95, 0.7, 1, 1, 0.6, 0.15, 0.85, 0.9, 0.25, 0.05, 0.5, 0.4, 0.08, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fire"]
+gradient = SubResource("Gradient_fire")
+
+[sub_resource type="Curve" id="Curve_fire"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.25, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_fire"]
+curve = SubResource("Curve_fire")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fire"]
+lifetime_randomness = 0.3
+emission_shape = 1
+emission_sphere_radius = 0.04
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 0.099999994
+initial_velocity_max = 0.5
+angular_velocity_min = -45.0
+angular_velocity_max = 45.0
+gravity = Vector3(0, 0.3, 0)
+scale_min = 0.03
+scale_max = 0.06
+scale_curve = SubResource("CurveTexture_fire")
+color_ramp = SubResource("GradientTexture1D_fire")
+
+[sub_resource type="Animation" id="Animation_flicker"]
+resource_name = "flicker"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OmniLight3D:light_energy")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.35, 0.5, 0.7, 0.85, 1.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.5, 1.2, 1.6, 1.3, 1.45, 1.1, 1.5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fire"]
+_data = {
+&"flicker": SubResource("Animation_flicker")
+}
+
+[node name="FireEffect" type="Node3D" unique_id=507185821]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=103450736]
+material_override = SubResource("ShaderMaterial_fire")
+cast_shadow = 0
+amount = 12
+lifetime = 0.7
+process_material = SubResource("ParticleProcessMaterial_fire")
+draw_pass_1 = ExtResource("3_smoke")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1556073560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 4.0
+shadow_enabled = true
+omni_range = 10.159486
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=267919577]
+libraries/ = SubResource("AnimationLibrary_fire")
+autoplay = &"flicker"

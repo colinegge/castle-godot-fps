@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://4ha2io6yj0lw" path="res://dungeon/door.tscn" id="12_cyugm"]
 [ext_resource type="PackedScene" uid="uid://cusv3ge1us8n0" path="res://dungeon/spawner.tscn" id="12_jc4fu"]
 [ext_resource type="CompressedTexture3D" uid="uid://du0g551ar7t7m" path="res://dungeon/rooms/sdf/atrium.GPUParticlesCollisionSDF3D_data.exr" id="13_m45gi"]
+[ext_resource type="PackedScene" uid="uid://ba0ds38ls8ptk" path="res://dungeon/sconce.tscn" id="sconce_ext"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4a75a"]
 size = Vector3(24.5, 15.7000885, 20.027832)
@@ -405,3 +406,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.25, 7.5, -10)
 size = Vector3(26.5, 17, 22)
 bake_mask = 4294966271
 texture = ExtResource("13_m45gi")
+
+[node name="Sconces" type="Node3D" parent="."]
+
+[node name="Sconce1" parent="Sconces" instance=ExtResource("sconce_ext")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.5, -19.395)
+
+[node name="Sconce2" parent="Sconces" instance=ExtResource("sconce_ext")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 2.5, -19.395)
+
+[node name="Sconce3" parent="Sconces" instance=ExtResource("sconce_ext")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.5, -0.595)
+
+[node name="Sconce4" parent="Sconces" instance=ExtResource("sconce_ext")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 2.5, -0.595)

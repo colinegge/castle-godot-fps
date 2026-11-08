@@ -92,6 +92,8 @@ body = NodePath("../Body/Armature/Skeleton3D/Skeleton")
 visual_root = NodePath("../Body")
 dead_particles = ExtResource("17_8ucow")
 spawn_particles = ExtResource("20_spawnfx")
+hit_color = Color(3.0058017, 1.8680631, 1.7087796, 1)
+hit_duration = 0.2
 
 [connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]
 

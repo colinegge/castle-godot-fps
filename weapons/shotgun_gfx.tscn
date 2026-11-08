@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://7kuxbksv7piy"]
 
 [ext_resource type="PackedScene" uid="uid://4wylkj0p5rx8" path="res://models/weapons/Shotgun.glb" id="1_8lbjb"]
+[ext_resource type="Material" uid="uid://b4e1vxr40wk0w" path="res://weapons/weapons_material.tres" id="2_seoxn"]
 
 [node name="Shotgun2" unique_id=182247899 instance=ExtResource("1_8lbjb")]
+
+[node name="Shotgun" parent="." index="0" unique_id=250770756]
+material_override = ExtResource("2_seoxn")
+surface_material_override/0 = ExtResource("2_seoxn")

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dhna2nyjj5me7" path="res://dungeon/remove_on_start.gd" id="4_foqrf"]
 [ext_resource type="PackedScene" uid="uid://d3svq1d8ln12a" path="res://dungeon/tiles/column_thin_half.tscn" id="4_sspll"]
 [ext_resource type="PackedScene" uid="uid://bukg1opntwytt" path="res://dungeon/tiles/column_thin.tscn" id="5_wvdrk"]
+[ext_resource type="PackedScene" uid="uid://ba0ds38ls8ptk" path="res://dungeon/sconce.tscn" id="6_ty580"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_dddmh"]
 size = Vector3(2, 1, 0.45)
@@ -21,12 +22,13 @@ size = Vector3(3, 4, 0.356323)
 [sub_resource type="BoxShape3D" id="BoxShape3D_clearance"]
 size = Vector3(3, 4, 2.5)
 
-[node name="Door" type="Node3D" unique_id=1898324002 node_paths=PackedStringArray("closed_door", "door_frame", "light", "clearance")]
+[node name="Door" type="Node3D" unique_id=1898324002 node_paths=PackedStringArray("closed_door", "door_frame", "light", "sconces", "clearance")]
 transform = Transform3D(1, 0, -1.74846e-07, 0, 1, 0, 1.74846e-07, 0, 1, -1.04907e-06, 0, 4)
 script = ExtResource("1_h5to0")
 closed_door = NodePath("ClosedDoor")
 door_frame = NodePath("Frame")
 light = NodePath("SpotLight3D")
+sconces = [NodePath("Sconce")]
 clearance = NodePath("Clearance")
 move_time = 1.0
 
@@ -74,6 +76,22 @@ shape = SubResource("BoxShape3D_clearance")
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=737382628]
 transform = Transform3D(1, -1.74846e-07, -1.74846e-07, 1.74846e-07, -4.37114e-08, 1, -1.74846e-07, -1, -4.37114e-08, -3.49692e-07, 6.5, -2)
 visible = false
-light_energy = 6.0
+light_color = Color(1, 0.7786538, 0.6431357, 1)
+light_energy = 10.0
 spot_range = 11.0
 spot_angle = 51.8488
+
+[node name="Sconce" parent="." unique_id=1354152953 instance=ExtResource("6_ty580")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02408364e-07, 4.2006817, -0.58570623)
+
+[node name="SconceBase" parent="Sconce/sconce_gfx/Sconce" parent_id_path=PackedInt32Array(1354152953, 1582855295, 801993415) index="0" unique_id=1513655319]
+transform = Transform3D(1, 0, 0, 0, 0.2607746, 0, 0, 0, 1, 0, -0.08052635, 0)
+
+[node name="OmniLight3D" parent="Sconce/FireEffect" parent_id_path=PackedInt32Array(1354152953, 507185821) index="1" unique_id=1556073560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.984895e-08, 0.1500001, -0.2851019)
+light_energy = 6.0
+omni_range = 17.188
+
+[editable path="Sconce"]
+[editable path="Sconce/sconce_gfx"]
+[editable path="Sconce/FireEffect"]

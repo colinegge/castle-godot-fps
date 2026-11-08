@@ -1,8 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://hlfhm0ynh2xj"]
+[gd_scene format=3 uid="uid://hlfhm0ynh2xj"]
 
 [ext_resource type="PackedScene" uid="uid://cwltl8qol8b2p" path="res://enemies/slime/slime.glb" id="1_afnot"]
 [ext_resource type="Script" uid="uid://b4ov84b3hmckb" path="res://enemies/animation_events.gd" id="2_uugq0"]
-[ext_resource type="Material" uid="uid://btmkx1bg38kit" path="res://enemies/skeleton/MonsterMaterial.tres" id="3_7osbp"]
+[ext_resource type="Material" uid="uid://btmkx1bg38kit" path="res://enemies/MonsterMaterial.tres" id="3_7osbp"]
 
 [node name="Slime_Graphics" instance=ExtResource("1_afnot")]
 script = ExtResource("2_uugq0")

@@ -91,6 +91,13 @@ script = ExtResource("4_67ao8")
 
 [node name="FirePoint" type="Node3D" parent="Head/Camera" unique_id=1104974181]
 
+[node name="WeaponLight" type="OmniLight3D" parent="Head/Camera" unique_id=1784703572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.21463275, 0.063268356)
+layers = 2
+light_cull_mask = 2
+omni_range = 2.0
+omni_attenuation = 0.6
+
 [node name="HandPosition" type="Node3D" parent="Head/Camera" unique_id=1577129559]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269563, -0.475, -0.75)
 

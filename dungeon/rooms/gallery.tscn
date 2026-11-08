@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ncoa1s74f0a" path="res://dungeon/tiles/column_5.tscn" id="7_n302y"]
 [ext_resource type="PackedScene" uid="uid://4ha2io6yj0lw" path="res://dungeon/door.tscn" id="8_fn7ws"]
 [ext_resource type="PackedScene" uid="uid://cusv3ge1us8n0" path="res://dungeon/spawner.tscn" id="9_kber6"]
+[ext_resource type="PackedScene" uid="uid://ba0ds38ls8ptk" path="res://dungeon/sconce.tscn" id="sconce_ext"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6is5p"]
 size = Vector3(19.5, 15, 19.5)
@@ -285,15 +286,15 @@ spot_range = 20.0
 spot_angle = 75.0
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=2079002069]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 17.5, 4.2, -7.5)
-light_energy = 4.0
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 17.50251, 4.207199, -7.497602)
+light_energy = 0.506
 shadow_enabled = true
 spot_range = 6.0
 spot_angle = 80.0
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="." unique_id=1328272219]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.5, 4.2, -17.5)
-light_energy = 4.0
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.50251, 4.207199, -17.497602)
+light_energy = 0.506
 shadow_enabled = true
 spot_range = 6.0
 spot_angle = 80.0
@@ -309,3 +310,20 @@ shape = SubResource("BoxShape3D_6is5p")
 [node name="GPUParticlesCollisionSDF3D" type="GPUParticlesCollisionSDF3D" parent="." unique_id=1746138945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 7.5, -10)
 size = Vector3(20, 15, 20)
+
+[node name="Sconces" type="Node3D" parent="." unique_id=855058359]
+
+[node name="Sconce1" parent="Sconces" unique_id=1857670589 instance=ExtResource("sconce_ext")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.405, 2.5, -2.5)
+
+[node name="Sconce2" parent="Sconces" unique_id=697211728 instance=ExtResource("sconce_ext")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.405, 2.5, -12.5)
+
+[node name="Sconce3" parent="Sconces" unique_id=1326219468 instance=ExtResource("sconce_ext")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.5, -19.395)
+
+[node name="Sconce5" parent="Sconces" unique_id=1354152953 instance=ExtResource("sconce_ext")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 8.5, -19.395)
+
+[node name="Sconce4" parent="Sconces" unique_id=278363472 instance=ExtResource("sconce_ext")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 2.5, -19.395)

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ba0ds38ls8ptk"]
+
+[ext_resource type="PackedScene" uid="uid://dsiw7o00rjw6u" path="res://dungeon/sconce_gfx.tscn" id="1_n148u"]
+[ext_resource type="PackedScene" uid="uid://6hrpjj8d12yg" path="res://effects/fire_effect.tscn" id="2_v0ls8"]
+[ext_resource type="Script" uid="uid://dq1ogm4felej4" path="res://dungeon/sconce.gd" id="3_sconce"]
+
+[node name="Sconce" type="Node3D" unique_id=1354152953 node_paths=PackedStringArray("particles", "light", "flicker")]
+script = ExtResource("3_sconce")
+particles = NodePath("FireEffect/GPUParticles3D")
+light = NodePath("FireEffect/OmniLight3D")
+flicker = NodePath("FireEffect/AnimationPlayer")
+
+[node name="sconce_gfx" parent="." unique_id=1582855295 instance=ExtResource("1_n148u")]
+
+[node name="FireEffect" parent="." unique_id=507185821 instance=ExtResource("2_v0ls8")]
+
+[editable path="FireEffect"]

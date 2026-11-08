@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dsiw7o00rjw6u"]
+
+[ext_resource type="PackedScene" uid="uid://blrr4hfqhorm0" path="res://models/sconce.glb" id="1_lejfx"]
+[ext_resource type="Material" uid="uid://b4e1vxr40wk0w" path="res://weapons/weapons_material.tres" id="2_dfvwm"]
+
+[node name="sconce" unique_id=1582855295 instance=ExtResource("1_lejfx")]
+
+[node name="Sconce" parent="." index="0" unique_id=801993415]
+cast_shadow = 0
+surface_material_override/0 = ExtResource("2_dfvwm")
+
+[node name="SconceBase" parent="Sconce" index="0" unique_id=1513655319]
+cast_shadow = 0
+surface_material_override/0 = ExtResource("2_dfvwm")

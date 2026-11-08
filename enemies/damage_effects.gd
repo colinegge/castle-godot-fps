@@ -7,18 +7,28 @@ class_name EnemyVisualEffects
 @export var spawn_particles : PackedScene
 @export var spawn_time := 0.5
 
-var hit_material : Material
+@export var hit_color := Color(2, 0.2, 0.2, 1)
+@export var hit_duration := 0.15
+
+var hit_material : BaseMaterial3D
 var hit_tween : Tween
+var base_emission : Color
 
 func on_hit():
 	if hit_material == null:
-		hit_material = body.get_active_material(0).duplicate()
-		body.set_material_override(hit_material)
+		_create_hit_material()
 	if hit_tween:
 		hit_tween.kill()
-	hit_tween = create_tween().set_parallel()
-	hit_tween.tween_property(hit_material, "emission", Color(0,0,0,1), 0.1).from(Color(2,0,0,1))
-	hit_tween.tween_property(hit_material, "emission_energy_multiplier", 0.1, 0.1).from(1.5)
+	hit_tween = create_tween()
+	hit_tween.tween_property(hit_material, "emission", base_emission, hit_duration).from(hit_color)
+
+func _create_hit_material() -> void:
+	var source := body.get_active_material(0)
+	hit_material = source.duplicate()
+	base_emission = hit_material.emission
+	for mesh in visual_root.find_children("*", "MeshInstance3D", true, false):
+		if (mesh as MeshInstance3D).get_active_material(0) == source:
+			mesh.material_override = hit_material
 
 func on_spawn() -> Tween:
 	var target_scale := visual_root.scale

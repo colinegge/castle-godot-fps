@@ -1,9 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://bm74rqbv7is6r"]
+[gd_scene format=3 uid="uid://bm74rqbv7is6r"]
 
 [ext_resource type="Script" uid="uid://c0k3ll0gvuwr4" path="res://prototyping/pixeltests/pixel_art_manager.gd" id="1_2shdy"]
 [ext_resource type="Script" uid="uid://dnhhtjgmf2y14" path="res://utilities/debug_camera.gd" id="2_ixpkj"]
 [ext_resource type="Script" uid="uid://2k0k1wa4qjwp" path="res://prototyping/pixeltests/pixel_node.gd" id="3_rlmun"]
-[ext_resource type="Material" uid="uid://btmkx1bg38kit" path="res://enemies/skeleton/MonsterMaterial.tres" id="4_w67w3"]
+[ext_resource type="Material" uid="uid://btmkx1bg38kit" path="res://enemies/MonsterMaterial.tres" id="4_w67w3"]
 [ext_resource type="ArrayMesh" uid="uid://bdfum3bobsd5h" path="res://prototyping/pixeltests/skeleton.obj" id="5_7fbwk"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_g2ipx"]

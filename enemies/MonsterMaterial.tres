@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://btmkx1bg38kit"]
+
+[ext_resource type="Texture2D" uid="uid://blcjcacr7wagr" path="res://enemies/skeleton/Textures/DefaultPBR/Albedo.png" id="1_8t7ga"]
+
+[resource]
+albedo_texture = ExtResource("1_8t7ga")
+emission_enabled = true
+emission = Color(0.28974146, 0.28974146, 0.28974146, 1)
+emission_energy_multiplier = 5.0
+emission_operator = 1
+emission_texture = ExtResource("1_8t7ga")

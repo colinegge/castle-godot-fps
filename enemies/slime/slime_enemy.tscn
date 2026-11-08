@@ -79,6 +79,7 @@ body = NodePath("../Slime_Graphics/Armature/Skeleton3D/Slime")
 visual_root = NodePath("../Slime_Graphics")
 dead_particles = ExtResource("14_q82x7")
 spawn_particles = ExtResource("20_spawnfx")
+hit_color = Color(18.892157, 2.341346, 1.7779143, 1)
 
 [node name="Slime_Graphics" parent="." unique_id=1824724799 instance=ExtResource("14_m3pxm")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)

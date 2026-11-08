@@ -4,6 +4,7 @@ class_name Door
 @export var closed_door : Node3D
 @export var door_frame : Node3D
 @export var light : Light3D
+@export var sconces : Array[Sconce]
 @export var clearance : Area3D
 @export var open_offset := Vector3(0, 4.2, 0)
 @export var move_time := 0.4
@@ -16,6 +17,7 @@ var tween : Tween
 func _ready() -> void:
 	closed_position = closed_door.position
 	set_physics_process(false)
+	set_light(light.visible)
 
 func open(instant := false) -> void:
 	is_open = true
@@ -34,6 +36,8 @@ func close(instant := false) -> void:
 
 func set_light(on: bool) -> void:
 	light.visible = on
+	for sconce in sconces:
+		sconce.lit = on
 
 func remove_blocker() -> void:
 	closed_door.queue_free()
