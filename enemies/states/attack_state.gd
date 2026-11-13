@@ -21,6 +21,6 @@ func exit() -> void:
 	attack_timer.stop()
 
 func attack():
-	enemy.animation_player.play("Attack1")
+	enemy.animation_player.play("Attack")
 	attack_timer.start()
 	

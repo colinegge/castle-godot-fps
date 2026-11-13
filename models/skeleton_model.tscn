@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://chh4dlv32uxvo"]
+
+[ext_resource type="PackedScene" uid="uid://o0taufupeyvb" path="res://models/SkeletonModel.fbx" id="1_kyjil"]
+[ext_resource type="Material" uid="uid://b5f5m4vsleui" path="res://models/skeleton_test.tres" id="2_rbsym"]
+
+[node name="SkeletonModel" unique_id=2091724812 instance=ExtResource("1_kyjil")]
+
+[node name="ChestArmor" parent="." index="0" unique_id=1950980426]
+transform = Transform3D(125.952576, 0, 0, 0, -1.5014717e-05, 125.95257, 0, -125.95257, -1.5014717e-05, 0, 0, 0)
+surface_material_override/0 = ExtResource("2_rbsym")

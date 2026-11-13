@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dpvg2pbbgfq7n" path="res://enemies/enemy.gd" id="1_iwyku"]
 [ext_resource type="PackedScene" uid="uid://xk4aklkbhhqf" path="res://enemies/skeleton/skeleton_behavior.tscn" id="2_4mevm"]
-[ext_resource type="PackedScene" uid="uid://db46s13fnhxwu" path="res://enemies/skeleton/skeleton.tscn" id="2_l4igy"]
 [ext_resource type="PackedScene" uid="uid://cexcvy6a4pfom" path="res://components/health.tscn" id="3_iijlb"]
 [ext_resource type="PackedScene" uid="uid://chdx5lu454bxw" path="res://enemies/pathfinding.tscn" id="3_r7n21"]
 [ext_resource type="PackedScene" uid="uid://tcxaauvpfdyf" path="res://components/hitbox.tscn" id="4_nyjv5"]
+[ext_resource type="PackedScene" uid="uid://bggc2tpfs6g47" path="res://enemies/skeleton/skeleton_animated.tscn" id="12_bm0vx"]
 [ext_resource type="Script" uid="uid://ci4fsfsmgv0t4" path="res://enemies/damage_effects.gd" id="12_csyo5"]
 [ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://components/sound_effects.gd" id="12_ixmhm"]
 [ext_resource type="AudioStream" uid="uid://b5hb36t582m6b" path="res://sound/impact_wall.wav" id="13_gjn2d"]
@@ -37,7 +37,7 @@ health = NodePath("Health")
 damage_zone = NodePath("DamageZone")
 vfx = NodePath("VisualEffects")
 sfx = NodePath("SoundEffects")
-animation_player = NodePath("Body/AnimationPlayer")
+animation_player = NodePath("Skeleton_Animated/AnimationPlayer")
 move_speed = 8.0
 acceleration_ground = 10.0
 
@@ -67,18 +67,6 @@ shape = SubResource("BoxShape3D_5eij2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.774237, -0.109702)
 shape = SubResource("CapsuleShape3D_rsquf")
 
-[node name="Body" parent="." unique_id=1682907114 instance=ExtResource("2_l4igy")]
-transform = Transform3D(-1, 0, 8.9407e-08, 0, 1, 0, -8.9407e-08, 0, -1, 0, 0, 0)
-
-[node name="Skeleton3D" parent="Body/Armature" parent_id_path=PackedInt32Array(1682907114, 1053493062) index="0" unique_id=950594369]
-bones/4/scale = Vector3(0.700475, 0.700475, 0.700475)
-bones/12/rotation = Quaternion(7.4981e-09, 5.82534e-10, -0.759077, 0.651001)
-bones/30/rotation = Quaternion(0.0271388, -0.482812, -0.0707128, 0.872442)
-
-[node name="AnimationPlayer" parent="Body" index="1" unique_id=238868296]
-autoplay = &"Idle"
-speed_scale = 1.5
-
 [node name="SoundEffects" type="AudioStreamPlayer" parent="." unique_id=76938154]
 stream = SubResource("AudioStreamWAV_m7n51")
 max_polyphony = 16
@@ -88,13 +76,23 @@ death_sound = ExtResource("13_gjn2d")
 
 [node name="VisualEffects" type="Node" parent="." unique_id=1898792004 node_paths=PackedStringArray("body", "visual_root")]
 script = ExtResource("12_csyo5")
-body = NodePath("../Body/Armature/Skeleton3D/Skeleton")
-visual_root = NodePath("../Body")
+body = NodePath("../Skeleton_Animated/root/Skeleton3D/Skeleton_Rigged")
+visual_root = NodePath("../Skeleton_Animated")
 dead_particles = ExtResource("17_8ucow")
 spawn_particles = ExtResource("20_spawnfx")
 hit_color = Color(3.0058017, 1.8680631, 1.7087796, 1)
 hit_duration = 0.2
 
+[node name="Skeleton_Animated" parent="." unique_id=1755879719 instance=ExtResource("12_bm0vx")]
+transform = Transform3D(-1.25, 0, -1.8874475e-07, 0, 1.25, 0, 1.8874475e-07, 0, -1.25, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Skeleton_Animated/root" parent_id_path=PackedInt32Array(1755879719, 1401201628) index="0" unique_id=1713251847]
+bones/6/scale = Vector3(1.0000002, 1.0000001, 1.0000001)
+bones/7/scale = Vector3(0.99999994, 0.99999994, 0.99999994)
+
+[node name="AnimationPlayer" parent="Skeleton_Animated" index="1" unique_id=166474809]
+speed_scale = 1.6
+
 [connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]
 
-[editable path="Body"]
+[editable path="Skeleton_Animated"]

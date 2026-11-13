@@ -32,6 +32,7 @@ to_state = NodePath("../../Attack")
 
 [node name="Attack" type="Node" parent="." unique_id=80882977]
 script = ExtResource("5_ovl32")
+attack_frequency = 0.0
 
 [node name="OutsideAttackRange" type="Node" parent="Attack" unique_id=990515451 node_paths=PackedStringArray("to_state")]
 script = ExtResource("3_ogoet")

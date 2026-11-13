@@ -2,7 +2,7 @@ extends EnemyState
 class_name StaggerState
 
 @export var freeze := false
-@export var animation_names : PackedStringArray = ["Hit", "GotHit"]
+@export var animation_names : PackedStringArray = ["Hit"]
 @export var min_damage := 5.0
 @export var cooldown := 1.0
 @export var knockback := 3.0
