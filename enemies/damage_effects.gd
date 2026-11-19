@@ -10,7 +10,8 @@ class_name EnemyVisualEffects
 @export var hit_color := Color(2, 0.2, 0.2, 1)
 @export var hit_duration := 0.15
 
-var hit_material : BaseMaterial3D
+var hit_material : Material
+var emission_property : StringName
 var hit_tween : Tween
 var base_emission : Color
 
@@ -20,12 +21,13 @@ func on_hit():
 	if hit_tween:
 		hit_tween.kill()
 	hit_tween = create_tween()
-	hit_tween.tween_property(hit_material, "emission", base_emission, hit_duration).from(hit_color)
+	hit_tween.tween_property(hit_material, NodePath(emission_property), base_emission, hit_duration).from(hit_color)
 
 func _create_hit_material() -> void:
 	var source := body.get_active_material(0)
 	hit_material = source.duplicate()
-	base_emission = hit_material.emission
+	emission_property = &"shader_parameter/emission_color" if hit_material is ShaderMaterial else &"emission"
+	base_emission = hit_material.get(emission_property)
 	for mesh in visual_root.find_children("*", "MeshInstance3D", true, false):
 		if (mesh as MeshInstance3D).get_active_material(0) == source:
 			mesh.material_override = hit_material

@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Animation" path="res://enemies/skeleton/edited_animations/skeleton_attack.res" id="1_jvma1"]
+[ext_resource type="Animation" path="res://enemies/skeleton/edited_animations/skeleton_death.res" id="2_3g8d7"]
+[ext_resource type="Animation" path="res://enemies/skeleton/edited_animations/skeleton_hit.res" id="3_h5p34"]
+[ext_resource type="Animation" path="res://enemies/skeleton/edited_animations/skeleton_idle.res" id="4_6iav2"]
+[ext_resource type="Animation" path="res://enemies/skeleton/edited_animations/skeleton_jog.res" id="5_fa0p2"]
+
+[resource]
+_data = {
+&"Attack": ExtResource("1_jvma1"),
+&"Die": ExtResource("2_3g8d7"),
+&"Hit": ExtResource("3_h5p34"),
+&"Idle": ExtResource("4_6iav2"),
+&"Run": ExtResource("5_fa0p2")
+}

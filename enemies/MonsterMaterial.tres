@@ -1,11 +1,16 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://btmkx1bg38kit"]
 
-[ext_resource type="Texture2D" uid="uid://blcjcacr7wagr" path="res://enemies/skeleton/Textures/DefaultPBR/Albedo.png" id="1_8t7ga"]
+[ext_resource type="Texture2D" uid="uid://d30u2idn2scuq" path="res://shaders/punolite-plus-plus-1x.png" id="2_luibi"]
 
 [resource]
-albedo_texture = ExtResource("1_8t7ga")
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.7750634, 0.7750634, 0.7750634, 1)
+albedo_texture = ExtResource("2_luibi")
 emission_enabled = true
-emission = Color(0.28974146, 0.28974146, 0.28974146, 1)
-emission_energy_multiplier = 5.0
+emission = Color(0.7553861, 0.7553861, 0.7553859, 1)
 emission_operator = 1
-emission_texture = ExtResource("1_8t7ga")
+emission_texture = ExtResource("2_luibi")
+rim = 0.05
+rim_tint = 0.0
+stencil_flags = 2

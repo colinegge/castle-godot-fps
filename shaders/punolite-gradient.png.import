@@ -2,22 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdrp37jc2u7lo"
-path.s3tc="res://.godot/imported/Skeleton Color.png-2b09bb4752004c529f613b98a5fdb05b.s3tc.ctex"
-path.etc2="res://.godot/imported/Skeleton Color.png-2b09bb4752004c529f613b98a5fdb05b.etc2.ctex"
+uid="uid://rsmcpm827w6r"
+path="res://.godot/imported/punolite-gradient.png-238459aad3f0b6124a8c17cf95189f83.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://models/Skeleton Color.png"
-dest_files=["res://.godot/imported/Skeleton Color.png-2b09bb4752004c529f613b98a5fdb05b.s3tc.ctex", "res://.godot/imported/Skeleton Color.png-2b09bb4752004c529f613b98a5fdb05b.etc2.ctex"]
+source_file="res://shaders/punolite-gradient.png"
+dest_files=["res://.godot/imported/punolite-gradient.png-238459aad3f0b6124a8c17cf95189f83.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

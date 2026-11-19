@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dswf1xrux873k"
-path.s3tc="res://.godot/imported/Skeleton_Animated_0.png-e90855ffc926d2c3dc5ef62f3a648274.s3tc.ctex"
-path.etc2="res://.godot/imported/Skeleton_Animated_0.png-e90855ffc926d2c3dc5ef62f3a648274.etc2.ctex"
+uid="uid://dttibr3cy86bf"
+path.s3tc="res://.godot/imported/Skeleton_Animated_punolite-gradient.png-96dcb6a91aacd1acdb68f8a246dc3e1a.s3tc.ctex"
+path.etc2="res://.godot/imported/Skeleton_Animated_punolite-gradient.png-96dcb6a91aacd1acdb68f8a246dc3e1a.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "2a476d0173073b9932402363fad14091"
+"md5": "05600587b4de397c08aa6bf9130834f7"
 }
 
 [deps]
 
-source_file="res://models/Skeleton_Animated_0.png"
-dest_files=["res://.godot/imported/Skeleton_Animated_0.png-e90855ffc926d2c3dc5ef62f3a648274.s3tc.ctex", "res://.godot/imported/Skeleton_Animated_0.png-e90855ffc926d2c3dc5ef62f3a648274.etc2.ctex"]
+source_file="res://enemies/Skeleton_Animated_punolite-gradient.png"
+dest_files=["res://.godot/imported/Skeleton_Animated_punolite-gradient.png-96dcb6a91aacd1acdb68f8a246dc3e1a.s3tc.ctex", "res://.godot/imported/Skeleton_Animated_punolite-gradient.png-96dcb6a91aacd1acdb68f8a246dc3e1a.etc2.ctex"]
 
 [params]
 

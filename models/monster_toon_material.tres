@@ -1,21 +1,21 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://b83helku14d38"]
 
 [ext_resource type="Shader" uid="uid://btuqj4mrnngim" path="res://shaders/toon_creature.gdshader" id="1_v8a0i"]
-[ext_resource type="Texture2D" uid="uid://cdrp37jc2u7lo" path="res://models/Skeleton Color.png" id="2_ygnea"]
+[ext_resource type="Texture2D" uid="uid://d30u2idn2scuq" path="res://shaders/punolite-plus-plus-1x.png" id="2_v8a0i"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_v8a0i")
 shader_parameter/albedo_color = Color(1, 1, 1, 1)
-shader_parameter/albedo_texture = ExtResource("2_ygnea")
+shader_parameter/albedo_texture = ExtResource("2_v8a0i")
 shader_parameter/use_stepped = true
-shader_parameter/steps = 2.0
+shader_parameter/steps = 2.635
 shader_parameter/step_smoothness = 0.0
 shader_parameter/shadow_tint = Color(0, 0, 0, 1)
-shader_parameter/shadow_tint_amount = 0.5000000074506
+shader_parameter/shadow_tint_amount = 0.4
 shader_parameter/specular = 0.0
 shader_parameter/normal_strength = 0.0
-shader_parameter/use_rim = true
+shader_parameter/use_rim = false
 shader_parameter/rim_color = Color(1, 1, 1, 1)
 shader_parameter/rim_amount = 1.0
 shader_parameter/rim_smoothness = 0.0

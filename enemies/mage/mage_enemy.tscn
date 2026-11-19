@@ -13,18 +13,19 @@
 [ext_resource type="Script" uid="uid://ci4fsfsmgv0t4" path="res://enemies/damage_effects.gd" id="12_8etru"]
 [ext_resource type="PackedScene" uid="uid://j7qhx3cybae6" path="res://enemies/mage/mage_graphics.tscn" id="14_fllvp"]
 [ext_resource type="PackedScene" uid="uid://blfy5p65t4u2a" path="res://effects/Particles_EnemyDed.tscn" id="14_gykpn"]
+[ext_resource type="AnimationLibrary" path="res://enemies/mage/mage_animations.tres" id="15_n2lxx"]
 [ext_resource type="PackedScene" uid="uid://bxvl238unosv7" path="res://effects/spawn_effect.tscn" id="20_spawnfx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_snvff"]
 radius = 0.49388
-height = 1.55717
+height = 2.6736045
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5eij2"]
 size = Vector3(0.638954, 0.561546, 1.64783)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rsquf"]
 radius = 0.266389
-height = 1.56002
+height = 2.7199514
 
 [sub_resource type="AudioStreamWAV" id="AudioStreamWAV_m7n51"]
 data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQECAgICAgICAwMDAwICAwMDAwMDAwQEBAQEAwMEBAQEBAQEBAUFBQUFBQUFBQUFBgYGBgYGBgUGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYHBwcHBgcHBwcHBwcHBwgICAcICAgICAgIBwgICAgHBwgHBwcHBwcHBwgICAgHBwcHBwcGBwcGBwYHBwcHBwcHBwgHBwcICAgHBf/7+gIPEQ0JAwH89fX/CAsE/P7+8/kECREWFwn16+vx+AD5/v399wUNGBsD+PcBCBIXDQ378+/8DQ4QEAUG/gALGB4bCfoKCwEMGwb27foKHBUU/fHw/+//Bg4QCyEPCwz19AH9+vbs7PkOICkpJCEfFyEK/QHk4uf0AgsMAgoQDR8nIiAgHQ0NDvcFDhYiGxYZEQYK+evj8vD6Bgjr29rf6QME+wgfHhELFBcdGxT68vH/7NDN0ub28uwMB/f29fHr4Nf1AvwWEfjyBfv3BP3x8QD9+Anz2uHp5ene8QDh2uz89Onl3uju/wHk8gorGvDq9PEU/Pn09gICDAXs6R4pGhTi4e/hBytPOSP04wI+dE0bmoCJ5BsFoKOTgJqq3NjFq4qBzukLFK+A70ZseA298Sny/Tf5mdZMVD8fAx2rk7Qg+aqg1n9/X39ZeXF/JMhTwdr59gD/NlEf/xIHZmcgaGgUFFd/ugB8N3RFxAbbGH/1n4AEG82m4a73fm9/f392Vn9/czNDf0UXC39/f39/f39/f39/f39/f39/cWRrQCdOJBpiQlJd+ydIChxrUkt9Wf3/CvWIjvklsoGCpsXM3vcUCOTV3KCAiCIG+N+u7pWQ/ygGroCAgICAgIWwkpfj+cLs9c4LxoINDeWggKsAzoCPgAKCgMjflICAgICTgICAgICAgoCAhoCAgICAgICAgICAgIDHAAAA14CAgI+AgICAgNnOgICPgICto4CAgICAgICAgIXWHgyOgICvCiEatoCAiIuVpIDFKRIeEzxZHfgRU39YVH9/f0/nLUF/fzH2I39/fdye1VxWPi3iC1hxf10NSC1NRUl/b39/f39raWlxf39/V39/f3N+f39/fWNIbn9/f2lPe390QhxGZlUuFCY0B+nu3tcAJigmMBc8ZFZLKh5Xf39xTHl/SzAzK1REYHtgUSs1a2Blf2UKH2Nrf3xhMMIBV39/WfTIBQLd6vYeG//luOVqRtGbrfY3fn5YdXxjRGV1DbrmCvitn7YUEDBGLD8sYX9/f39/f39/f39/f39/dTkvITwvHhIqf2FU+9/wJT1gdX94Y39/f39/f39/f39/f39/f39xX15eWVpff39/dGB7Mf3j4tDIyKzEvL6u6/u4v93hBQMyTvjL+Qj9/d69jY+VoJeBgICAgICAgICRqaCVmYGAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgJ6hhYusuKGh2LrK3ubx6/Hp+Qr4AvXwCBwoGxkaHx0oLTk4TFdQUlVXXWBqb2Vyf39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/fG9+f396WTAnOlJRRTUwPkUyKywnLCw3Pzo6OTUvKT01IBH8+vbv5eDXx8LKzsbMzMHK0dfVz9bY1tnU1NDIxc7SzcfDxcjHxMLAv7/AwcG+vry8vcTIwsTExcLDxMO9vL/DvLq0tby6s7W2uLu3uLKtsLW7ubCusrKxq6anqKimqKiqq6+sq6elpKWio6ahpKmmop6cl5OLhomGiouCiYmFi4yLjo6PkZSIhoyDgICAgICAgICAgICAgICAgICAgYOEgICAgICAgIKEgICAgISQmZ6kqaSipKWhoqCipqWjpauzsKqooK/CycOrn62/wMC7rquvs7e9wsK/vsHP09fj29PY2tfc3dnd4+Dc1Nbp7+bn8fbv8O/u6+bq8e/n4uTu7+7w7vX28vDq8/bz8+zr7fH07ezn6vb//PX19/0B9+/4/Pv7/Pv59PX+BwD3+PwAA/74+Pnt6PH29Ovr6u/z7/H3+PP2+Pj7+fT3+vjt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9vb29vb29vb29fb29fb29vb29vb29vb29vb29vf39/f39/f49/f39/f4+Pj4+Pj5+fn5+fn6+vr6+vr6+/r7+/v7/Pv7+/z8/Pz8/Pz9/f39/f3+/v7+/v7//v/+/////////wAAAAAAAAAAAAEBAQEBAQICAgICAgICAgMCAwMDAwMDAwMDBAMDAwQEBAQEBAUEBAQFBQUFBQUFBQUFBQUFBgYFBgYGBgYGBgYGBwYGBgYHBgcHBgcHBwcHBwcHBwcHBwcIBwcHBwcHBwcIBwYHBwcHBwYHBwcHBwcHBwcHBwcHBwcHBwcGBgYGBgYGBgUFBQUFBQUFBQUEBAQEBAQEBAQEBAQDAwMDAwMCAgICAgICAQEBAQEBAQEBAAAAAAAAAAAA/wAAAAD////////////+/v7+/v7+/v7+/f39/f39/f39/f39/f39/f39/f39/fz9/f39/vv+/f39/v3+/f3+/v3+/f7+/vz9/v3+/v7+//7+/v///////wAA////AAAA////AAAAAAAAAAAAAAABAQICAgEBAQEBAQICAgEBAQIBAgEBAgICAgICAgICAgICAgIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBAMDAwMDBAQEBAQEBAQEBAQEBAUFBQQFBQQEBQUFBQUFBQUFBQUFBQUGBQUGBgYGBgYGBgYGBgYGBgYGBgYGBgYHBwYHBgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwYGBgYGBwYGBwYGBgYGBgYGBgYGBQUFBQUFBQUFBQUFBQUFBQQEBAQEBAQEBAMDAwMDAwMDAwMDAgICAgICAgICAgEBAQEBAQEBAQEBAQAAAAAAAAAAAAAA//8A//////////7+/v7+/v7+/v7+/v7+/v7+/v79/f39/f39/f39/f39/f39/f39/f39/f38/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/P38/Pz8/Pz9/fz8/Pz9/fz8/f39/Pz8/P39/f39/f39/f39/f39/f39/f39/f3+/f39/v7+/v7+/v7+/v7+/v7+/v7+/v///////////////wAAAAAAAAAAAAAAAQEBAQEBAQEBAQICAgICAgICAgICAgMDAwMDAwMDAwMDAwMDAwMDBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQFBAQEBAQFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQDAwMDAwMDAwMDAwMDAwMDAgICAgICAgICAgICAgECAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////////////////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8A/wAAAP8A//////////////////////////////////////////////////////////8A/wAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQECAgICAgICAgICAgICAgICAgICAgICAgIDAwICAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMEAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAgMDAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAgECAgICAgICAgICAgICAgICAgECAgICAgICAgICAgICAgICAgICAgICAgECAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDAgICAgICAwMDAwMD")
@@ -51,11 +52,9 @@ motor = NodePath("..")
 start_hp = 50.0
 
 [node name="Hitbox" parent="." unique_id=1525376302 instance=ExtResource("6_gjoym")]
-collision_layer = 256
-collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=359207882]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.779692, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3379092, 0)
 shape = SubResource("CapsuleShape3D_snvff")
 
 [node name="AttackZone" type="Area3D" parent="." unique_id=528324382]
@@ -67,13 +66,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.415682, -1.71493)
 shape = SubResource("BoxShape3D_5eij2")
 
 [node name="ProjectileLauncher" type="Node3D" parent="." unique_id=1296470389 node_paths=PackedStringArray("enemy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.138019, 1.06762, -2.49187)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3974723, 1.3797386, -1.2823904)
 script = ExtResource("8_v6c0t")
 projectile_scene = ExtResource("9_1urfc")
 enemy = NodePath("..")
 
 [node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=2114090922]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.774237, -0.109702)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3542027, -0.109702)
 shape = SubResource("CapsuleShape3D_rsquf")
 
 [node name="SoundEffects" type="AudioStreamPlayer" parent="." unique_id=1398489529]
@@ -85,48 +84,81 @@ death_sound = ExtResource("10_xtxv8")
 
 [node name="VisualEffects" type="Node" parent="." unique_id=546041990 node_paths=PackedStringArray("body", "visual_root")]
 script = ExtResource("12_8etru")
-body = NodePath("../mage_graphics/Armature/Skeleton3D/EvilMage")
+body = NodePath("../mage_graphics/root/Skeleton3D/Mage_Mesh")
 visual_root = NodePath("../mage_graphics")
 dead_particles = ExtResource("14_gykpn")
 spawn_particles = ExtResource("20_spawnfx")
 
 [node name="mage_graphics" parent="." unique_id=2057482700 instance=ExtResource("14_fllvp")]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+transform = Transform3D(-1.5, 0, -2.2649371e-07, 0, 1.5, 0, 2.2649371e-07, 0, -1.5, 0, 0, 0)
 
-[node name="Skeleton3D" parent="mage_graphics/Armature" parent_id_path=PackedInt32Array(2057482700, 354768904) index="0" unique_id=1015270356]
-bones/0/position = Vector3(4.38176e-15, 7.19902, -3.86722)
-bones/0/rotation = Quaternion(-0.485159, -0.418121, 0.581747, 0.501363)
-bones/1/rotation = Quaternion(-8.2004e-09, 1.35007e-10, -0.104242, 0.994552)
-bones/2/rotation = Quaternion(7.33086e-11, 8.79066e-10, -0.0872754, 0.996184)
-bones/3/rotation = Quaternion(-2.02469e-08, -2.59104e-08, -0.344484, 0.938792)
-bones/4/rotation = Quaternion(-0.639724, 0.768605, -2.67157e-08, -9.33301e-08)
-bones/5/rotation = Quaternion(2.89871e-10, -2.62054e-08, -0.105779, 0.99439)
-bones/7/position = Vector3(13.3456, 1.25774e-06, -3.75026e-06)
-bones/10/position = Vector3(13.3457, 8.47615e-06, -2.98804e-06)
-bones/11/position = Vector3(10.8727, -5.83325, -0.420391)
-bones/13/position = Vector3(14.2822, -5.7565e-06, -4.18942e-07)
-bones/15/rotation = Quaternion(0.011515, -0.0227396, 0.451619, 0.891847)
-bones/16/rotation = Quaternion(-0.00412808, -0.0251524, -0.161903, 0.986477)
-bones/17/rotation = Quaternion(0.183265, -0.701325, 0.210648, 0.655885)
-bones/22/position = Vector3(-2.90013, 35.327, 6.31719e-07)
-bones/23/rotation = Quaternion(-0.545533, 0.6689, 0.0796978, 0.498613)
-bones/24/rotation = Quaternion(-0.302357, 0.489115, -0.251852, 0.778407)
-bones/25/rotation = Quaternion(0.346259, -0.151186, -0.175654, 0.909062)
-bones/26/rotation = Quaternion(0.863615, -0.0269695, -0.477949, 0.158133)
-bones/27/rotation = Quaternion(-0.0632277, -0.649581, 0.118651, 0.748311)
-bones/29/rotation = Quaternion(0.740771, -0.090232, -0.605438, 0.276699)
-bones/30/rotation = Quaternion(0.067797, -0.550692, 0.0365813, 0.831146)
-bones/32/rotation = Quaternion(0.741509, -0.154366, -0.582632, 0.294745)
-bones/33/rotation = Quaternion(0.038538, -0.55397, 0.0645858, 0.829132)
-bones/35/rotation = Quaternion(0.878068, -0.0506912, -0.462157, 0.113305)
-bones/36/rotation = Quaternion(0.0117375, -0.0267241, -0.53023, 0.847352)
-bones/38/rotation = Quaternion(0.561384, -0.649624, 0.177654, 0.480911)
-bones/39/rotation = Quaternion(0.314677, -0.445982, -0.229145, 0.805959)
-bones/40/rotation = Quaternion(-0.318321, 0.114471, -0.205502, 0.918334)
-bones/55/position = Vector3(-5.03769, -44.1017, 2.94067e-07)
-bones/56/position = Vector3(6.07175, 34.4663, -1.28765e-07)
-bones/57/position = Vector3(-0.653584, -0.418317, -40.3016)
-bones/58/position = Vector3(-0.653582, -0.418319, 40.3016)
+[node name="Skeleton3D" parent="mage_graphics/root" parent_id_path=PackedInt32Array(2057482700, 601187856) index="0" unique_id=784533241]
+bones/1/position = Vector3(-0.054103617, 0.5226354, -0.0543762)
+bones/1/rotation = Quaternion(-0.06146102, 0.22625136, -0.030534413, 0.97164834)
+bones/2/rotation = Quaternion(0.5625529, 0.26418817, 0.7489691, -0.22974814)
+bones/3/rotation = Quaternion(-9.2205624e-08, 6.278811e-08, 0.5254451, 0.8508275)
+bones/4/rotation = Quaternion(0.23244143, 0.6693632, -0.5929252, 0.38257504)
+bones/5/rotation = Quaternion(-2.5880727e-05, 0.83167136, 0.5552682, -1.4512637e-05)
+bones/6/rotation = Quaternion(-5.497651e-09, 0.10446746, 4.1554067e-09, 0.99452835)
+bones/6/scale = Vector3(1, 1, 1)
+bones/7/rotation = Quaternion(-4.814566e-08, -0.20994091, 7.2206255e-08, 0.97771406)
+bones/7/scale = Vector3(0.99999994, 1, 1)
+bones/8/rotation = Quaternion(0.6807112, -0.50332475, -0.47049847, 0.24885294)
+bones/9/rotation = Quaternion(1.763185e-08, 1.2404557e-07, -0.6640331, 0.7477033)
+bones/10/rotation = Quaternion(0.05256497, -0.3041856, 0.12183467, 0.94332623)
+bones/11/rotation = Quaternion(4.7325164e-05, 0.8314004, 0.5556739, 2.8661456e-05)
+bones/12/rotation = Quaternion(3.4138548e-08, 0.24714965, -3.6059694e-10, 0.9689774)
+bones/12/scale = Vector3(0.9999998, 0.99999994, 0.9999999)
+bones/13/rotation = Quaternion(-2.1764812e-08, 0.037878927, -2.5190186e-08, 0.9992823)
+bones/13/scale = Vector3(1, 0.99999994, 0.99999994)
+bones/14/rotation = Quaternion(0.2549542, 0.19655693, 0.11283527, 0.94001704)
+bones/16/rotation = Quaternion(-0.023583114, -0.04609464, 0.13005356, 0.9901542)
+bones/17/rotation = Quaternion(-0.10182892, -0.0872559, -0.5656174, 0.8136918)
+bones/18/rotation = Quaternion(-0.0019087505, 0.056386802, -0.080044985, 0.9951933)
+bones/19/rotation = Quaternion(3.4761615e-07, -0.02788306, 9.292515e-08, 0.99961126)
+bones/20/rotation = Quaternion(-0.090360165, 0.022056289, 0.005718836, 0.9956485)
+bones/21/rotation = Quaternion(-0.09008742, -0.058758955, 0.009046737, 0.99415785)
+bones/22/rotation = Quaternion(-0.26421237, 0.09575455, 0.011536198, 0.9596301)
+bones/23/rotation = Quaternion(-0.25841522, -0.005217075, -0.04684427, 0.96488345)
+bones/24/rotation = Quaternion(-0.2589482, -0.011315763, -0.043799907, 0.9648313)
+bones/25/rotation = Quaternion(-0.096284784, 0.006509404, 0.025513288, 0.99500555)
+bones/26/rotation = Quaternion(-0.096824385, 0.009203378, -0.0012340315, 0.99525815)
+bones/27/rotation = Quaternion(-0.094643414, 0.21525103, -0.020446742, 0.9717467)
+bones/28/rotation = Quaternion(-0.19959489, 0.050143246, 0.012415851, 0.9785159)
+bones/29/rotation = Quaternion(-0.19877729, -0.010941426, -0.013725251, 0.97988755)
+bones/30/rotation = Quaternion(-0.19906226, -0.008740404, -0.008715965, 0.9799091)
+bones/31/rotation = Quaternion(-0.08284074, 0.5302037, -0.3094169, 0.7850368)
+bones/32/rotation = Quaternion(0.00012083491, 0.06211096, -7.865392e-05, 0.9980692)
+bones/33/rotation = Quaternion(-0.0001353897, -0.026666937, 0.0005745461, 0.9996442)
+bones/34/rotation = Quaternion(-1.0073095e-07, 0.027716568, -5.192902e-09, 0.99961585)
+bones/35/rotation = Quaternion(3.2426198e-07, -0.08725801, -6.0119845e-08, 0.9961858)
+bones/35/scale = Vector3(0.99999994, 1, 1)
+bones/36/rotation = Quaternion(0.010720573, -0.17285573, 0.016345505, 0.9847532)
+bones/37/rotation = Quaternion(-0.050400462, -0.05124928, -0.047911488, 0.99626195)
+bones/39/rotation = Quaternion(0.07604109, 0.061497863, 0.1468043, 0.9843192)
+bones/40/rotation = Quaternion(0.07950633, 0.81027246, 0.07895225, 0.5752426)
+bones/41/rotation = Quaternion(0.08870193, 0.05837153, -0.31258765, 0.9439352)
+bones/42/rotation = Quaternion(-0.6285579, 0.021663008, -0.036159996, 0.77661973)
+bones/43/rotation = Quaternion(-0.62209684, -0.01731775, -0.039370432, 0.7817581)
+bones/44/rotation = Quaternion(-0.62022215, 0.046136074, -0.062285554, 0.7805874)
+bones/45/rotation = Quaternion(-0.658205, -0.058665812, 0.100977816, 0.7437258)
+bones/46/rotation = Quaternion(-0.6101187, 0.024110083, 0.12770899, 0.78157806)
+bones/47/rotation = Quaternion(-0.61476505, 0.0089195585, 0.10305215, 0.7818981)
+bones/48/rotation = Quaternion(-0.628905, 0.008005001, -0.03141008, 0.7768062)
+bones/49/rotation = Quaternion(-0.6233415, -0.008059179, -0.00057055673, 0.781908)
+bones/50/rotation = Quaternion(-0.6079118, -0.16850625, 0.1378368, 0.7635771)
+bones/51/rotation = Quaternion(-0.62964624, -0.031370495, 0.0020508126, 0.7762457)
+bones/52/rotation = Quaternion(-0.6218626, 0.00872577, 0.042909473, 0.78190136)
+bones/53/rotation = Quaternion(-0.62263423, 0.0074700518, 0.029702075, 0.7819135)
+bones/54/rotation = Quaternion(-0.16986106, -0.55829304, 0.26241824, 0.7685003)
+bones/55/rotation = Quaternion(-0.2120158, -0.08440787, -0.056652177, 0.9719646)
+bones/56/rotation = Quaternion(-0.6733962, 0.019736445, -0.13798608, 0.72602195)
+bones/57/rotation = Quaternion(2.8331468e-09, 0.060278956, 3.0187515e-08, 0.99818164)
+bones/58/rotation = Quaternion(1.706737e-07, 0.1840768, 1.1222633e-08, 0.98291194)
+bones/58/scale = Vector3(1, 1, 1)
+
+[node name="AnimationPlayer" parent="mage_graphics" index="1" unique_id=1541367974]
+libraries/ = ExtResource("15_n2lxx")
 
 [connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]
 [connection signal="animation_event_attack" from="mage_graphics/AnimationEvents" to="ProjectileLauncher" method="launch_projectile_at_target"]

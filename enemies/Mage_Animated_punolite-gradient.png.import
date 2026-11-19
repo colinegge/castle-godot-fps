@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwitln7xfhsup"
-path.s3tc="res://.godot/imported/Skeleton_Animated_castle_weapons.png-729831d82928b5b0271c05125abfdf74.s3tc.ctex"
-path.etc2="res://.godot/imported/Skeleton_Animated_castle_weapons.png-729831d82928b5b0271c05125abfdf74.etc2.ctex"
+uid="uid://ctgyi40vvju1w"
+path.s3tc="res://.godot/imported/Mage_Animated_punolite-gradient.png-e6572092fc3106b02da922303d8fba30.s3tc.ctex"
+path.etc2="res://.godot/imported/Mage_Animated_punolite-gradient.png-e6572092fc3106b02da922303d8fba30.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "2a476d0173073b9932402363fad14091"
+"md5": "05600587b4de397c08aa6bf9130834f7"
 }
 
 [deps]
 
-source_file="res://models/Skeleton_Animated_castle_weapons.png"
-dest_files=["res://.godot/imported/Skeleton_Animated_castle_weapons.png-729831d82928b5b0271c05125abfdf74.s3tc.ctex", "res://.godot/imported/Skeleton_Animated_castle_weapons.png-729831d82928b5b0271c05125abfdf74.etc2.ctex"]
+source_file="res://enemies/Mage_Animated_punolite-gradient.png"
+dest_files=["res://.godot/imported/Mage_Animated_punolite-gradient.png-e6572092fc3106b02da922303d8fba30.s3tc.ctex", "res://.godot/imported/Mage_Animated_punolite-gradient.png-e6572092fc3106b02da922303d8fba30.etc2.ctex"]
 
 [params]
 

@@ -5,9 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://b1gd53id5kuaj" path="res://dungeon/tiles/floor.tscn" id="3_e1k0e"]
 [ext_resource type="PackedScene" uid="uid://c56odn030mb2y" path="res://dungeon/tiles/wall.tscn" id="4_sdunb"]
 [ext_resource type="PackedScene" uid="uid://be8qi2vept6lf" path="res://dungeon/tiles/door_frame_big.tscn" id="5_iauna"]
+[ext_resource type="PackedScene" uid="uid://cx1qxpnfhd27u" path="res://models/monsters.tscn" id="5_o2u30"]
 [ext_resource type="PackedScene" uid="uid://ba0ds38ls8ptk" path="res://dungeon/sconce.tscn" id="6_mk8sl"]
-[ext_resource type="PackedScene" uid="uid://chh4dlv32uxvo" path="res://models/skeleton_model.tscn" id="7_o2u30"]
-[ext_resource type="PackedScene" uid="uid://db46s13fnhxwu" path="res://enemies/skeleton/skeleton.tscn" id="8_ncl2e"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gufob"]
 size = Vector3(14.5, 10.563721, 14.780762)
@@ -141,8 +140,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3741813, 2.484414, -14.3970
 [node name="Sconce2" parent="." unique_id=1858458649 instance=ExtResource("6_mk8sl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.726799, 2.484414, -14.397054)
 
-[node name="SkeletonModel" parent="." unique_id=2091724812 instance=ExtResource("7_o2u30")]
-transform = Transform3D(0.80876, 0, -0.58813894, 0, 1, 0, 0.58813894, 0, 0.80876, 8.7077675, 0, -11.884396)
-
-[node name="skeleton" parent="." unique_id=1447240158 instance=ExtResource("8_ncl2e")]
-transform = Transform3D(0.95364827, 0, 0.30092356, 0, 1, 0, -0.30092356, 0, 0.95364827, 4.336645, 2.475564e-05, -11.259233)
+[node name="Monsters" parent="." unique_id=1249886887 instance=ExtResource("5_o2u30")]
+transform = Transform3D(-1.3007646, 0, -0.61843985, 0, 1.440297, 0, 0.61843985, 0, -1.3007646, 8.061034, 0.0042101145, -3.3753138)
