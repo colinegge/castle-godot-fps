@@ -89,6 +89,7 @@ transform = Transform3D(1, 0, 0, 0, 0.2607746, 0, 0, 0, 1, 0, -0.08052635, 0)
 
 [node name="OmniLight3D" parent="Sconce/FireEffect" parent_id_path=PackedInt32Array(1354152953, 507185821) index="1" unique_id=1556073560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.984895e-08, 0.1500001, -0.2851019)
+visible = false
 light_energy = 6.0
 omni_range = 17.188
 

@@ -104,4 +104,3 @@ omni_range = 10.159486
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=267919577]
 libraries/ = SubResource("AnimationLibrary_fire")
-autoplay = &"flicker"
