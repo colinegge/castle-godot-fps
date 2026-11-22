@@ -1,10 +1,13 @@
-[gd_resource type="AnimationLibrary" format=3]
+[gd_resource type="AnimationLibrary" format=3 uid="uid://dnvvk4bxlplo0"]
 
-[ext_resource type="Animation" path="res://enemies/mage/edited_animations/mage_attack.res" id="1_gt4ou"]
-[ext_resource type="Animation" path="res://enemies/mage/edited_animations/mage_death.res" id="2_1i0ql"]
-[ext_resource type="Animation" path="res://enemies/mage/edited_animations/mage_hit.res" id="3_ggxq5"]
-[ext_resource type="Animation" path="res://enemies/mage/edited_animations/mage_idle.res" id="4_nlq5e"]
-[ext_resource type="Animation" path="res://enemies/mage/edited_animations/mage_jog.res" id="5_r1bfl"]
+[ext_resource type="Animation" uid="uid://d2knyce3gm2np" path="res://enemies/mage/edited_animations/mage_attack.res" id="1_gt4ou"]
+[ext_resource type="Animation" uid="uid://gp763orp7uai" path="res://enemies/mage/edited_animations/mage_death.res" id="2_1i0ql"]
+[ext_resource type="Animation" uid="uid://bml0ucfy5ss7a" path="res://enemies/mage/edited_animations/mage_hit.res" id="3_ggxq5"]
+[ext_resource type="Animation" uid="uid://cb2itf18t5obb" path="res://enemies/mage/edited_animations/mage_idle.res" id="4_nlq5e"]
+[ext_resource type="Animation" uid="uid://0840dgdkcy5m" path="res://enemies/mage/edited_animations/mage_float_forward.res" id="5_fwd"]
+[ext_resource type="Animation" uid="uid://dhdt13nyp3wgl" path="res://enemies/mage/edited_animations/mage_float_back.res" id="6_back"]
+[ext_resource type="Animation" uid="uid://cbo0rbfcgue0" path="res://enemies/mage/edited_animations/mage_float_left.res" id="7_left"]
+[ext_resource type="Animation" uid="uid://bq4xwm6ljuny5" path="res://enemies/mage/edited_animations/mage_float_right.res" id="8_right"]
 
 [resource]
 _data = {
@@ -12,7 +15,8 @@ _data = {
 &"Die": ExtResource("2_1i0ql"),
 &"Hit": ExtResource("3_ggxq5"),
 &"Idle": ExtResource("4_nlq5e"),
-&"Walk": ExtResource("5_r1bfl"),
-&"WalkLeft": ExtResource("5_r1bfl"),
-&"WalkRight": ExtResource("5_r1bfl")
+&"Walk": ExtResource("5_fwd"),
+&"WalkBack": ExtResource("6_back"),
+&"WalkLeft": ExtResource("7_left"),
+&"WalkRight": ExtResource("8_right")
 }
