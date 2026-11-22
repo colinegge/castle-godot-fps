@@ -226,10 +226,16 @@ spot_range = 6.0
 spot_angle = 80.0
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="." unique_id=832229163]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.5, 10.5, -10)
-light_energy = 6.0
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.5, 10.5, -14.059268)
+light_energy = 10.45
 spot_range = 12.0
-spot_angle = 75.0
+spot_angle = 68.95
+
+[node name="SpotLight3D5" type="SpotLight3D" parent="." unique_id=403683272]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.5, 10.5, -6.058069)
+light_energy = 10.45
+spot_range = 12.0
+spot_angle = 68.95
 
 [node name="SpotLight3D4" type="SpotLight3D" parent="." unique_id=1467579634]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.5, 4.434168, -10)

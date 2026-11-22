@@ -264,32 +264,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -21)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=589820063]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.245856, 9.51316, -6.2416344)
-light_energy = 4.0
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.245856, 10.078574, -6.2416344)
+light_energy = 13.149
 shadow_enabled = true
 spot_range = 19.5
-spot_angle = 66.0
+spot_angle = 56.17
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=156372307]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18.75, 9.5, -6.25)
-light_energy = 4.0
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18.75, 10.065414, -6.25)
+light_energy = 13.149
 shadow_enabled = true
 spot_range = 19.5
-spot_angle = 66.0
+spot_angle = 56.17
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="." unique_id=1529454117]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.245856, 9.51316, -18.741634)
-light_energy = 4.0
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.245856, 10.078574, -18.741634)
+light_energy = 13.149
 shadow_enabled = true
 spot_range = 19.5
-spot_angle = 66.0
+spot_angle = 56.17
 
 [node name="SpotLight3D4" type="SpotLight3D" parent="." unique_id=1562798004]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18.75, 9.5, -18.75)
-light_energy = 4.0
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18.75, 10.065414, -18.75)
+light_energy = 13.149
 shadow_enabled = true
 spot_range = 19.5
-spot_angle = 66.0
+spot_angle = 56.17
 
 [node name="Boundary" type="Area3D" parent="." unique_id=1496252420]
 collision_layer = 8
