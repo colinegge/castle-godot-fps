@@ -1,27 +1,13 @@
 [gd_scene format=3 uid="uid://hlfhm0ynh2xj"]
 
-[ext_resource type="PackedScene" uid="uid://cwltl8qol8b2p" path="res://enemies/slime/slime.glb" id="1_afnot"]
-[ext_resource type="Script" uid="uid://b4ov84b3hmckb" path="res://enemies/animation_events.gd" id="2_uugq0"]
-[ext_resource type="Material" uid="uid://btmkx1bg38kit" path="res://enemies/MonsterMaterial.tres" id="3_7osbp"]
+[ext_resource type="PackedScene" uid="uid://contdu5lan1eg" path="res://enemies/Slime_Animated.glb" id="1_glb"]
+[ext_resource type="Script" uid="uid://b4ov84b3hmckb" path="res://enemies/animation_events.gd" id="2_events"]
+[ext_resource type="AnimationLibrary" path="res://enemies/slime/slime_animations.tres" id="3_lib"]
 
-[node name="Slime_Graphics" instance=ExtResource("1_afnot")]
-script = ExtResource("2_uugq0")
+[node name="Slime_Graphics" instance=ExtResource("1_glb")]
 
-[node name="Skeleton3D" parent="Armature" index="0"]
-bones/0/position = Vector3(-5.85563e-07, 6.31712, 34.3483)
-bones/1/position = Vector3(22.5786, -1.9608, -1.02628e-06)
-bones/1/rotation = Quaternion(9.04637e-09, 3.15618e-09, 0.165303, 0.986243)
-bones/2/position = Vector3(25.243, -7.03816, -1.06404e-06)
-bones/2/rotation = Quaternion(3.79681e-09, 8.98041e-09, 0.0697981, 0.997561)
-bones/3/position = Vector3(28.908, -1.92096, -6.17766e-07)
-bones/3/rotation = Quaternion(0.256261, 0.659037, -0.256261, 0.659037)
-bones/4/position = Vector3(-3.34338, -11.7299, -3.11037e-07)
-bones/4/rotation = Quaternion(-0.412605, 0.91091, -5.56995e-08, -1.00223e-07)
-bones/5/position = Vector3(12.633, 1.07596e-06, 1.64349e-06)
-bones/5/rotation = Quaternion(0.580128, -0.404291, 0.580128, 0.404291)
-bones/6/position = Vector3(12.633, 1.07596e-06, 1.64349e-06)
-bones/7/position = Vector3(12.633, 1.07596e-06, 1.64349e-06)
-bones/7/rotation = Quaternion(0.286718, -0.646369, 0.286718, 0.646369)
+[node name="AnimationPlayer" parent="." index="1"]
+libraries/ = ExtResource("3_lib")
 
-[node name="Slime" parent="Armature/Skeleton3D" index="0"]
-surface_material_override/0 = ExtResource("3_7osbp")
+[node name="AnimationEvents" type="Node" parent="." index="2"]
+script = ExtResource("2_events")

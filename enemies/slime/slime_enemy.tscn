@@ -84,25 +84,7 @@ hit_color = Color(18.892157, 2.341346, 1.7779143, 1)
 [node name="Slime_Graphics" parent="." unique_id=1824724799 instance=ExtResource("14_m3pxm")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Slime_Graphics/Armature" parent_id_path=PackedInt32Array(1824724799, 616439980) index="0" unique_id=2087050717]
-bones/0/position = Vector3(-1.8946247e-15, 6.3171206, -0.8183931)
-bones/0/rotation = Quaternion(-0.39340413, -0.58756554, 0.39340413, 0.5875654)
-bones/1/position = Vector3(21.914917, -0.3498698, -9.931028e-07)
-bones/1/rotation = Quaternion(9.220777e-09, 2.603003e-09, 0.22467732, 0.97443324)
-bones/2/position = Vector3(25.691183, 0.13200098, -1.0269817e-06)
-bones/2/rotation = Quaternion(4.534975e-09, 8.6311935e-09, 0.15302908, 0.9882217)
-bones/3/position = Vector3(28.637188, 0.43496034, -5.7107644e-07)
-bones/3/rotation = Quaternion(0.12996009, 0.6950615, -0.12996009, 0.6950613)
-bones/4/position = Vector3(-5.909795, -13.575355, 1.2351892e-07)
-bones/4/rotation = Quaternion(-0.48372567, 0.87521964, -4.7554416e-08, -1.04334305e-07)
-bones/5/position = Vector3(12.632964, 1.0759629e-06, 1.6434873e-06)
-bones/5/rotation = Quaternion(0.44996262, -0.54546636, 0.44996274, 0.54546636)
-bones/6/position = Vector3(12.632964, 1.0759629e-06, 1.6434873e-06)
-bones/6/rotation = Quaternion(0.44996262, -0.54546636, 0.44996274, 0.54546636)
-bones/7/position = Vector3(12.632964, 1.0759629e-06, 1.6434873e-06)
-bones/7/rotation = Quaternion(0.44996262, -0.54546636, 0.44996274, 0.54546636)
-
 [connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]
-[connection signal="animation_event_attack" from="Slime_Graphics" to="." method="_on_animation_attackmethod"]
+[connection signal="animation_event_attack" from="Slime_Graphics/AnimationEvents" to="." method="_on_animation_attackmethod"]
 
 [editable path="Slime_Graphics"]
