@@ -117,19 +117,15 @@ transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5, 0, 
 
 [node name="Door" parent="." unique_id=1531536145 instance=ExtResource("5_m3j6g")]
 transform = Transform3D(-2.18557e-07, 0, -1, 0, 1, 0, 1, 0, -2.18557e-07, -1.04308e-06, 0, -7.5)
-visible = false
 
 [node name="Door2" parent="." unique_id=744730958 instance=ExtResource("5_m3j6g")]
 transform = Transform3D(-1, 0, 2.62269e-07, 0, 1, 0, -2.62269e-07, 0, -1, 7.5, 0, -15)
-visible = false
 
 [node name="Door3" parent="." unique_id=697172440 instance=ExtResource("5_m3j6g")]
 transform = Transform3D(3.0598e-07, 0, 1, 0, 1, 0, -1, 0, 3.0598e-07, 15, 0, -7.5)
-visible = false
 
 [node name="Door4" parent="." unique_id=1334440045 instance=ExtResource("5_m3j6g")]
 transform = Transform3D(1, 0, -3.49692e-07, 0, 1, 0, 3.49692e-07, 0, 1, 7.5, 0, 0)
-visible = false
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=906217346]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 7.5, 9.5, -7.5)

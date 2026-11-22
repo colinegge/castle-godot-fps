@@ -16,6 +16,7 @@ signal generation_complete
 @export var generation_seed := 0
 @export var main_room_count := 10
 @export var attempts_limit := 10
+@export var backtrack_limit := 30
 @export_range(0.0, 1.0) var spawn_chance_min := 0.3
 @export_range(0.0, 1.0) var spawn_chance_max := 1.0
 
@@ -110,10 +111,16 @@ func _on_game_state_changed(state: GameManager.game_state) -> void:
 
 func add_main_rooms() -> void:
 	var attempts := 0
-	while rooms.size() - 1 < main_room_count and attempts < attempts_limit:
-		var current_room := pick_source_room(attempts)
-		if current_room == null:
-			break
+	var backtracks := 0
+	while rooms.size() - 1 < main_room_count:
+		var current_room := rooms.back() as Room
+		if attempts >= attempts_limit or current_room.doors.is_empty():
+			if rooms.size() == 1 or backtracks >= backtrack_limit:
+				break
+			remove_last_room()
+			backtracks += 1
+			attempts = 0
+			continue
 
 		var new_room := add_room(pick(room_scenes))
 		var out_door := current_room.select_random_unconnected_door(rng)
@@ -148,14 +155,11 @@ func add_main_rooms() -> void:
 	if rooms.size() - 1 < main_room_count:
 		push_warning("Dungeon generated %d of %d rooms" % [rooms.size() - 1, main_room_count])
 
-# grow from the newest room, if that keeps failing branch from any room with a free door
-func pick_source_room(attempts: int) -> Room:
-	var open_rooms := rooms.filter(func(r: Room): return not r.doors.is_empty())
-	if open_rooms.is_empty():
-		return null
-	if attempts < 3:
-		return open_rooms.back()
-	return pick(open_rooms)
+func remove_last_room() -> void:
+	var room := rooms.pop_back() as Room
+	print_verbose("Backtracking from room %d" % rooms.size())
+	(rooms.back() as Room).disconnect_exit(room.entry_door)
+	room.queue_free()
 
 # unified navmesh for whole dungeon
 func bake_navigation() -> void:

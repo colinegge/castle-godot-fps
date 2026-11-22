@@ -43,6 +43,11 @@ func connect_exit(door: Door) -> void:
 	exit_doors.append(door)
 	door.open(true)
 
+func disconnect_exit(door: Door) -> void:
+	exit_doors.erase(door)
+	doors.append(door)
+	door.close(true)
+
 func connect_entry(own_door: Door, shared_door: Door) -> void:
 	doors.erase(own_door)
 	own_door.remove_blocker()
