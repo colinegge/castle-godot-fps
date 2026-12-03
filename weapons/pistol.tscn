@@ -21,7 +21,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.166667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [10.0, 0.0]
+"values": [5.0, 0.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -97,11 +97,12 @@ libraries/ = SubResource("AnimationLibrary_b3glj")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=289292457]
 transform = Transform3D(0.9999997, 6.4424057e-09, 1.1874363e-08, 1.79989e-09, 1.0000002, -2.7939677e-09, -1.3969839e-09, 0, 0.99999994, -0.0022486434, 0.039210938, -0.9800645)
+light_color = Color(1, 0.78, 0.55, 1)
 light_energy = 0.0
 light_indirect_energy = 0.0
 shadow_enabled = true
 shadow_blur = 0.0
-omni_range = 10.0
+omni_range = 6.0
 
 [node name="Pistol2" parent="." unique_id=1917133359 instance=ExtResource("8_qvlev")]
 transform = Transform3D(-1.463645, -0.010146, -1.9e-05, -0.010146, 1.463634, 0.005557, -1.9e-05, 0.005557, -1.46367, -0.001734, -0.002474, -0.38552)

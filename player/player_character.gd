@@ -15,10 +15,13 @@ signal player_died
 @onready var weapon_viewport : SubViewport = $Head/Camera/SubViewportContainer/WeaponViewport
 @onready var palette_overlay : ColorRect = $Head/Camera/CanvasLayer/ColorRect
 
+@export var ascend_acceleration := 4.0
+
 var yaw := 0.0
 var pitch := 0.0
 var move_input := Vector2.ZERO
 var camera_offset : Vector3
+var ascending := false
 
 func _ready() -> void:
 	camera_offset = head.position + camera.position
@@ -37,6 +40,7 @@ func _ready() -> void:
 	apply_settings()
 
 	Game.player_spawned.emit(self)
+	Game.state_changed.connect(_on_game_state_changed)
 
 	player_input.input_direction.connect(update_direction)
 	player_input.input_look.connect(update_camera)
@@ -66,6 +70,10 @@ func _process(_delta: float) -> void:
 	update_camera_transform()
 
 func _physics_process(delta: float) -> void:
+	if ascending:
+		velocity = Vector3(0.0, velocity.y + ascend_acceleration * delta, 0.0)
+		global_position += velocity * delta
+		return
 	set_direction((Basis(Vector3.UP, yaw) * Vector3(move_input.x, 0, move_input.y)).normalized())
 	super(delta)
 
@@ -76,6 +84,16 @@ func die() -> void:
 	Game.player_died.emit()
 	sound.on_die()
 	player_died.emit()
+	release_control()
+
+func ascend() -> void:
+	release_control()
+	ascending = true
+	velocity = Vector3.ZERO
+	collision_layer = 0
+	collision_mask = 0
+
+func release_control() -> void:
 	move_input = Vector2.ZERO
 	clear_jump_buffer()
 
@@ -86,3 +104,7 @@ func die() -> void:
 	player_input.input_switch_to_weapon.disconnect(weapon_manager.switch_to_weapon)
 	player_input.input_cycle_weapon.disconnect(weapon_manager.cycle_weapon)
 	weapon_manager.unequip()
+
+func _on_game_state_changed(state: GameManager.game_state) -> void:
+	if state == GameManager.game_state.VICTORY and not ascending:
+		ascend()

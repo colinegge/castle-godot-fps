@@ -36,6 +36,15 @@ func _ready():
 	health.damaged.connect(hit)
 	health.health_depleted.connect(die)
 
+func face_player() -> void:
+	if aggro_target == null:
+		return
+	var target := aggro_target.global_position
+	target.y = global_position.y
+	if global_position.distance_squared_to(target) > 0.0001:
+		look_at(target, Vector3.UP)
+	reset_physics_interpolation()
+
 func hit(info: DamageInfo):
 	vfx.on_hit()
 	if(alive):

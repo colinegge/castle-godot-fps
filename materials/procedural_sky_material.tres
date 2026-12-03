@@ -3,6 +3,6 @@
 [resource]
 sky_top_color = Color(0, 0, 0, 1)
 sky_horizon_color = Color(0, 0, 0, 1)
-ground_bottom_color = Color(0.29208705, 0.33807203, 0.3589147, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
 ground_horizon_color = Color(0, 0, 0, 1)
 ground_curve = 0.8444844

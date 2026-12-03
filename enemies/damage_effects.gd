@@ -8,7 +8,7 @@ class_name EnemyVisualEffects
 @export var spawn_time := 0.5
 
 @export var hit_color := Color(2, 0.2, 0.2, 1)
-@export var hit_duration := 0.15
+@export var hit_duration := 0.1
 
 var hit_material : Material
 var emission_property : StringName

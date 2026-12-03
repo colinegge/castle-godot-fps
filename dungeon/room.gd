@@ -3,6 +3,10 @@ class_name Room
 
 signal cleared
 
+@export var encounter_trigger : Area3D
+## run the boss fight in place of dungeon's spawns
+@export var boss_fight : BossFight
+
 var boundary : Area3D
 var doors : Array[Door]
 var connected_doors : Array[Door]
@@ -17,7 +21,9 @@ var hasSpawned := false
 
 func initialize() -> void:
 	boundary = $Boundary as Area3D
-	boundary.body_entered.connect(on_boundary_entered)
+	if encounter_trigger == null:
+		encounter_trigger = boundary
+	encounter_trigger.body_entered.connect(on_boundary_entered)
 	for child in get_children():
 		if(child is Door):
 			doors.append(child as Door)
@@ -66,6 +72,11 @@ func on_boundary_entered(body:PhysicsBody3D):
 		return
 	if body is PlayerCharacter:
 		hasSpawned = true
+		if boss_fight:
+			boss_fight.start(self)
+			lock()
+			Game.encounter_started.emit()
+			return
 		if encounter.is_empty():
 			clear()
 			return
@@ -115,7 +126,7 @@ func clear() -> void:
 		open_exits()
 
 func open_exits() -> void:
-	if not encounter.is_empty():
+	if not encounter.is_empty() or boss_fight:
 		Game.exits_opened.emit()
 	if exit_doors.is_empty():
 		if entry_door:

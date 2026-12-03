@@ -50,7 +50,6 @@ func _on_player_died() -> void:
 func _on_dungeon_cleared() -> void:
 	if current_state != game_state.PLAY:
 		return
-	Engine.time_scale = 0.1
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	set_state(game_state.VICTORY)
 

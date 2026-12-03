@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="RoomSequence" format=3 uid="uid://d2u5tnj1d3yck"]
+
+[ext_resource type="Script" uid="uid://do0alcf6uijel" path="res://dungeon/room_sequence.gd" id="1_sequence"]
+[ext_resource type="Script" uid="uid://c4vx0vu1gkm5r" path="res://dungeon/room_override.gd" id="2_override"]
+[ext_resource type="PackedScene" uid="uid://bie2wqhba1pdf" path="res://enemies/skeleton/skeleton_enemy.tscn" id="3_skeleton"]
+[ext_resource type="PackedScene" uid="uid://cw0wpx27754st" path="res://enemies/slime/slime_enemy.tscn" id="4_slime"]
+[ext_resource type="PackedScene" uid="uid://ulp8kw70xy21" path="res://enemies/mage/mage_enemy.tscn" id="5_mage"]
+[ext_resource type="PackedScene" uid="uid://b86t6xkuhftq2" path="res://enemies/slime/bigger_slime_enemy.tscn" id="6_bigger_slime"]
+[ext_resource type="PackedScene" uid="uid://dq553erfbou23" path="res://weapons/pistol_pickup.tscn" id="8_pistol_pickup"]
+[ext_resource type="PackedScene" path="res://weapons/shotgun_pickup.tscn" id="9_shotgun_pickup"]
+[ext_resource type="PackedScene" path="res://weapons/machine_gun_pickup.tscn" id="10_machine_gun_pickup"]
+[ext_resource type="PackedScene" uid="uid://8qsrbnhdd82f" path="res://dungeon/rooms/boss_arena.tscn" id="11_boss_arena"]
+[ext_resource type="PackedScene" uid="uid://dqloflnxjf7fw" path="res://dungeon/rooms/cross.tscn" id="12_cross"]
+
+[sub_resource type="Resource" id="RoomOverride_1"]
+script = ExtResource("2_override")
+enemies = Array[PackedScene]([ExtResource("3_skeleton")])
+reward = ExtResource("8_pistol_pickup")
+
+[sub_resource type="Resource" id="RoomOverride_2"]
+script = ExtResource("2_override")
+enemies = Array[PackedScene]([ExtResource("4_slime"), ExtResource("4_slime"), ExtResource("4_slime")])
+
+[sub_resource type="Resource" id="RoomOverride_3"]
+script = ExtResource("2_override")
+enemies = Array[PackedScene]([ExtResource("5_mage"), ExtResource("5_mage")])
+reward = ExtResource("9_shotgun_pickup")
+
+[sub_resource type="Resource" id="RoomOverride_5"]
+script = ExtResource("2_override")
+enemies = Array[PackedScene]([ExtResource("6_bigger_slime")])
+room_scene = ExtResource("12_cross")
+
+[sub_resource type="Resource" id="RoomOverride_6"]
+script = ExtResource("2_override")
+reward = ExtResource("10_machine_gun_pickup")
+
+[sub_resource type="Resource" id="RoomOverride_10"]
+script = ExtResource("2_override")
+room_scene = ExtResource("11_boss_arena")
+
+[resource]
+script = ExtResource("1_sequence")
+rooms = Array[ExtResource("2_override")]([SubResource("RoomOverride_1"), SubResource("RoomOverride_2"), SubResource("RoomOverride_3"), null, SubResource("RoomOverride_5"), SubResource("RoomOverride_6"), null, null, null, SubResource("RoomOverride_10")])

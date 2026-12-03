@@ -9,12 +9,11 @@ signal generation_complete
 @export var treasure_rooms : Array[PackedScene]
 @export var navigation_region : NavigationRegion3D
 @export var enemy_pool : Array[PackedScene]
-@export var room_overrides : Array[RoomOverride]
+@export var sequence : RoomSequence
 
 @export_group("Settings")
 ## 0 = random seed
 @export var generation_seed := 0
-@export var main_room_count := 10
 @export var attempts_limit := 10
 @export var backtrack_limit := 30
 @export_range(0.0, 1.0) var spawn_chance_min := 0.3
@@ -27,6 +26,8 @@ var used_seed : int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if sequence == null:
+		sequence = RoomSequence.new()
 	generate()
 
 func generate() -> void:
@@ -72,15 +73,13 @@ func assign_encounters() -> void:
 		print_verbose("Room %d (%s): %d enemies" % [i, room.name, room.encounter.size()])
 
 func get_room_override(room_number: int) -> RoomOverride:
-	if room_number - 1 < room_overrides.size():
-		return room_overrides[room_number - 1]
-	return null
+	return sequence.get_override(room_number)
 
 func roll_random_encounter(room_number: int, capacity: int) -> Array[PackedScene]:
 	var result : Array[PackedScene] = []
 	if enemy_pool.is_empty():
 		return result
-	var progress := clampf(float(room_number - 1) / maxf(main_room_count - 1, 1), 0.0, 1.0)
+	var progress := clampf(float(room_number - 1) / maxf(sequence.room_count - 1, 1), 0.0, 1.0)
 	var chance := lerpf(spawn_chance_min, spawn_chance_max, progress)
 	for i in capacity:
 		if rng.randf() < chance:
@@ -112,7 +111,7 @@ func _on_game_state_changed(state: GameManager.game_state) -> void:
 func add_main_rooms() -> void:
 	var attempts := 0
 	var backtracks := 0
-	while rooms.size() - 1 < main_room_count:
+	while rooms.size() - 1 < sequence.room_count:
 		var current_room := rooms.back() as Room
 		if attempts >= attempts_limit or current_room.doors.is_empty():
 			if rooms.size() == 1 or backtracks >= backtrack_limit:
@@ -122,7 +121,7 @@ func add_main_rooms() -> void:
 			attempts = 0
 			continue
 
-		var new_room := add_room(pick(room_scenes))
+		var new_room := add_room(pick_room_scene(rooms.size()))
 		var out_door := current_room.select_random_unconnected_door(rng)
 		var in_door := new_room.select_random_unconnected_door(rng)
 		if in_door == null:
@@ -152,8 +151,8 @@ func add_main_rooms() -> void:
 		current_room.connect_exit(out_door)
 		new_room.connect_entry(in_door, out_door)
 
-	if rooms.size() - 1 < main_room_count:
-		push_warning("Dungeon generated %d of %d rooms" % [rooms.size() - 1, main_room_count])
+	if rooms.size() - 1 < sequence.room_count:
+		push_warning("Dungeon generated %d of %d rooms" % [rooms.size() - 1, sequence.room_count])
 
 func remove_last_room() -> void:
 	var room := rooms.pop_back() as Room
@@ -177,6 +176,12 @@ func bake_navigation() -> void:
 
 	for door in exit_doors:
 		door.add_child(door.closed_door)
+
+func pick_room_scene(room_number: int) -> PackedScene:
+	var room_override := get_room_override(room_number)
+	if room_override and room_override.room_scene:
+		return room_override.room_scene
+	return pick(room_scenes)
 
 func pick(array: Array) -> Variant:
 	return array[rng.randi_range(0, array.size() - 1)]

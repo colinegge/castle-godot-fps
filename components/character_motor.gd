@@ -23,7 +23,10 @@ func set_direction(_direction : Vector3):
 	direction = _direction
 	
 func rotate_towards_velocity(_delta):
-	rotate_towards(global_position + velocity, _delta)
+	var flat_velocity := Vector3(velocity.x, 0.0, velocity.z)
+	if flat_velocity.length_squared() < 0.25:
+		return
+	rotate_towards(global_position + flat_velocity, _delta)
 
 func rotate_towards(_target : Vector3, _delta, _speed := turn_speed):
 	var flat_target := Vector3(_target.x, global_position.y, _target.z)

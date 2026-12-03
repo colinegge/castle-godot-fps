@@ -80,7 +80,7 @@ visual_root = NodePath("../Skeleton_Animated")
 dead_particles = ExtResource("17_8ucow")
 spawn_particles = ExtResource("20_spawnfx")
 hit_color = Color(3.0058017, 1.8680631, 1.7087796, 1)
-hit_duration = 0.2
+hit_duration = 0.1
 
 [node name="Skeleton_Animated" parent="." unique_id=1755879719 instance=ExtResource("12_bm0vx")]
 transform = Transform3D(-1.25, 0, -1.8874475e-07, 0, 1.25, 0, 1.8874475e-07, 0, -1.25, 0, 0, 0)

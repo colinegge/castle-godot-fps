@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RoomSequence" format=3 uid="uid://dgxauglruyrde"]
+
+[ext_resource type="Script" uid="uid://do0alcf6uijel" path="res://dungeon/room_sequence.gd" id="1_sequence"]
+[ext_resource type="Script" uid="uid://c4vx0vu1gkm5r" path="res://dungeon/room_override.gd" id="2_override"]
+[ext_resource type="PackedScene" uid="uid://8qsrbnhdd82f" path="res://dungeon/rooms/boss_arena.tscn" id="4_boss_arena"]
+
+[sub_resource type="Resource" id="RoomOverride_boss"]
+script = ExtResource("2_override")
+room_scene = ExtResource("4_boss_arena")
+
+[resource]
+script = ExtResource("1_sequence")
+room_count = 1
+rooms = Array[ExtResource("2_override")]([SubResource("RoomOverride_boss")])

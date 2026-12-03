@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://bp20545kavh6m"]
+
+[ext_resource type="Script" uid="uid://dpvg2pbbgfq7n" path="res://enemies/enemy.gd" id="1_s4xnw"]
+[ext_resource type="PackedScene" uid="uid://evau5gg1gsym" path="res://enemies/mage/mage_behavior.tscn" id="2_gy5tm"]
+[ext_resource type="PackedScene" uid="uid://chdx5lu454bxw" path="res://enemies/pathfinding.tscn" id="3_j43ai"]
+[ext_resource type="PackedScene" uid="uid://cexcvy6a4pfom" path="res://components/health.tscn" id="4_fqy1y"]
+[ext_resource type="PackedScene" uid="uid://tcxaauvpfdyf" path="res://components/hitbox.tscn" id="5_dubi4"]
+[ext_resource type="Script" uid="uid://bjlds7kf4cug6" path="res://enemies/projectile_launcher.gd" id="6_hju6x"]
+[ext_resource type="PackedScene" uid="uid://bncq1bxnpg6ql" path="res://weapons/projectile.tscn" id="7_q8rr4"]
+[ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://components/sound_effects.gd" id="8_umvu1"]
+[ext_resource type="AudioStream" uid="uid://yj2vtoik22td" path="res://sound/footstep_04.wav" id="9_5r265"]
+[ext_resource type="AudioStream" uid="uid://b5hb36t582m6b" path="res://sound/impact_wall.wav" id="10_4j5iv"]
+[ext_resource type="AudioStream" uid="uid://b5wyeg3rcpg5f" path="res://sound/spell_emit.wav" id="11_nxmm5"]
+[ext_resource type="AudioStream" uid="uid://jq23omiui6t5" path="res://sound/bark_mage.wav" id="12_mm5mh"]
+[ext_resource type="Script" uid="uid://ci4fsfsmgv0t4" path="res://enemies/damage_effects.gd" id="13_uilnj"]
+[ext_resource type="PackedScene" uid="uid://blfy5p65t4u2a" path="res://effects/Particles_EnemyDed.tscn" id="14_dwcbu"]
+[ext_resource type="PackedScene" uid="uid://bxvl238unosv7" path="res://effects/spawn_effect.tscn" id="15_t1lms"]
+[ext_resource type="PackedScene" uid="uid://j7qhx3cybae6" path="res://enemies/mage/mage_graphics.tscn" id="16_nmy7l"]
+[ext_resource type="Material" uid="uid://bon7vahcyvu21" path="res://enemies/monster_material_toon_mage.tres" id="17_6k8kg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_snvff"]
+radius = 0.49388
+height = 2.6736045
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5eij2"]
+size = Vector3(0.638954, 0.561546, 1.64783)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rsquf"]
+radius = 0.266389
+height = 2.7199514
+
+[node name="Mage" type="CharacterBody3D" unique_id=1584836496 node_paths=PackedStringArray("ai", "pathfinding", "health", "vfx", "sfx", "animation_player")]
+collision_layer = 4
+script = ExtResource("1_s4xnw")
+ai = NodePath("MageBehavior")
+pathfinding = NodePath("Pathfinding")
+health = NodePath("Health")
+vfx = NodePath("VisualEffects")
+sfx = NodePath("SoundEffects")
+animation_player = NodePath("mage_graphics/AnimationPlayer")
+move_speed = 6.0
+acceleration_ground = 8.0
+
+[node name="MageBehavior" parent="." unique_id=768095605 instance=ExtResource("2_gy5tm")]
+
+[node name="InsideAttackRange" parent="MageBehavior/Chase" parent_id_path=PackedInt32Array(768095605, 1178778961) index="0" unique_id=1686579045]
+range = 20.0
+
+[node name="OutsideAttackRange" parent="MageBehavior/RangedAttack" parent_id_path=PackedInt32Array(768095605, 952748457) index="0" unique_id=227849500]
+range = 22.0
+
+[node name="Pathfinding" parent="." unique_id=1989536166 node_paths=PackedStringArray("motor") instance=ExtResource("3_j43ai")]
+motor = NodePath("..")
+
+[node name="Health" parent="." unique_id=1395807861 instance=ExtResource("4_fqy1y")]
+start_hp = 50.0
+
+[node name="Hitbox" parent="." unique_id=1525376302 instance=ExtResource("5_dubi4")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=359207882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3379092, 0)
+shape = SubResource("CapsuleShape3D_snvff")
+
+[node name="AttackZone" type="Area3D" parent="." unique_id=528324382]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackZone" unique_id=435474542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.415682, -1.71493)
+shape = SubResource("BoxShape3D_5eij2")
+
+[node name="ProjectileLauncher" type="Node3D" parent="." unique_id=1296470389 node_paths=PackedStringArray("enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3974723, 1.3797386, -1.2823904)
+script = ExtResource("6_hju6x")
+projectile_scene = ExtResource("7_q8rr4")
+enemy = NodePath("..")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=2114090922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3542027, -0.109702)
+shape = SubResource("CapsuleShape3D_rsquf")
+
+[node name="SoundEffects" type="AudioStreamPlayer3D" parent="." unique_id=1398489529]
+bus = &"SFX"
+script = ExtResource("8_umvu1")
+hit_sound = ExtResource("9_5r265")
+death_sound = ExtResource("10_4j5iv")
+attack_sound = ExtResource("11_nxmm5")
+bark_sound = ExtResource("12_mm5mh")
+
+[node name="VisualEffects" type="Node" parent="." unique_id=546041990 node_paths=PackedStringArray("body", "visual_root")]
+script = ExtResource("13_uilnj")
+body = NodePath("../mage_graphics/root/Skeleton3D/Mage_Mesh")
+visual_root = NodePath("../mage_graphics")
+dead_particles = ExtResource("14_dwcbu")
+spawn_particles = ExtResource("15_t1lms")
+hit_color = Color(1.0923645, 1.1120799, 1.0749311, 1)
+hit_duration = 0.1
+
+[node name="mage_graphics" parent="." unique_id=2057482700 instance=ExtResource("16_nmy7l")]
+transform = Transform3D(-1.5, 0, -2.2649371e-07, 0, 1.5, 0, 2.2649371e-07, 0, -1.5, 0, 0, 0)
+
+[node name="Skeleton3D" parent="mage_graphics/root" parent_id_path=PackedInt32Array(2057482700, 1584118744) index="0" unique_id=712299704]
+bones/1/position = Vector3(-0.054103617, 0.5226354, -0.0543762)
+bones/1/rotation = Quaternion(-0.06146102, 0.22625136, -0.030534413, 0.97164834)
+bones/2/rotation = Quaternion(0.5625529, 0.26418817, 0.7489691, -0.22974814)
+bones/3/rotation = Quaternion(-9.2205624e-08, 6.278811e-08, 0.5254451, 0.8508275)
+bones/4/rotation = Quaternion(0.23244143, 0.6693632, -0.5929252, 0.38257504)
+bones/5/rotation = Quaternion(-2.5880727e-05, 0.83167136, 0.5552682, -1.4512637e-05)
+bones/6/rotation = Quaternion(-5.497651e-09, 0.10446746, 4.1554067e-09, 0.99452835)
+bones/6/scale = Vector3(1, 1, 1)
+bones/7/rotation = Quaternion(-4.814566e-08, -0.20994091, 7.2206255e-08, 0.97771406)
+bones/7/scale = Vector3(0.99999994, 1, 1)
+bones/8/rotation = Quaternion(0.6807112, -0.50332475, -0.47049847, 0.24885294)
+bones/9/rotation = Quaternion(1.763185e-08, 1.2404557e-07, -0.6640331, 0.7477033)
+bones/10/rotation = Quaternion(0.05256497, -0.3041856, 0.12183467, 0.94332623)
+bones/11/rotation = Quaternion(4.7325164e-05, 0.8314004, 0.5556739, 2.8661456e-05)
+bones/12/rotation = Quaternion(3.4138548e-08, 0.24714965, -3.6059694e-10, 0.9689774)
+bones/12/scale = Vector3(0.9999998, 0.99999994, 0.9999999)
+bones/13/rotation = Quaternion(-2.1764812e-08, 0.037878927, -2.5190186e-08, 0.9992823)
+bones/13/scale = Vector3(1, 0.99999994, 0.99999994)
+bones/14/rotation = Quaternion(0.2549542, 0.19655693, 0.11283527, 0.94001704)
+bones/16/rotation = Quaternion(-0.023583114, -0.04609464, 0.13005356, 0.9901542)
+bones/17/rotation = Quaternion(-0.10182892, -0.0872559, -0.5656174, 0.8136918)
+bones/18/rotation = Quaternion(-0.0019087505, 0.056386802, -0.080044985, 0.9951933)
+bones/19/rotation = Quaternion(3.4761615e-07, -0.02788306, 9.292515e-08, 0.99961126)
+bones/20/rotation = Quaternion(-0.090360165, 0.022056289, 0.005718836, 0.9956485)
+bones/21/rotation = Quaternion(-0.09008742, -0.058758955, 0.009046737, 0.99415785)
+bones/22/rotation = Quaternion(-0.26421237, 0.09575455, 0.011536198, 0.9596301)
+bones/23/rotation = Quaternion(-0.25841522, -0.005217075, -0.04684427, 0.96488345)
+bones/24/rotation = Quaternion(-0.2589482, -0.011315763, -0.043799907, 0.9648313)
+bones/25/rotation = Quaternion(-0.096284784, 0.006509404, 0.025513288, 0.99500555)
+bones/26/rotation = Quaternion(-0.096824385, 0.009203378, -0.0012340315, 0.99525815)
+bones/27/rotation = Quaternion(-0.094643414, 0.21525103, -0.020446742, 0.9717467)
+bones/28/rotation = Quaternion(-0.19959489, 0.050143246, 0.012415851, 0.9785159)
+bones/29/rotation = Quaternion(-0.19877729, -0.010941426, -0.013725251, 0.97988755)
+bones/30/rotation = Quaternion(-0.19906226, -0.008740404, -0.008715965, 0.9799091)
+bones/31/rotation = Quaternion(-0.08284074, 0.5302037, -0.3094169, 0.7850368)
+bones/32/rotation = Quaternion(0.00012083491, 0.06211096, -7.865392e-05, 0.9980692)
+bones/33/rotation = Quaternion(-0.0001353897, -0.026666937, 0.0005745461, 0.9996442)
+bones/34/rotation = Quaternion(-1.0073095e-07, 0.027716568, -5.192902e-09, 0.99961585)
+bones/35/rotation = Quaternion(3.2426198e-07, -0.08725801, -6.0119845e-08, 0.9961858)
+bones/35/scale = Vector3(0.99999994, 1, 1)
+bones/36/rotation = Quaternion(0.010720573, -0.17285573, 0.016345505, 0.9847532)
+bones/37/rotation = Quaternion(-0.050400462, -0.05124928, -0.047911488, 0.99626195)
+bones/39/rotation = Quaternion(0.07604109, 0.061497863, 0.1468043, 0.9843192)
+bones/40/rotation = Quaternion(0.07950633, 0.81027246, 0.07895225, 0.5752426)
+bones/41/rotation = Quaternion(0.08870193, 0.05837153, -0.31258765, 0.9439352)
+bones/42/rotation = Quaternion(-0.6285579, 0.021663008, -0.036159996, 0.77661973)
+bones/43/rotation = Quaternion(-0.62209684, -0.01731775, -0.039370432, 0.7817581)
+bones/44/rotation = Quaternion(-0.62022215, 0.046136074, -0.062285554, 0.7805874)
+bones/45/rotation = Quaternion(-0.658205, -0.058665812, 0.100977816, 0.7437258)
+bones/46/rotation = Quaternion(-0.6101187, 0.024110083, 0.12770899, 0.78157806)
+bones/47/rotation = Quaternion(-0.61476505, 0.0089195585, 0.10305215, 0.7818981)
+bones/48/rotation = Quaternion(-0.628905, 0.008005001, -0.03141008, 0.7768062)
+bones/49/rotation = Quaternion(-0.6233415, -0.008059179, -0.00057055673, 0.781908)
+bones/50/rotation = Quaternion(-0.6079118, -0.16850625, 0.1378368, 0.7635771)
+bones/51/rotation = Quaternion(-0.62964624, -0.031370495, 0.0020508126, 0.7762457)
+bones/52/rotation = Quaternion(-0.6218626, 0.00872577, 0.042909473, 0.78190136)
+bones/53/rotation = Quaternion(-0.62263423, 0.0074700518, 0.029702075, 0.7819135)
+bones/54/rotation = Quaternion(-0.16986106, -0.55829304, 0.26241824, 0.7685003)
+bones/55/rotation = Quaternion(-0.2120158, -0.08440787, -0.056652177, 0.9719646)
+bones/56/rotation = Quaternion(-0.6733962, 0.019736445, -0.13798608, 0.72602195)
+bones/57/rotation = Quaternion(2.8331468e-09, 0.060278956, 3.0187515e-08, 0.99818164)
+bones/58/rotation = Quaternion(1.706737e-07, 0.1840768, 1.1222633e-08, 0.98291194)
+bones/58/scale = Vector3(1, 1, 1)
+
+[node name="Mage_Mesh" parent="mage_graphics/root/Skeleton3D" index="0" unique_id=1735577752]
+material_override = ExtResource("17_6k8kg")
+
+[connection signal="was_hit" from="Hitbox" to="Health" method="take_damage"]
+[connection signal="animation_event_attack" from="mage_graphics/AnimationEvents" to="ProjectileLauncher" method="launch_projectile_at_target"]
+[connection signal="animation_event_attack" from="mage_graphics/AnimationEvents" to="SoundEffects" method="on_attack"]
+
+[editable path="MageBehavior"]
+[editable path="mage_graphics"]

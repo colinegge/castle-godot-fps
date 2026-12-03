@@ -30,4 +30,5 @@ func snap_to_navmesh(point: Vector3, height: float) -> Vector3:
 func add_spawnee(container: Node, child: Enemy, point: Vector3) -> void:
 	container.add_child(child)
 	child.global_position = point
+	child.face_player()
 	child.vfx.on_spawn()

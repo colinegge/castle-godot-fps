@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dwi81671kemvf" path="res://ui/dead_menu.tscn" id="1_dead"]
 
 [node name="VictoryMenu" unique_id=836931095 instance=ExtResource("1_dead")]
-color = Color(0, 0.7800969, 0.7940119, 0.54901963)
+color = Color(0, 0, 0, 0)
 
 [node name="Label" parent="CenterContainer/VBoxContainer" index="0"]
 text = "TRIUMPH"
