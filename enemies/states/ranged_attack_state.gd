@@ -9,7 +9,6 @@ var animating : bool = false
 
 func _ready():
 	attack_timer = Timer.new()
-	attack_timer.wait_time = attack_frequency
 	attack_timer.one_shot = true
 	add_child(attack_timer)
 
@@ -32,5 +31,5 @@ func exit() -> void:
 	attack_timer.stop()
 
 func attack():
-	enemy.animation_player.play("Attack1")
-	attack_timer.start()
+	play_locked("Attack1")
+	attack_timer.start(lock_time + attack_frequency)

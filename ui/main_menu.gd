@@ -6,5 +6,5 @@ class_name MainMenu
 
 func _ready() -> void:
 	super()
-	play_button.pressed.connect(Game.play)
+	play_button.pressed.connect(Game.start_run)
 	quit_button.pressed.connect(Game.quit)

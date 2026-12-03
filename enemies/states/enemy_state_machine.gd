@@ -20,7 +20,9 @@ func initialize(_enemy : Enemy) -> void:
 
 func _physics_process(delta):
 	if state:
-		evaluate_transitions(state)
+		state.lock_time = maxf(state.lock_time - delta, 0.0)
+		if state.can_exit():
+			evaluate_transitions(state)
 		state.tick(delta)
 	#	any_state.tick(delta)
 
@@ -46,6 +48,7 @@ func transition_to(state_name: String, msg: Dictionary = {}) -> void:
 	transition_to_state(get_node(state_name) as EnemyState)
 
 func transition_to_state(new_state: EnemyState) -> void:
+	state.lock_time = 0.0
 	state.exit()
 	state = new_state
 	enter_state(state)

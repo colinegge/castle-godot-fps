@@ -9,7 +9,7 @@
 process_mode = 3
 script = ExtResource("1_audio")
 encounter_sound = ExtResource("2_spawn")
-room_cleared_sound = ExtResource("3_boom")
+exits_opened_sound = ExtResource("3_boom")
 
 [node name="EventSounds" type="AudioStreamPlayer" parent="." unique_id=915172983]
 

@@ -42,6 +42,9 @@ shape = SubResource("BoxShape3D_attack")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.850921, 0)
 shape = SubResource("CapsuleShape3D_body")
 
+[node name="SoundEffects" parent="." index="6" unique_id=1511929353]
+pitch_scale = 0.65
+
 [node name="Slime_Graphics" parent="." index="8" unique_id=1824724799]
 transform = Transform3D(-4, 0, -6.039832e-07, 0, 4, 0, 6.039832e-07, 0, -4, 0, 0, 0)
 

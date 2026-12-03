@@ -108,8 +108,6 @@ func on_enemy_died() -> void:
 
 func clear() -> void:
 	cleared.emit()
-	if not encounter.is_empty():
-		Game.room_cleared.emit()
 	var pickup := spawn_reward()
 	if pickup and pickup.has_signal("picked_up"):
 		pickup.connect("picked_up", open_exits)
@@ -117,6 +115,8 @@ func clear() -> void:
 		open_exits()
 
 func open_exits() -> void:
+	if not encounter.is_empty():
+		Game.exits_opened.emit()
 	if exit_doors.is_empty():
 		if entry_door:
 			entry_door.open()

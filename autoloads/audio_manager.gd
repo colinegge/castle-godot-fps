@@ -2,14 +2,15 @@ extends Node
 class_name AudioManager
 
 @export var encounter_sound : AudioStream
-@export var room_cleared_sound : AudioStream
+@export var exits_opened_sound : AudioStream
 
 @onready var event_sounds : AudioStreamPlayer = $EventSounds
 @onready var music : AudioStreamPlayer = $Music
 
 func _ready() -> void:
 	Game.encounter_started.connect(on_encounter_started)
-	Game.room_cleared.connect(on_room_cleared)
+	Game.exits_opened.connect(on_exits_opened)
+	Game.run_started.connect(on_exits_opened)
 
 func play_stinger(sound: AudioStream) -> void:
 	if sound == null:
@@ -20,5 +21,5 @@ func play_stinger(sound: AudioStream) -> void:
 func on_encounter_started() -> void:
 	play_stinger(encounter_sound)
 
-func on_room_cleared() -> void:
-	play_stinger(room_cleared_sound)
+func on_exits_opened() -> void:
+	play_stinger(exits_opened_sound)

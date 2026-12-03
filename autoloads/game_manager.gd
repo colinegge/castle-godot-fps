@@ -6,7 +6,8 @@ signal player_spawned(player: PlayerCharacter)
 signal player_died
 signal dungeon_cleared
 signal encounter_started
-signal room_cleared
+signal exits_opened
+signal run_started
 
 @export var levels : Array[String]
 @export var start_immediately : bool = true
@@ -19,7 +20,7 @@ func _ready() -> void:
 	player_died.connect(_on_player_died)
 	dungeon_cleared.connect(_on_dungeon_cleared)
 	if start_immediately:
-		play()
+		start_run()
 	else:
 		quit_to_main()
 
@@ -31,6 +32,10 @@ func play() -> void:
 	get_tree().paused = false
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	set_state(game_state.PLAY)
+
+func start_run() -> void:
+	play()
+	run_started.emit()
 
 func pause() -> void:
 	get_tree().paused = true
@@ -54,7 +59,7 @@ func restart(next_seed := 0) -> void:
 	Engine.time_scale = 1
 	get_tree().paused = false
 	get_tree().reload_current_scene()
-	play()
+	start_run()
 
 func replay() -> void:
 	restart(dungeon_seed)
