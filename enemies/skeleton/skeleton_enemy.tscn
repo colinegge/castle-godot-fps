@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://bie2wqhba1pdf"]
+[gd_scene format=3 uid="uid://bie2wqhba1pdf"]
 
 [ext_resource type="Script" uid="uid://dpvg2pbbgfq7n" path="res://enemies/enemy.gd" id="1_iwyku"]
 [ext_resource type="PackedScene" uid="uid://xk4aklkbhhqf" path="res://enemies/skeleton/skeleton_behavior.tscn" id="2_4mevm"]
@@ -12,10 +12,10 @@
 [ext_resource type="AudioStream" uid="uid://yj2vtoik22td" path="res://sound/footstep_04.wav" id="14_2oxg5"]
 [ext_resource type="PackedScene" uid="uid://blfy5p65t4u2a" path="res://effects/Particles_EnemyDed.tscn" id="17_8ucow"]
 [ext_resource type="PackedScene" uid="uid://bxvl238unosv7" path="res://effects/spawn_effect.tscn" id="20_spawnfx"]
-
 [ext_resource type="AudioStream" uid="uid://b5rmc18xtxcx0" path="res://sound/skelly_death.wav" id="30_death"]
 [ext_resource type="AudioStream" uid="uid://b5wsm776smflk" path="res://sound/bark_skelly.wav" id="31_bark"]
 [ext_resource type="AudioStream" uid="uid://dewgvdw84i5p1" path="res://sound/sword_1.wav" id="32_attack"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_snvff"]
 radius = 0.49388
 height = 1.55717
@@ -80,7 +80,7 @@ visual_root = NodePath("../Skeleton_Animated")
 dead_particles = ExtResource("17_8ucow")
 spawn_particles = ExtResource("20_spawnfx")
 hit_color = Color(3.0058017, 1.8680631, 1.7087796, 1)
-hit_duration = 0.35
+hit_duration = 0.2
 
 [node name="Skeleton_Animated" parent="." unique_id=1755879719 instance=ExtResource("12_bm0vx")]
 transform = Transform3D(-1.25, 0, -1.8874475e-07, 0, 1.25, 0, 1.8874475e-07, 0, -1.25, 0, 0, 0)

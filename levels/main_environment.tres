@@ -1,0 +1,32 @@
+[gd_resource type="Environment" format=3 uid="uid://d3mr3a2564iyh"]
+
+[ext_resource type="Material" uid="uid://c7db7hxxee360" path="res://materials/procedural_sky_material.tres" id="1_1fe34"]
+
+[sub_resource type="Sky" id="Sky_jrhx5"]
+sky_material = ExtResource("1_1fe34")
+
+[resource]
+background_mode = 2
+background_energy_multiplier = 1.52
+sky = SubResource("Sky_jrhx5")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 1.5
+ssao_light_affect = 0.2
+ssil_radius = 4.01
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 1.99
+sdfgi_y_scale = 0
+sdfgi_energy = 21.11
+glow_hdr_threshold = 0.0
+fog_light_color = Color(0.701961, 0.47451, 0.529412, 1)
+fog_light_energy = 7.85
+fog_sun_scatter = 10.6
+fog_density = 0.0022
+fog_aerial_perspective = 0.34
+fog_height = -56.57
+fog_height_density = 0.585
+volumetric_fog_density = 0.0369
+adjustment_contrast = 1.1
+adjustment_saturation = 1.3

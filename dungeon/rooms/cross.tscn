@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://4ha2io6yj0lw" path="res://dungeon/door.tscn" id="8_g43yh"]
 [ext_resource type="PackedScene" uid="uid://cusv3ge1us8n0" path="res://dungeon/spawner.tscn" id="9_h0wvo"]
 [ext_resource type="PackedScene" uid="uid://ba0ds38ls8ptk" path="res://dungeon/sconce.tscn" id="sconce_ext"]
+[ext_resource type="CompressedTexture3D" uid="uid://cogdfhqryv2kn" path="res://dungeon/rooms/sdf/cross.GPUParticlesCollisionSDF3D_data.exr" id="sdf_data"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cffcb"]
 size = Vector3(24.5, 10, 24.5)
@@ -265,31 +266,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -21)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=589820063]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.245856, 10.078574, -6.2416344)
-light_energy = 13.149
+light_energy = 11.0
 shadow_enabled = true
 spot_range = 19.5
-spot_angle = 56.17
+spot_angle = 50.0
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=156372307]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18.75, 10.065414, -6.25)
-light_energy = 13.149
+light_energy = 11.0
 shadow_enabled = true
 spot_range = 19.5
-spot_angle = 56.17
+spot_angle = 50.0
+
+[node name="SpotLight3D5" type="SpotLight3D" parent="." unique_id=460120258]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 12.963515, 10.065414, -12.258)
+light_energy = 11.0
+shadow_enabled = true
+spot_range = 19.5
+spot_angle = 50.0
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="." unique_id=1529454117]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.245856, 10.078574, -18.741634)
-light_energy = 13.149
+light_energy = 11.0
 shadow_enabled = true
 spot_range = 19.5
-spot_angle = 56.17
+spot_angle = 50.0
 
 [node name="SpotLight3D4" type="SpotLight3D" parent="." unique_id=1562798004]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18.75, 10.065414, -18.75)
-light_energy = 13.149
+light_energy = 11.0
 shadow_enabled = true
 spot_range = 19.5
-spot_angle = 56.17
+spot_angle = 50.0
 
 [node name="Boundary" type="Area3D" parent="." unique_id=1496252420]
 collision_layer = 8
@@ -302,6 +310,7 @@ shape = SubResource("BoxShape3D_cffcb")
 [node name="GPUParticlesCollisionSDF3D" type="GPUParticlesCollisionSDF3D" parent="." unique_id=1853544467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 5, -12.5)
 size = Vector3(25, 10, 25)
+texture = ExtResource("sdf_data")
 
 [node name="Sconces" type="Node3D" parent="." unique_id=645631766]
 

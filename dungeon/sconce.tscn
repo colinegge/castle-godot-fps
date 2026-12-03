@@ -15,8 +15,9 @@ flicker = NodePath("FireEffect/AnimationPlayer")
 [node name="FireEffect" parent="." unique_id=507185821 instance=ExtResource("2_v0ls8")]
 
 [node name="OmniLight3D" parent="FireEffect" index="1" unique_id=1556073560]
+light_color = Color(1, 0.6925599, 0.492899, 1)
 light_energy = 2.0
-omni_range = 25.0
+omni_range = 15.0
 
 [node name="AnimationPlayer" parent="FireEffect" index="2" unique_id=267919577]
 speed_scale = 0.5

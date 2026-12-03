@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bon7vahcyvu21"]
+
+[ext_resource type="Shader" uid="uid://fydg1cv4o16f" path="res://shaders/toon.gdshader" id="1_5dixb"]
+[ext_resource type="Texture2D" uid="uid://d30u2idn2scuq" path="res://shaders/punolite-plus-plus-1x.png" id="2_076rw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_5dixb")
+shader_parameter/main_texture = ExtResource("2_076rw")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/emission_color = Color(0.36408377, 0.364084, 0.36408386, 1)
+shader_parameter/emission_energy = 1.9650000933375
+shader_parameter/hue_shift = 0.0
+shader_parameter/band_count = 3
+shader_parameter/lit_threshold = 0.12800000608
+shader_parameter/mid_threshold = 0.0190000009025
+shader_parameter/mid_brightness = 0.0730000034675
+shader_parameter/band_softness = 0.0
+shader_parameter/dither_softness = false
+shader_parameter/dither_pixel_size = 3
+shader_parameter/override_light_color = true
+shader_parameter/light_color = Color(1, 1, 1, 1)
+shader_parameter/real_color_on_lit_band = true

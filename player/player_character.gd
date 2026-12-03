@@ -85,3 +85,4 @@ func die() -> void:
 	player_input.input_try_attack.disconnect(weapon_manager.try_attack)
 	player_input.input_switch_to_weapon.disconnect(weapon_manager.switch_to_weapon)
 	player_input.input_cycle_weapon.disconnect(weapon_manager.cycle_weapon)
+	weapon_manager.unequip()

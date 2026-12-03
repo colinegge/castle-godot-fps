@@ -142,3 +142,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.726799, 2.484414, -14.3970
 
 [node name="Monsters" parent="." unique_id=1249886887 instance=ExtResource("5_o2u30")]
 transform = Transform3D(-1.3007646, 0, -0.61843985, 0, 1.440297, 0, 0.61843985, 0, -1.3007646, 8.061034, 0.0042101145, -3.3753138)
+
+[node name="GPUParticlesCollisionSDF3D" type="GPUParticlesCollisionSDF3D" parent="." unique_id=1907351426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 4.75, -7.5)
+size = Vector3(15, 10.5, 15)

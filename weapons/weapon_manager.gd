@@ -16,6 +16,9 @@ var weapon_slots:Dictionary = {
 @export var lowered_offset := Vector3(0, -0.45, 0)
 @export var lowered_rotation := Vector3(deg_to_rad(-20.0), 0, 0)
 @export var unlock_all := false
+@export var drop_offset := Vector3(0, -0.9, 0)
+@export var drop_rotation := Vector3(deg_to_rad(-45.0), 0, 0)
+@export var drop_duration := 0.4
 
 @onready var weapons:Array = weapon_container.get_children()
 
@@ -115,6 +118,19 @@ func raise_weapon():
 	switch_tween.tween_property(weapon, "position", rest_positions[weapon], duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	switch_tween.tween_property(weapon, "rotation", rest_rotations[weapon], duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	switch_tween.chain().tween_callback(func(): switching = false)
+
+func unequip():
+	kill_switch_tween()
+	switching = true
+	if current_weapon == null:
+		return
+	var weapon := current_weapon
+	current_weapon = null
+	switch_tween = create_tween()
+	switch_tween.set_parallel()
+	switch_tween.tween_property(weapon, "position", rest_positions[weapon] + drop_offset, drop_duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	switch_tween.tween_property(weapon, "rotation", rest_rotations[weapon] + drop_rotation, drop_duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	switch_tween.chain().tween_callback(weapon.hide)
 
 func get_lowered_amount(weapon:Node3D) -> float:
 	if lowered_offset.is_zero_approx():

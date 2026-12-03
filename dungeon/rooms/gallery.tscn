@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://4ha2io6yj0lw" path="res://dungeon/door.tscn" id="8_fn7ws"]
 [ext_resource type="PackedScene" uid="uid://cusv3ge1us8n0" path="res://dungeon/spawner.tscn" id="9_kber6"]
 [ext_resource type="PackedScene" uid="uid://ba0ds38ls8ptk" path="res://dungeon/sconce.tscn" id="sconce_ext"]
+[ext_resource type="CompressedTexture3D" uid="uid://cwvow2umtamjv" path="res://dungeon/rooms/sdf/gallery.GPUParticlesCollisionSDF3D_data.exr" id="sdf_data"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6is5p"]
 size = Vector3(19.5, 15, 19.5)
@@ -310,6 +311,7 @@ shape = SubResource("BoxShape3D_6is5p")
 [node name="GPUParticlesCollisionSDF3D" type="GPUParticlesCollisionSDF3D" parent="." unique_id=1746138945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 7.5, -10)
 size = Vector3(20, 15, 20)
+texture = ExtResource("sdf_data")
 
 [node name="Sconces" type="Node3D" parent="." unique_id=855058359]
 
