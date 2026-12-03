@@ -55,6 +55,7 @@ func attack():
 	animation_player.play("Attack1")
 	
 func _on_animation_attackmethod(_name = null):
+	sfx.on_attack()
 	for area in damage_zone.get_overlapping_areas():
 		if area is Hitbox and not area.owner.is_in_group("enemies"):
 			var direction := global_position.direction_to(area.global_position)

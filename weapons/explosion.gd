@@ -4,6 +4,7 @@ extends Area3D
 @export var radius : float = 5
 @export var damage : float = 10
 @export var force : float = 30
+@export var sound : AudioStream
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -27,5 +28,7 @@ func _explode() -> void:
 	var spawn = effect.instantiate()
 	get_tree().current_scene.add_child(spawn)
 	spawn.global_position = global_position
+	if sound:
+		OneShotSound.play_at(sound, global_position, get_tree().current_scene)
 	
 	owner.queue_free()

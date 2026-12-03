@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c1116ibf8r7p8" path="res://effects/BulletImpact.tscn" id="5_jj2mn"]
 [ext_resource type="PackedScene" uid="uid://b78ndks4v25tv" path="res://effects/BloodImpact.tscn" id="6_8ihyq"]
 [ext_resource type="PackedScene" uid="uid://blfky51s3jnox" path="res://weapons/WeaponSounds.tscn" id="6_bkfjc"]
-[ext_resource type="AudioStream" uid="uid://cqwck7u0i0ipd" path="res://weapons/pistol_shots.tres" id="8_cqu7j"]
+[ext_resource type="AudioStream" uid="uid://symwn3ep1xx2" path="res://weapons/smg_shots.tres" id="8_cqu7j"]
 [ext_resource type="PackedScene" uid="uid://mhn0lx3yvt8b" path="res://weapons/machine_gun_gfx.tscn" id="8_j4qpo"]
 [ext_resource type="Script" uid="uid://ftccrpebumkg" path="res://weapons/barrel_spinner.gd" id="9_spin"]
 
@@ -67,7 +67,6 @@ physics_layer = 259
 transform = Transform3D(1.0000008, -0.0006001524, 0.00068048434, 0.00059862784, 0.99999744, 0.002231319, -0.0006818377, -0.0022309113, 0.9999998, -2.8240145e-05, 0.08492929, -0.6349814)
 
 [node name="WeaponSounds" parent="." unique_id=1578103171 instance=ExtResource("6_bkfjc")]
-pitch_scale = 1.1
 firing_sounds = ExtResource("8_cqu7j")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=867163763]

@@ -75,6 +75,7 @@ func on_boundary_entered(body:PhysicsBody3D):
 			var offset := Vector3(cos(angle), 0, sin(angle)) * 1.5 * ring
 			track(spawners[i % spawners.size()].spawn(encounter[i], offset))
 		lock()
+		Game.encounter_started.emit()
 
 func spawn_reward() -> Node3D:
 	if reward == null:
@@ -107,6 +108,8 @@ func on_enemy_died() -> void:
 
 func clear() -> void:
 	cleared.emit()
+	if not encounter.is_empty():
+		Game.room_cleared.emit()
 	var pickup := spawn_reward()
 	if pickup and pickup.has_signal("picked_up"):
 		pickup.connect("picked_up", open_exits)

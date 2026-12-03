@@ -5,6 +5,8 @@ signal state_changed(state: game_state)
 signal player_spawned(player: PlayerCharacter)
 signal player_died
 signal dungeon_cleared
+signal encounter_started
+signal room_cleared
 
 @export var levels : Array[String]
 @export var start_immediately : bool = true

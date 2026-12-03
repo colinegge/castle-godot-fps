@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://bncq1bxnpg6ql"]
+[gd_scene load_steps=9 format=3 uid="uid://bncq1bxnpg6ql"]
 
 [ext_resource type="Script" uid="uid://chlxmvhexbs2r" path="res://weapons/projectile.gd" id="1_mg8ki"]
 [ext_resource type="Script" uid="uid://odi1dks16428" path="res://weapons/explosion.gd" id="2_o0pwo"]
 [ext_resource type="PackedScene" uid="uid://bdhwu86ylnh4x" path="res://effects/explosion_effect.tscn" id="3_agv04"]
+[ext_resource type="AudioStream" uid="uid://blfgnwobgesx5" path="res://sound/spell_hit.wav" id="4_hit"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_nobho"]
 radius = 0.2
@@ -44,6 +45,7 @@ collision_mask = 271
 script = ExtResource("2_o0pwo")
 effect = ExtResource("3_agv04")
 radius = 3.0
+sound = ExtResource("4_hit")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Explosion"]
 shape = SubResource("SphereShape3D_qjdni")

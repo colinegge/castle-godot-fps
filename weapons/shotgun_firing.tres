@@ -1,7 +1,8 @@
 [gd_resource type="AudioStreamRandomizer" format=3 uid="uid://drkrlalp4v5mb"]
 
-[ext_resource type="AudioStream" uid="uid://bnewpe22v1lkd" path="res://sound/pistol_shot.wav" id="1_ehrtj"]
+[ext_resource type="AudioStream" uid="uid://d3sgeac2isnkw" path="res://sound/gunshot_shotgun.wav" id="1_shot"]
 
 [resource]
+random_pitch = 1.08
 streams_count = 1
-stream_0/stream = ExtResource("1_ehrtj")
+stream_0/stream = ExtResource("1_shot")

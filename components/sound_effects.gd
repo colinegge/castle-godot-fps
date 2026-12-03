@@ -1,14 +1,51 @@
-extends AudioStreamPlayer
+extends AudioStreamPlayer3D
 class_name SoundEffects
 
 @export var hit_sound : AudioStream
 @export var death_sound : AudioStream
+@export var attack_sound : AudioStream
 @export var yell_sound : AudioStream
+@export_range(0.0, 1.0) var yell_chance := 0.3
+@export var bark_sound : AudioStream
+@export var bark_interval_min := 4.0
+@export var bark_interval_max := 12.0
 
-func on_hit():
-	stream = hit_sound
-	play()
-	
-func on_die():
-	stream = death_sound
-	play()
+var playback : AudioStreamPlaybackPolyphonic
+var bark_timer : Timer
+var bark_id := -1
+
+func _ready() -> void:
+	stream = AudioStreamPolyphonic.new()
+	if bark_sound:
+		bark_timer = Timer.new()
+		bark_timer.one_shot = true
+		bark_timer.timeout.connect(on_bark)
+		add_child(bark_timer)
+		on_bark.call_deferred()
+
+func play_sound(sound: AudioStream) -> int:
+	if sound == null:
+		return -1
+	if not playing or playback == null:
+		play()
+		playback = get_stream_playback()
+	return playback.play_stream(sound)
+
+func on_hit() -> void:
+	play_sound(hit_sound)
+	if randf() < yell_chance:
+		play_sound(yell_sound)
+
+func on_die() -> void:
+	if bark_timer:
+		bark_timer.stop()
+	if playback and bark_id != -1:
+		playback.stop_stream(bark_id)
+	play_sound(death_sound)
+
+func on_attack() -> void:
+	play_sound(attack_sound)
+
+func on_bark() -> void:
+	bark_id = play_sound(bark_sound)
+	bark_timer.start(bark_sound.get_length() + randf_range(bark_interval_min, bark_interval_max))

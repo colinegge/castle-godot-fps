@@ -90,7 +90,6 @@ physics_layer = 259
 transform = Transform3D(1.0000002, -0.00060015335, 0.000680486, 0.000598629, 0.9999981, 0.0022313194, -0.0006818386, -0.00223091, 0.9999992, -0.0008373009, 0.0048435517, -0.42502642)
 
 [node name="WeaponSounds" parent="." unique_id=1233473615 instance=ExtResource("6_esw81")]
-pitch_scale = 0.9
 firing_sounds = ExtResource("7_n4xbt")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=347805093]

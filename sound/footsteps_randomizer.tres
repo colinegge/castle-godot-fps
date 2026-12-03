@@ -1,0 +1,18 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://1ibye47o5oc5"]
+
+[ext_resource type="AudioStream" uid="uid://dni0iurs2luif" path="res://sound/Footstep.1.wav" id="1_step"]
+[ext_resource type="AudioStream" uid="uid://cm3r0wvtk3kte" path="res://sound/Footstep.3.wav" id="3_step"]
+[ext_resource type="AudioStream" uid="uid://bd6n8cid5pcs1" path="res://sound/Footstep.4.wav" id="4_step"]
+[ext_resource type="AudioStream" uid="uid://b3dbhg4isv0d0" path="res://sound/Footstep.5.wav" id="5_step"]
+[ext_resource type="AudioStream" uid="uid://cuv8smu2arjxk" path="res://sound/Footstep.6.wav" id="6_step"]
+[ext_resource type="AudioStream" uid="uid://b4tvyv7sr0bpa" path="res://sound/Footstep.7.wav" id="7_step"]
+
+[resource]
+random_pitch = 1.1
+streams_count = 6
+stream_0/stream = ExtResource("1_step")
+stream_1/stream = ExtResource("3_step")
+stream_2/stream = ExtResource("4_step")
+stream_3/stream = ExtResource("5_step")
+stream_4/stream = ExtResource("6_step")
+stream_5/stream = ExtResource("7_step")

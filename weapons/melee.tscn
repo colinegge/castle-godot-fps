@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dobqlvlfo2iny" path="res://weapons/melee.gd" id="2_melee"]
 [ext_resource type="PackedScene" uid="uid://b78ndks4v25tv" path="res://effects/BloodImpact.tscn" id="3_blood"]
 [ext_resource type="PackedScene" uid="uid://bl7yl083ryv7b" path="res://weapons/sword_gfx.tscn" id="4_sword"]
+[ext_resource type="PackedScene" uid="uid://blfky51s3jnox" path="res://weapons/WeaponSounds.tscn" id="5_sounds"]
+[ext_resource type="AudioStream" path="res://weapons/sword_swings.tres" id="6_swings"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_reach"]
 size = Vector3(1.6, 1.4, 2)
@@ -112,5 +114,10 @@ transform = Transform3D(1.1598822, -0.44075558, -0.5849083, 0.59629196, 1.204402
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=858538736]
 libraries/ = SubResource("AnimationLibrary_melee")
+
+[node name="WeaponSounds" parent="." unique_id=1647382915 instance=ExtResource("5_sounds")]
+firing_sounds = ExtResource("6_swings")
+
+[connection signal="fired" from="." to="WeaponSounds" method="on_fired"]
 
 [editable path="Sword"]

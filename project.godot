@@ -23,6 +23,7 @@ config/icon="res://icon.svg"
 
 Settings="*res://autoloads/settings.gd"
 Game="*res://autoloads/game_manager.tscn"
+Audio="*res://autoloads/audio_manager.tscn"
 EffectWarmup="*res://effects/effect_warmup.gd"
 Menus="*res://autoloads/menu_manager.tscn"
 
