@@ -14,12 +14,13 @@
 [ext_resource type="Script" uid="uid://dm1rpv1tkgowt" path="res://components/hitbox.gd" id="11_rfr05"]
 [ext_resource type="Script" uid="uid://bvwyr7lo5tio5" path="res://components/sound_effects.gd" id="12_iejsq"]
 [ext_resource type="Script" uid="uid://doh2hxm2bqr6j" path="res://player/player_input.gd" id="15_oe6ka"]
-[ext_resource type="AudioStream" uid="uid://yj2vtoik22td" path="res://sound/footstep_04.wav" id="16_3dw1d"]
-[ext_resource type="AudioStream" uid="uid://b5hb36t582m6b" path="res://sound/impact_wall.wav" id="17_a6bw2"]
 [ext_resource type="PackedScene" uid="uid://cwx13qv7a6alg" path="res://weapons/melee.tscn" id="18_melee"]
 [ext_resource type="Script" uid="uid://tky3bed7w5mq" path="res://player/footsteps.gd" id="19_steps"]
 [ext_resource type="AudioStream" uid="uid://1ibye47o5oc5" path="res://sound/footsteps_randomizer.tres" id="20_steps"]
 [ext_resource type="PackedScene" path="res://ui/health_bar.tscn" id="20_hpbar"]
+[ext_resource type="AudioStream" uid="uid://b1bv36ykhegyg" path="res://sound/impact_thud.wav" id="21_thud"]
+[ext_resource type="AudioStream" uid="uid://b4tqx4fdkycd3" path="res://sound/grunt.wav" id="22_grunt"]
+[ext_resource type="AudioStream" uid="uid://dmgeainwi5qpr" path="res://sound/grunt_death.wav" id="23_gruntdeath"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oxq4l"]
 shader = ExtResource("9_s74f4")
@@ -167,8 +168,10 @@ bus = &"SFX"
 [node name="SoundEffects" type="AudioStreamPlayer3D" parent="." unique_id=302006811]
 bus = &"SFX"
 script = ExtResource("12_iejsq")
-hit_sound = ExtResource("16_3dw1d")
-death_sound = ExtResource("17_a6bw2")
+hit_sound = ExtResource("21_thud")
+death_sound = ExtResource("23_gruntdeath")
+yell_sound = ExtResource("22_grunt")
+yell_chance = 0.25
 
 [node name="Footsteps" type="AudioStreamPlayer" parent="." unique_id=1739265041 node_paths=PackedStringArray("body")]
 stream = ExtResource("20_steps")

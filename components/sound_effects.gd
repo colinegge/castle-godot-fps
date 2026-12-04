@@ -9,6 +9,7 @@ class_name SoundEffects
 @export var bark_sound : AudioStream
 @export var bark_interval_min := 4.0
 @export var bark_interval_max := 12.0
+@export var spawn_sound : AudioStream
 
 var playback : AudioStreamPlaybackPolyphonic
 var bark_timer : Timer
@@ -42,6 +43,9 @@ func on_die() -> void:
 	if playback and bark_id != -1:
 		playback.stop_stream(bark_id)
 	play_sound(death_sound)
+
+func on_spawn() -> void:
+	play_sound(spawn_sound)
 
 func on_attack() -> void:
 	play_sound(attack_sound)

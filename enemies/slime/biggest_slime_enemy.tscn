@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://blfy5p65t4u2a" path="res://effects/Particles_EnemyDed.tscn" id="3_g0xbj"]
 [ext_resource type="PackedScene" uid="uid://b86t6xkuhftq2" path="res://enemies/slime/bigger_slime_enemy.tscn" id="3_spawnee"]
 [ext_resource type="PackedScene" uid="uid://bxvl238unosv7" path="res://effects/spawn_effect.tscn" id="4_luhtw"]
+[ext_resource type="AudioStream" uid="uid://dsrg24sr3psad" path="res://sound/slime_split.wav" id="9_split"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hitbox"]
 radius = 2.0566406
@@ -68,6 +69,7 @@ script = ExtResource("2_spawn")
 enemy = NodePath("..")
 spawnee = ExtResource("3_spawnee")
 spread = 3.3
+split_sound = ExtResource("9_split")
 
 [editable path="SkeletonBehavior"]
 [editable path="Pathfinding"]

@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://c1m72rctppahv" path="res://dungeon/tiles/window.tscn" id="4_u1coj"]
 [ext_resource type="PackedScene" uid="uid://be8qi2vept6lf" path="res://dungeon/tiles/door_frame_big.tscn" id="5_ndmmu"]
 [ext_resource type="PackedScene" uid="uid://bsqu8vlhkjs70" path="res://dungeon/tiles/column_thick.tscn" id="6_55vjj"]
-[ext_resource type="PackedScene" uid="uid://ba75o6awqwhoj" path="res://dungeon/tiles/column_thick_half.tscn" id="7_rr2q2"]
 [ext_resource type="PackedScene" uid="uid://4ha2io6yj0lw" path="res://dungeon/door.tscn" id="8_g43yh"]
 [ext_resource type="PackedScene" uid="uid://cusv3ge1us8n0" path="res://dungeon/spawner.tscn" id="9_h0wvo"]
 [ext_resource type="PackedScene" uid="uid://ba0ds38ls8ptk" path="res://dungeon/sconce.tscn" id="sconce_ext"]
@@ -225,17 +224,41 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -15.5)
 [node name="ColumnThick4" parent="Geo" unique_id=2012829333 instance=ExtResource("6_55vjj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, -15.5)
 
-[node name="ColumnThickHalf" parent="Geo" unique_id=256922399 instance=ExtResource("7_rr2q2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -4.5)
+[node name="ColumnThick5" parent="Geo" unique_id=488625961 instance=ExtResource("6_55vjj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 4.4748316, -8.5)
 
-[node name="ColumnThickHalf2" parent="Geo" unique_id=1246933082 instance=ExtResource("7_rr2q2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, -4.5)
+[node name="ColumnThick6" parent="Geo" unique_id=1687611556 instance=ExtResource("6_55vjj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 4.4748316, -8.5)
 
-[node name="ColumnThickHalf3" parent="Geo" unique_id=1360323265 instance=ExtResource("7_rr2q2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -19.5)
+[node name="ColumnThick7" parent="Geo" unique_id=363166257 instance=ExtResource("6_55vjj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 4.4748316, -15.5)
 
-[node name="ColumnThickHalf4" parent="Geo" unique_id=651368548 instance=ExtResource("7_rr2q2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, -19.5)
+[node name="ColumnThick8" parent="Geo" unique_id=616650624 instance=ExtResource("6_55vjj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 4.4748316, -15.5)
+
+[node name="ColumnThick9" parent="Geo" unique_id=2012414744 instance=ExtResource("6_55vjj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.541698, 0, -19.509235)
+
+[node name="ColumnThick10" parent="Geo" unique_id=678629831 instance=ExtResource("6_55vjj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.541698, 4.4748316, -19.509235)
+
+[node name="ColumnThick11" parent="Geo" unique_id=1665419427 instance=ExtResource("6_55vjj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.527357, 0, -19.476772)
+
+[node name="ColumnThick12" parent="Geo" unique_id=1028460379 instance=ExtResource("6_55vjj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.527357, 4.4748316, -19.476772)
+
+[node name="ColumnThick13" parent="Geo" unique_id=1308439150 instance=ExtResource("6_55vjj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.527357, 0, -4.5111275)
+
+[node name="ColumnThick14" parent="Geo" unique_id=359083239 instance=ExtResource("6_55vjj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.527357, 4.4748316, -4.5111275)
+
+[node name="ColumnThick15" parent="Geo" unique_id=1857332902 instance=ExtResource("6_55vjj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.557928, 0, -4.527359)
+
+[node name="ColumnThick16" parent="Geo" unique_id=1612734813 instance=ExtResource("6_55vjj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.557928, 4.4748316, -4.527359)
 
 [node name="Door" parent="." unique_id=1898324002 instance=ExtResource("8_g43yh")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -12.5)

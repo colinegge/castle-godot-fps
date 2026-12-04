@@ -84,7 +84,7 @@ func on_boundary_entered(body:PhysicsBody3D):
 			var ring := floori(float(i) / spawners.size())
 			var angle := TAU * float(i) / float(maxi(encounter.size() - spawners.size(), 1))
 			var offset := Vector3(cos(angle), 0, sin(angle)) * 1.5 * ring
-			track(spawners[i % spawners.size()].spawn(encounter[i], offset))
+			track(spawners[i % spawners.size()].spawn(encounter[i], offset, i == 0))
 		lock()
 		Game.encounter_started.emit()
 

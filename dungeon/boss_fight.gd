@@ -30,5 +30,5 @@ func on_split_burst() -> void:
 		spawn_wave.call_deferred(skeleton_scene, skeleton_spawners)
 
 func spawn_wave(enemy_scene: PackedScene, spawners: Array[Spawner]) -> void:
-	for spawner in spawners:
-		room.track(spawner.spawn(enemy_scene))
+	for i in spawners.size():
+		room.track(spawners[i].spawn(enemy_scene, Vector3.ZERO, i == 0))

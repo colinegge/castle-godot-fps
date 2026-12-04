@@ -15,8 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://blfy5p65t4u2a" path="res://effects/Particles_EnemyDed.tscn" id="14_gykpn"]
 [ext_resource type="Material" uid="uid://bon7vahcyvu21" path="res://enemies/monster_material_toon_mage.tres" id="17_h0ni0"]
 [ext_resource type="PackedScene" uid="uid://bxvl238unosv7" path="res://effects/spawn_effect.tscn" id="20_spawnfx"]
-[ext_resource type="AudioStream" uid="uid://jq23omiui6t5" path="res://sound/bark_mage.wav" id="31_bark"]
+[ext_resource type="AudioStream" uid="uid://b1omomsy3e4s1" path="res://sound/mage_chant.wav" id="31_bark"]
 [ext_resource type="AudioStream" uid="uid://b5wyeg3rcpg5f" path="res://sound/spell_emit.wav" id="32_attack"]
+[ext_resource type="AudioStream" uid="uid://dijcwq4cvwsn" path="res://sound/spawn.wav" id="33_spawn"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_snvff"]
 radius = 0.49388
@@ -80,6 +81,7 @@ hit_sound = ExtResource("11_db8mq")
 death_sound = ExtResource("10_xtxv8")
 attack_sound = ExtResource("32_attack")
 bark_sound = ExtResource("31_bark")
+spawn_sound = ExtResource("33_spawn")
 
 [node name="VisualEffects" type="Node" parent="." unique_id=546041990 node_paths=PackedStringArray("body", "visual_root")]
 script = ExtResource("12_8etru")

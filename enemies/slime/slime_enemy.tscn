@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://cdbvqv7p4fe8f" path="res://sound/slime_death.wav" id="30_death"]
 [ext_resource type="AudioStream" uid="uid://cu6vlq2lcoi5u" path="res://sound/bark_slime.wav" id="31_bark"]
 [ext_resource type="AudioStream" uid="uid://dx725pqbig51t" path="res://sound/slime_attack.wav" id="32_attack"]
+[ext_resource type="AudioStream" uid="uid://dijcwq4cvwsn" path="res://sound/spawn.wav" id="33_spawn"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_snvff"]
 radius = 0.5361328
@@ -71,6 +72,7 @@ hit_sound = ExtResource("11_fcdtr")
 death_sound = ExtResource("30_death")
 attack_sound = ExtResource("32_attack")
 bark_sound = ExtResource("31_bark")
+spawn_sound = ExtResource("33_spawn")
 
 [node name="VisualEffects" type="Node" parent="." unique_id=246703812 node_paths=PackedStringArray("body", "visual_root")]
 script = ExtResource("12_36hhn")
