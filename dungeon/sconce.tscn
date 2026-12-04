@@ -4,11 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://6hrpjj8d12yg" path="res://effects/fire_effect.tscn" id="2_v0ls8"]
 [ext_resource type="Script" uid="uid://dq1ogm4felej4" path="res://dungeon/sconce.gd" id="3_sconce"]
 
-[node name="Sconce" type="Node3D" unique_id=1354152953 node_paths=PackedStringArray("particles", "light", "flicker")]
+[node name="Sconce" type="Node3D" unique_id=1354152953 node_paths=PackedStringArray("particles", "light")]
 script = ExtResource("3_sconce")
 particles = NodePath("FireEffect/GPUParticles3D")
 light = NodePath("FireEffect/OmniLight3D")
-flicker = NodePath("FireEffect/AnimationPlayer")
 
 [node name="sconce_gfx" parent="." unique_id=1582855295 instance=ExtResource("1_n148u")]
 
@@ -18,8 +17,5 @@ flicker = NodePath("FireEffect/AnimationPlayer")
 light_color = Color(1, 0.6925599, 0.492899, 1)
 light_energy = 2.0
 omni_range = 15.0
-
-[node name="AnimationPlayer" parent="FireEffect" index="2" unique_id=267919577]
-speed_scale = 0.5
 
 [editable path="FireEffect"]

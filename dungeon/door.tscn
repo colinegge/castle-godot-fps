@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://d3svq1d8ln12a" path="res://dungeon/tiles/column_thin_half.tscn" id="4_sspll"]
 [ext_resource type="PackedScene" uid="uid://bukg1opntwytt" path="res://dungeon/tiles/column_thin.tscn" id="5_wvdrk"]
 [ext_resource type="PackedScene" uid="uid://ba0ds38ls8ptk" path="res://dungeon/sconce.tscn" id="6_ty580"]
+[ext_resource type="Shader" uid="uid://dgdxv7q001sgj" path="res://shaders/particle_dissolve.gdshader" id="7_fireshader"]
+[ext_resource type="Texture2D" uid="uid://dsfcm7p3icl31" path="res://effects/textures/fx_noise.png" id="8_firenoise"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_dddmh"]
 size = Vector3(2, 1, 0.45)
@@ -21,6 +23,69 @@ size = Vector3(3, 4, 0.356323)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_clearance"]
 size = Vector3(3, 4, 2.5)
+
+[sub_resource type="Gradient" id="Gradient_burn_purple"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(0.95, 0.85, 1, 1, 0.7, 0.2, 1, 1, 0.2, 0, 0.35, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_burn_purple"]
+gradient = SubResource("Gradient_burn_purple")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fire_purple"]
+render_priority = 0
+shader = ExtResource("7_fireshader")
+shader_parameter/noise_texture = ExtResource("8_firenoise")
+shader_parameter/noise_scale = 1.0
+shader_parameter/noise_scroll = Vector2(0, -0.6)
+shader_parameter/use_triplanar = false
+shader_parameter/triplanar_sharpness = 4.0
+shader_parameter/randomize_per_particle = true
+shader_parameter/use_vertex_color = true
+shader_parameter/emission_strength = 4.0
+shader_parameter/backlight = 0.0
+shader_parameter/dissolve_from_vertex_alpha = true
+shader_parameter/dissolve_amount = 0.0
+shader_parameter/edge_softness = 0.05
+shader_parameter/burn_edges = true
+shader_parameter/burn_gradient = SubResource("GradientTexture1D_burn_purple")
+shader_parameter/burn_width = 0.1
+shader_parameter/burn_emission = 3.0
+
+
+[sub_resource type="Gradient" id="Gradient_fire_purple"]
+offsets = PackedFloat32Array(0, 0.25, 0.6, 1)
+colors = PackedColorArray(0.95, 0.85, 1, 1, 0.75, 0.35, 1, 0.85, 0.5, 0.1, 0.9, 0.5, 0.2, 0.02, 0.4, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fire_purple"]
+gradient = SubResource("Gradient_fire_purple")
+
+[sub_resource type="Curve" id="Curve_fire_purple"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.25, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 3
+
+
+[sub_resource type="CurveTexture" id="CurveTexture_fire_purple"]
+curve = SubResource("Curve_fire_purple")
+
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fire_purple"]
+lifetime_randomness = 0.3
+emission_shape = 1
+emission_sphere_radius = 0.04
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 0.099999994
+initial_velocity_max = 0.5
+angular_velocity_min = -45.0
+angular_velocity_max = 45.0
+gravity = Vector3(0, 0.3, 0)
+scale_min = 0.03
+scale_max = 0.06
+scale_curve = SubResource("CurveTexture_fire_purple")
+color_ramp = SubResource("GradientTexture1D_fire_purple")
+
 
 [node name="Door" type="Node3D" unique_id=1898324002 node_paths=PackedStringArray("closed_door", "door_frame", "light", "sconces", "clearance")]
 transform = Transform3D(1, 0, -1.74846e-07, 0, 1, 0, 1.74846e-07, 0, 1, -1.04907e-06, 0, 4)
@@ -87,9 +152,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02408364e-07, 4.2006817, -
 [node name="SconceBase" parent="Sconce/sconce_gfx/Sconce" parent_id_path=PackedInt32Array(1354152953, 1582855295, 801993415) index="0" unique_id=1513655319]
 transform = Transform3D(1, 0, 0, 0, 0.2607746, 0, 0, 0, 1, 0, -0.08052635, 0)
 
+[node name="GPUParticles3D" parent="Sconce/FireEffect" parent_id_path=PackedInt32Array(1354152953, 507185821) index="0" unique_id=103450736]
+material_override = SubResource("ShaderMaterial_fire_purple")
+process_material = SubResource("ParticleProcessMaterial_fire_purple")
+
 [node name="OmniLight3D" parent="Sconce/FireEffect" parent_id_path=PackedInt32Array(1354152953, 507185821) index="1" unique_id=1556073560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.984895e-08, 0.1500001, -0.2851019)
 visible = false
+light_color = Color(0.7, 0.35, 1, 1)
 light_energy = 6.0
 omni_range = 17.188
 
