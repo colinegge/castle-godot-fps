@@ -5,5 +5,5 @@
 [node name="VictoryMenu" unique_id=836931095 instance=ExtResource("1_dead")]
 color = Color(0, 0, 0, 0)
 
-[node name="Label" parent="CenterContainer/VBoxContainer" index="0"]
+[node name="Label" parent="PixelContainer/PixelViewport/CenterContainer/VBoxContainer" index="0"]
 text = "TRIUMPH"

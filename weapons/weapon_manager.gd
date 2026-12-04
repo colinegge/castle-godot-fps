@@ -34,6 +34,7 @@ var switch_tween : Tween
 
 signal weapon_fired(weapon)
 signal weapon_unlocked(slot_index)
+signal weapon_changed(weapon: Weapon)
 	
 func init(_position:Node3D):
 	aim_position = _position
@@ -55,6 +56,7 @@ func init(_position:Node3D):
 	current_slot = default_weapon
 	current_weapon = weapons[default_weapon]
 	current_weapon.show()
+	weapon_changed.emit(current_weapon)
 
 func is_slot_available(slot_index:int) -> bool:
 	return slot_index >= 0 and slot_index < weapons.size() and weapon_slots.get(slot_index, false)
@@ -103,6 +105,7 @@ func on_lowered():
 	current_weapon.position = rest_positions[current_weapon] + lowered_offset
 	current_weapon.rotation = rest_rotations[current_weapon] + lowered_rotation
 	current_weapon.show()
+	weapon_changed.emit(current_weapon)
 #	if cur_weapon.has_method("set_active"):
 #		cur_weapon.set_active()
 #	else:
@@ -126,6 +129,7 @@ func unequip():
 		return
 	var weapon := current_weapon
 	current_weapon = null
+	weapon_changed.emit(null)
 	switch_tween = create_tween()
 	switch_tween.set_parallel()
 	switch_tween.tween_property(weapon, "position", rest_positions[weapon] + drop_offset, drop_duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)

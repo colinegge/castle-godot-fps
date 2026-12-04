@@ -1,0 +1,22 @@
+[gd_resource type="Theme" format=3 uid="uid://d2dsa0p71scic"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pad"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+
+[resource]
+default_font_size = 16
+Button/styles/disabled = SubResource("StyleBoxEmpty_pad")
+Button/styles/hover = SubResource("StyleBoxEmpty_pad")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_pad")
+Button/styles/normal = SubResource("StyleBoxEmpty_pad")
+Button/styles/pressed = SubResource("StyleBoxEmpty_pad")
+HeaderLabel/base_type = &"Label"
+HeaderLabel/font_sizes/font_size = 64
+OptionButton/styles/disabled = SubResource("StyleBoxEmpty_pad")
+OptionButton/styles/hover = SubResource("StyleBoxEmpty_pad")
+OptionButton/styles/hover_pressed = SubResource("StyleBoxEmpty_pad")
+OptionButton/styles/normal = SubResource("StyleBoxEmpty_pad")
+OptionButton/styles/pressed = SubResource("StyleBoxEmpty_pad")

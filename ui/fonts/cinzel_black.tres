@@ -1,4 +1,4 @@
-[gd_resource type="FontVariation" format=3]
+[gd_resource type="FontVariation" format=3 uid="uid://cstp7qlp1re2l"]
 
 [ext_resource type="FontFile" uid="uid://wh7aujwahcjj" path="res://ui/fonts/Cinzel-Variable.ttf" id="1_nsj4a"]
 
@@ -6,4 +6,7 @@
 base_font = ExtResource("1_nsj4a")
 variation_opentype = {
 2003265652: 900
+}
+opentype_features = {
+1667329140: 0
 }

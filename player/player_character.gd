@@ -14,6 +14,7 @@ signal player_died
 @onready var aim_position := $Head/Camera/FirePoint
 @onready var weapon_viewport : SubViewport = $Head/Camera/SubViewportContainer/WeaponViewport
 @onready var palette_overlay : ColorRect = $Head/Camera/CanvasLayer/ColorRect
+@onready var crosshair : Control = $Head/Camera/Crosshair
 
 @export var ascend_acceleration := 4.0
 
@@ -32,6 +33,7 @@ func _ready() -> void:
 	camera.top_level = true
 	update_camera_transform()
 
+	weapon_manager.weapon_changed.connect(_on_weapon_changed)
 	weapon_manager.init(aim_position)
 	health.health_changed.connect(took_damage)
 	health.health_depleted.connect(die)
@@ -49,6 +51,9 @@ func _ready() -> void:
 	player_input.input_switch_to_weapon.connect(weapon_manager.switch_to_weapon)
 	player_input.input_cycle_weapon.connect(weapon_manager.cycle_weapon)
 	
+func _on_weapon_changed(weapon: Weapon) -> void:
+	crosshair.visible = weapon != null and weapon.show_crosshair
+
 func update_direction(input_dir : Vector2) -> void:
 	move_input = input_dir
 

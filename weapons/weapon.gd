@@ -12,6 +12,7 @@ class_name Weapon
 @export var recoil_force := 0.2
 @export var attack_animation := &"LightFlash"
 @export_flags_3d_render var view_layers := 2
+@export var show_crosshair := true
 
 var aim_position : Node3D
 @onready var animation_player : AnimationPlayer = $AnimationPlayer

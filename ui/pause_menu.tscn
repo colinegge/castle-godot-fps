@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://dwygvieydbisf"]
 
 [ext_resource type="Script" uid="uid://cfgqdlebs23le" path="res://ui/pause_menu.gd" id="2_e75ey"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_5a7de"]
-font_size = 256
+[ext_resource type="Theme" path="res://ui/pixel_menu_theme.tres" id="3_pxthm"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_nwd2g"]
 action = &"ui_cancel"
@@ -12,7 +10,7 @@ pressed = true
 [sub_resource type="Shortcut" id="Shortcut_6ka5p"]
 events = [SubResource("InputEventAction_nwd2g")]
 
-[node name="PauseMenu" type="ColorRect" unique_id=806906959 node_paths=PackedStringArray("play_button", "restart_button", "quit_button", "settings_button")]
+[node name="PauseMenu" type="ColorRect" unique_id=806906959 node_paths=PackedStringArray("pixel_viewport", "play_button", "restart_button", "quit_button", "settings_button")]
 process_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,63 +21,73 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 color = Color(0, 0, 0, 0.392157)
 script = ExtResource("2_e75ey")
-play_button = NodePath("CenterContainer/VBoxContainer/ResumeButton")
-restart_button = NodePath("CenterContainer/VBoxContainer/RestartButton")
-quit_button = NodePath("CenterContainer/VBoxContainer/QuitButton")
-settings_button = NodePath("CenterContainer/VBoxContainer/SettingsButton")
+pixel_viewport = NodePath("PixelContainer/PixelViewport")
+play_button = NodePath("PixelContainer/PixelViewport/CenterContainer/VBoxContainer/ResumeButton")
+restart_button = NodePath("PixelContainer/PixelViewport/CenterContainer/VBoxContainer/RestartButton")
+quit_button = NodePath("PixelContainer/PixelViewport/CenterContainer/VBoxContainer/QuitButton")
+settings_button = NodePath("PixelContainer/PixelViewport/CenterContainer/VBoxContainer/SettingsButton")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1246542466]
+[node name="PixelContainer" type="SubViewportContainer" parent="."]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+stretch = true
+stretch_shrink = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=271115000]
+[node name="PixelViewport" type="SubViewport" parent="PixelContainer"]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="CenterContainer" type="CenterContainer" parent="PixelContainer/PixelViewport" unique_id=1246542466]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_pxthm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PixelContainer/PixelViewport/CenterContainer" unique_id=271115000]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2000065755]
+[node name="Label" type="Label" parent="PixelContainer/PixelViewport/CenterContainer/VBoxContainer" unique_id=2000065755]
 layout_mode = 2
+theme_type_variation = &"HeaderLabel"
 text = "PAUSED"
-label_settings = SubResource("LabelSettings_5a7de")
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="CenterContainer/VBoxContainer" unique_id=429949069]
-visible = false
-layout_mode = 2
-
-[node name="ResumeButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1558366415]
-custom_minimum_size = Vector2(600, 0)
+[node name="ResumeButton" type="Button" parent="PixelContainer/PixelViewport/CenterContainer/VBoxContainer" unique_id=1558366415]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 48
 shortcut = SubResource("Shortcut_6ka5p")
 text = "RESUME"
 
-[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1309853614]
-custom_minimum_size = Vector2(600, 0)
+[node name="RestartButton" type="Button" parent="PixelContainer/PixelViewport/CenterContainer/VBoxContainer" unique_id=1309853614]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 48
 text = "RESTART"
 
-[node name="SettingsButton" type="Button" parent="CenterContainer/VBoxContainer"]
-custom_minimum_size = Vector2(600, 0)
+[node name="SettingsButton" type="Button" parent="PixelContainer/PixelViewport/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 48
 text = "SETTINGS"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1202948117]
-custom_minimum_size = Vector2(600, 0)
+[node name="QuitButton" type="Button" parent="PixelContainer/PixelViewport/CenterContainer/VBoxContainer" unique_id=1202948117]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 48
 text = "QUIT"

@@ -10,6 +10,7 @@ signal closed
 @export var back_button : Button
 
 func _ready() -> void:
+	super()
 	sensitivity_slider.value_changed.connect(_on_sensitivity_changed)
 	quantize_toggle.toggled.connect(Settings.set_quantize)
 	resolution_option.item_selected.connect(func(index: int): Settings.set_retro_resolution(index == 0))
