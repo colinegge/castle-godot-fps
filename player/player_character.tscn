@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://cwx13qv7a6alg" path="res://weapons/melee.tscn" id="18_melee"]
 [ext_resource type="Script" uid="uid://tky3bed7w5mq" path="res://player/footsteps.gd" id="19_steps"]
 [ext_resource type="AudioStream" uid="uid://1ibye47o5oc5" path="res://sound/footsteps_randomizer.tres" id="20_steps"]
+[ext_resource type="PackedScene" path="res://ui/health_bar.tscn" id="20_hpbar"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oxq4l"]
 shader = ExtResource("9_s74f4")
@@ -58,6 +59,9 @@ offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="HealthBar" parent="Head/Camera" node_paths=PackedStringArray("health") instance=ExtResource("20_hpbar")]
+health = NodePath("../../../Health")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Head/Camera" unique_id=637449006]
 texture_filter = 1

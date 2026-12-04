@@ -25,3 +25,9 @@ func take_damage(info: DamageInfo):
 	damaged.emit(info)
 	if hp <= 0:
 		health_depleted.emit()
+
+func refill() -> void:
+	if hp <= 0:
+		return
+	hp = start_hp
+	health_changed.emit()

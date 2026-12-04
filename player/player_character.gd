@@ -35,7 +35,7 @@ func _ready() -> void:
 
 	weapon_manager.weapon_changed.connect(_on_weapon_changed)
 	weapon_manager.init(aim_position)
-	health.health_changed.connect(took_damage)
+	health.damaged.connect(took_damage)
 	health.health_depleted.connect(die)
 	
 	Settings.changed.connect(apply_settings)
@@ -82,7 +82,7 @@ func _physics_process(delta: float) -> void:
 	set_direction((Basis(Vector3.UP, yaw) * Vector3(move_input.x, 0, move_input.y)).normalized())
 	super(delta)
 
-func took_damage() -> void:
+func took_damage(_info: DamageInfo) -> void:
 	sound.on_hit()
 	
 func die() -> void:

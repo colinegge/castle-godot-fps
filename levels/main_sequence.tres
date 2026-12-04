@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://weapons/machine_gun_pickup.tscn" id="10_machine_gun_pickup"]
 [ext_resource type="PackedScene" uid="uid://8qsrbnhdd82f" path="res://dungeon/rooms/boss_arena.tscn" id="11_boss_arena"]
 [ext_resource type="PackedScene" uid="uid://dqloflnxjf7fw" path="res://dungeon/rooms/cross.tscn" id="12_cross"]
+[ext_resource type="PackedScene" uid="uid://brrbmjp8v58jk" path="res://weapons/health_pickup.tscn" id="13_health_pickup"]
 
 [sub_resource type="Resource" id="RoomOverride_1"]
 script = ExtResource("2_override")
@@ -30,6 +31,7 @@ reward = ExtResource("9_shotgun_pickup")
 script = ExtResource("2_override")
 enemies = Array[PackedScene]([ExtResource("6_bigger_slime")])
 room_scene = ExtResource("12_cross")
+reward = ExtResource("13_health_pickup")
 
 [sub_resource type="Resource" id="RoomOverride_6"]
 script = ExtResource("2_override")

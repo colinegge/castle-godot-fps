@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://brrbmjp8v58jk"]
+
+[ext_resource type="Script" uid="uid://dduwbwrebuyrw" path="res://weapons/health_pickup.gd" id="1_hpick"]
+[ext_resource type="PackedScene" uid="uid://c32igk0tlw2kk" path="res://models/bottle.glb" id="1_rqsed"]
+[ext_resource type="Material" uid="uid://bu5j6hhb17wyi" path="res://materials/bottle.tres" id="2_egoys"]
+[ext_resource type="Material" uid="uid://d3eml4u6q6j6y" path="res://components/red.tres" id="3_d8f41"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pickup"]
+radius = 0.8
+
+[node name="HealthPickup" type="Area3D" unique_id=1030655143 node_paths=PackedStringArray("model", "light")]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_hpick")
+color = Color(1, 0.2, 0.2, 1)
+model = NodePath("Model")
+light = NodePath("Model/OmniLight3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1160973290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("SphereShape3D_pickup")
+
+[node name="Model" type="Node3D" parent="." unique_id=1347643439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Model" unique_id=1819960361]
+light_energy = 1.5
+omni_range = 3.0
+
+[node name="bottle" parent="Model" unique_id=812711464 instance=ExtResource("1_rqsed")]
+transform = Transform3D(0.9396926, 0.34202015, 0, -0.34202015, 0.9396926, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Bottle" parent="Model/bottle" index="0" unique_id=602390693]
+material_override = ExtResource("2_egoys")
+
+[node name="Potion" parent="Model/bottle/Bottle" index="0" unique_id=432936351]
+material_override = ExtResource("3_d8f41")
+
+[editable path="Model/bottle"]
