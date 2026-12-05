@@ -18,12 +18,15 @@ var reward : PackedScene
 var alive_enemies := 0
 
 var hasSpawned := false
+var boss_room_entered := false
 
 func initialize() -> void:
 	boundary = $Boundary as Area3D
 	if encounter_trigger == null:
 		encounter_trigger = boundary
 	encounter_trigger.body_entered.connect(on_boundary_entered)
+	if boss_fight:
+		boundary.body_entered.connect(on_boss_room_entered)
 	for child in get_children():
 		if(child is Door):
 			doors.append(child as Door)
@@ -76,6 +79,7 @@ func on_boundary_entered(body:PhysicsBody3D):
 			boss_fight.start(self)
 			lock()
 			Game.encounter_started.emit()
+			Game.boss_fight_started.emit()
 			return
 		if encounter.is_empty():
 			clear()
@@ -87,6 +91,12 @@ func on_boundary_entered(body:PhysicsBody3D):
 			track(spawners[i % spawners.size()].spawn(encounter[i], offset, i == 0))
 		lock()
 		Game.encounter_started.emit()
+
+func on_boss_room_entered(body: PhysicsBody3D) -> void:
+	if boss_room_entered or not body is PlayerCharacter:
+		return
+	boss_room_entered = true
+	Game.boss_room_entered.emit()
 
 func spawn_reward() -> Node3D:
 	if reward == null:

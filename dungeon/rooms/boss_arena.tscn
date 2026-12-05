@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://c56odn030mb2y" path="res://dungeon/tiles/wall.tscn" id="wall"]
 
 [sub_resource type="BoxShape3D" id="boundary_shape"]
-size = Vector3(34.5, 10, 34.5)
+size = Vector3(34.5, 10, 64.80127)
 
 [sub_resource type="BoxShape3D" id="pit_trigger_shape"]
 size = Vector3(25, 3, 25)
@@ -872,7 +872,7 @@ collision_layer = 8
 collision_mask = 10
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary" unique_id=1297084286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 5, -17.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 5, -2.3493652)
 shape = SubResource("boundary_shape")
 
 [node name="PitTrigger" type="Area3D" parent="." unique_id=1982186597]

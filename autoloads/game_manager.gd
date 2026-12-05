@@ -8,6 +8,8 @@ signal dungeon_cleared
 signal encounter_started
 signal exits_opened
 signal run_started
+signal boss_room_entered
+signal boss_fight_started
 
 @export var levels : Array[String]
 @export var start_immediately : bool = true
