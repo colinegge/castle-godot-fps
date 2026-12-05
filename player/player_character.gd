@@ -23,6 +23,7 @@ var pitch := 0.0
 var move_input := Vector2.ZERO
 var camera_offset : Vector3
 var ascending := false
+var ascend_stop_height := INF
 
 func _ready() -> void:
 	camera_offset = head.position + camera.position
@@ -76,8 +77,7 @@ func _process(_delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if ascending:
-		velocity = Vector3(0.0, velocity.y + ascend_acceleration * delta, 0.0)
-		global_position += velocity * delta
+		ascend_step(delta)
 		return
 	set_direction((Basis(Vector3.UP, yaw) * Vector3(move_input.x, 0, move_input.y)).normalized())
 	super(delta)
@@ -97,6 +97,21 @@ func ascend() -> void:
 	velocity = Vector3.ZERO
 	collision_layer = 0
 	collision_mask = 0
+	var stop := get_tree().get_first_node_in_group("AscendStop") as Node3D
+	if stop:
+		ascend_stop_height = stop.global_position.y
+
+func ascend_step(delta: float) -> void:
+	var remaining := ascend_stop_height - global_position.y
+	if remaining <= 0.01:
+		velocity = Vector3.ZERO
+		return
+	var speed := velocity.y
+	var braking := speed * speed / (2.0 * remaining)
+	var acceleration := -braking if braking >= ascend_acceleration else ascend_acceleration
+	speed = maxf(speed + acceleration * delta, 0.5)
+	global_position.y = minf(global_position.y + speed * delta, ascend_stop_height)
+	velocity = Vector3(0.0, speed, 0.0)
 
 func release_control() -> void:
 	move_input = Vector2.ZERO

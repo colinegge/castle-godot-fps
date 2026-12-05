@@ -508,7 +508,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.058144, 2.5, -1.2014198)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.154135, 12.902948, -12.389381)
 
 [node name="Sconce8" parent="Sconces" unique_id=61502090 instance=ExtResource("sconce_ext")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.058144, 12.902948, -1.2014198)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.058144, 12.902948, -0.4250784)
 
 [node name="Sconce3" parent="Sconces" unique_id=41155396 instance=ExtResource("sconce_ext")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 12.5, -19.395)
