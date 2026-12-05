@@ -10,6 +10,7 @@ signal damaged(info: DamageInfo)
 
 var hp : float
 var hitboxes : Array
+var invulnerable := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -17,7 +18,7 @@ func _ready():
 
 	
 func take_damage(info: DamageInfo):
-	if hp <= 0:
+	if hp <= 0 or invulnerable:
 		return
 
 	hp = maxf(hp - info.amount, 0)

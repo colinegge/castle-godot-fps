@@ -6,6 +6,7 @@ class_name SpawnOnDeath
 @export var count := 3
 @export var spread := 1.5
 @export var split_sound : AudioStream
+@export var split_volume_db := 6.0
 
 func _ready() -> void:
 	enemy.health.health_depleted.connect(spawn_all)
@@ -14,7 +15,7 @@ func spawn_all() -> void:
 	var container := enemy.get_parent()
 	var origin := enemy.global_position
 	if split_sound:
-		OneShotSound.play_at(split_sound, origin, container)
+		OneShotSound.play_at(split_sound, origin, container, split_volume_db)
 	for i in count:
 		var angle := TAU * float(i) / float(count)
 		var point := snap_to_navmesh(origin + Vector3(cos(angle), 0, sin(angle)) * spread, origin.y)

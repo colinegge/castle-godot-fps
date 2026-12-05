@@ -16,11 +16,12 @@
 [ext_resource type="Script" uid="uid://doh2hxm2bqr6j" path="res://player/player_input.gd" id="15_oe6ka"]
 [ext_resource type="PackedScene" uid="uid://cwx13qv7a6alg" path="res://weapons/melee.tscn" id="18_melee"]
 [ext_resource type="Script" uid="uid://tky3bed7w5mq" path="res://player/footsteps.gd" id="19_steps"]
-[ext_resource type="AudioStream" uid="uid://1ibye47o5oc5" path="res://sound/footsteps_randomizer.tres" id="20_steps"]
 [ext_resource type="PackedScene" path="res://ui/health_bar.tscn" id="20_hpbar"]
+[ext_resource type="AudioStream" uid="uid://1ibye47o5oc5" path="res://sound/footsteps_randomizer.tres" id="20_steps"]
 [ext_resource type="AudioStream" uid="uid://b1bv36ykhegyg" path="res://sound/impact_thud.wav" id="21_thud"]
 [ext_resource type="AudioStream" uid="uid://b4tqx4fdkycd3" path="res://sound/grunt.wav" id="22_grunt"]
 [ext_resource type="AudioStream" uid="uid://dmgeainwi5qpr" path="res://sound/grunt_death.wav" id="23_gruntdeath"]
+[ext_resource type="Script" uid="uid://dwbpujwsmdk7q" path="res://ui/damage_vignette.gd" id="24_vignette"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oxq4l"]
 shader = ExtResource("9_s74f4")
@@ -61,7 +62,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="HealthBar" parent="Head/Camera" node_paths=PackedStringArray("health") instance=ExtResource("20_hpbar")]
+[node name="HealthBar" parent="Head/Camera" unique_id=1440609660 node_paths=PackedStringArray("health") instance=ExtResource("20_hpbar")]
 health = NodePath("../../../Health")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Head/Camera" unique_id=637449006]
@@ -125,6 +126,16 @@ transform = Transform3D(1.0000004, 0, 0, 0, 0.9999998, 0, 0, 0, 1.0000001, 0.095
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Head/Camera" unique_id=1025799780]
 
+[node name="DamageVignette" type="ColorRect" parent="Head/Camera/CanvasLayer" unique_id=681164481 node_paths=PackedStringArray("health")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("24_vignette")
+health = NodePath("../../../../Health")
+
 [node name="ColorRect" type="ColorRect" parent="Head/Camera/CanvasLayer" unique_id=987908478]
 material = SubResource("ShaderMaterial_oxq4l")
 use_parent_material = true
@@ -166,12 +177,14 @@ stream = ExtResource("9_pqu64")
 bus = &"SFX"
 
 [node name="SoundEffects" type="AudioStreamPlayer3D" parent="." unique_id=302006811]
+volume_db = 9.82
+max_db = 6.0
 bus = &"SFX"
 script = ExtResource("12_iejsq")
 hit_sound = ExtResource("21_thud")
 death_sound = ExtResource("23_gruntdeath")
 yell_sound = ExtResource("22_grunt")
-yell_chance = 0.25
+yell_chance = 0.395
 
 [node name="Footsteps" type="AudioStreamPlayer" parent="." unique_id=1739265041 node_paths=PackedStringArray("body")]
 stream = ExtResource("20_steps")

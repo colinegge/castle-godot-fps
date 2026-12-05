@@ -93,6 +93,7 @@ func die() -> void:
 
 func ascend() -> void:
 	release_control()
+	health.invulnerable = true
 	ascending = true
 	velocity = Vector3.ZERO
 	collision_layer = 0

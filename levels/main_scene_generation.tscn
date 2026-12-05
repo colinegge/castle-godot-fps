@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://brkus0pug5txd" path="res://dungeon/rooms/room_tall.tscn" id="4_8w8a5"]
 [ext_resource type="PackedScene" uid="uid://c20dljvabthii" path="res://dungeon/rooms/atrium.tscn" id="5_qhbi2"]
 [ext_resource type="PackedScene" uid="uid://dlt4h5hjpbjnl" path="res://player/player_character.tscn" id="6_pabkv"]
-[ext_resource type="Resource" uid="uid://dgxauglruyrde" path="res://levels/boss_sequence.tres" id="14_xk25s"]
+[ext_resource type="Resource" uid="uid://d2u5tnj1d3yck" path="res://levels/main_sequence.tres" id="14_xk25s"]
 [ext_resource type="PackedScene" uid="uid://bie2wqhba1pdf" path="res://enemies/skeleton/skeleton_enemy.tscn" id="22_skeleton"]
 [ext_resource type="PackedScene" uid="uid://cw0wpx27754st" path="res://enemies/slime/slime_enemy.tscn" id="23_slime"]
 [ext_resource type="PackedScene" uid="uid://ulp8kw70xy21" path="res://enemies/mage/mage_enemy.tscn" id="24_mage"]

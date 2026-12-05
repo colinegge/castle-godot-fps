@@ -2,6 +2,7 @@ extends AudioStreamPlayer3D
 class_name SoundEffects
 
 @export var hit_sound : AudioStream
+@export var hit_volume_db := 0.0
 @export var death_sound : AudioStream
 @export var attack_sound : AudioStream
 @export var yell_sound : AudioStream
@@ -24,16 +25,16 @@ func _ready() -> void:
 		add_child(bark_timer)
 		on_bark.call_deferred()
 
-func play_sound(sound: AudioStream) -> int:
+func play_sound(sound: AudioStream, sound_volume_db := 0.0) -> int:
 	if sound == null:
 		return -1
 	if not playing or playback == null:
 		play()
 		playback = get_stream_playback()
-	return playback.play_stream(sound)
+	return playback.play_stream(sound, 0.0, sound_volume_db)
 
 func on_hit() -> void:
-	play_sound(hit_sound)
+	play_sound(hit_sound, hit_volume_db)
 	if randf() < yell_chance:
 		play_sound(yell_sound)
 
