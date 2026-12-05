@@ -2,8 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://dwxxune2vcpet" path="res://models/updated/Window_-col.glb" id="1_model"]
 [ext_resource type="Material" uid="uid://b1hw5kibr0tij" path="res://dungeon/materials/stone_wall.tres" id="2_material"]
+[ext_resource type="Material" path="res://effects/background_builder/fake_sky_window.tres" id="3_fakesky"]
 
-[node name="Window" instance=ExtResource("1_model")]
+[sub_resource type="PlaneMesh" id="PlaneMesh_hmnv6"]
 
-[node name="Window " parent="." index="0"]
+[node name="Window" unique_id=517409423 instance=ExtResource("1_model")]
+
+[node name="Window " parent="." index="0" unique_id=1866079279]
 surface_material_override/0 = ExtResource("2_material")
+
+[node name="FakeSkyCube" type="MeshInstance3D" parent="." index="1" unique_id=766963566]
+transform = Transform3D(-5.1666927e-08, 1, 0, -1.1820015, -4.371139e-08, 0, 0, 0, 1, 0.11780548, 2.396306, -2.4444172)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_hmnv6")
+surface_material_override/0 = ExtResource("3_fakesky")

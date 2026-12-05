@@ -1,0 +1,27 @@
+[remap]
+
+importer="cubemap_texture"
+type="CompressedCubemap"
+uid="uid://dfyy8bymdikub"
+path="res://.godot/imported/background_cubemap.png-58f56bc91cff6c9febac1e8302e67297.ccube"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://effects/background_builder/background_cubemap.png"
+dest_files=["res://.godot/imported/background_cubemap.png-58f56bc91cff6c9febac1e8302e67297.ccube"]
+
+[params]
+
+compress/mode=1
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/arrangement=2
