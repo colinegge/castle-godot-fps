@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dbk5wab3gd7of"]
 
 [ext_resource type="Shader" uid="uid://konhs0d3sph4" path="res://effects/background_builder/fake_sky_window.gdshader" id="1_shader"]
 [ext_resource type="CompressedCubemap" uid="uid://dfyy8bymdikub" path="res://effects/background_builder/background_cubemap.png" id="2_cube"]
@@ -7,6 +7,6 @@
 render_priority = 0
 shader = ExtResource("1_shader")
 shader_parameter/sky_cubemap = ExtResource("2_cube")
-shader_parameter/yaw_degrees = 0.0
+shader_parameter/degrees = 0.0
 shader_parameter/tint = Color(1, 1, 1, 1)
 shader_parameter/energy = 1.0

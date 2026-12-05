@@ -6,6 +6,9 @@
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_hmnv6"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_opening"]
+size = Vector3(0.5, 2.2, 1.8)
+
 [node name="Window" unique_id=517409423 instance=ExtResource("1_model")]
 
 [node name="Window " parent="." index="0" unique_id=1866079279]
@@ -16,3 +19,9 @@ transform = Transform3D(-5.1666927e-08, 1, 0, -1.1820015, -4.371139e-08, 0, 0, 0
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_hmnv6")
 surface_material_override/0 = ExtResource("3_fakesky")
+
+[node name="OpeningBlocker" type="StaticBody3D" parent="." index="2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OpeningBlocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.47, -2.5)
+shape = SubResource("BoxShape3D_opening")

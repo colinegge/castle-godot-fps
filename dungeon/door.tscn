@@ -51,7 +51,6 @@ shader_parameter/burn_gradient = SubResource("GradientTexture1D_burn_purple")
 shader_parameter/burn_width = 0.1
 shader_parameter/burn_emission = 3.0
 
-
 [sub_resource type="Gradient" id="Gradient_fire_purple"]
 offsets = PackedFloat32Array(0, 0.25, 0.6, 1)
 colors = PackedColorArray(0.95, 0.85, 1, 1, 0.75, 0.35, 1, 0.85, 0.5, 0.1, 0.9, 0.5, 0.2, 0.02, 0.4, 0)
@@ -63,10 +62,8 @@ gradient = SubResource("Gradient_fire_purple")
 _data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.25, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
 point_count = 3
 
-
 [sub_resource type="CurveTexture" id="CurveTexture_fire_purple"]
 curve = SubResource("Curve_fire_purple")
-
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fire_purple"]
 lifetime_randomness = 0.3
@@ -85,7 +82,6 @@ scale_min = 0.03
 scale_max = 0.06
 scale_curve = SubResource("CurveTexture_fire_purple")
 color_ramp = SubResource("GradientTexture1D_fire_purple")
-
 
 [node name="Door" type="Node3D" unique_id=1898324002 node_paths=PackedStringArray("closed_door", "door_frame", "light", "sconces", "clearance")]
 transform = Transform3D(1, 0, -1.74846e-07, 0, 1, 0, 1.74846e-07, 0, 1, -1.04907e-06, 0, 4)
@@ -161,7 +157,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.984895e-08, 0.1500001, -0.
 visible = false
 light_color = Color(0.7, 0.35, 1, 1)
 light_energy = 6.0
-omni_range = 17.188
+omni_range = 12.0
 
 [editable path="Sconce"]
 [editable path="Sconce/sconce_gfx"]

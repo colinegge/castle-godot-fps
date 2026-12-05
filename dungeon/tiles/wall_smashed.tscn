@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://xrivkeg4d6ma"]
+
+[ext_resource type="PackedScene" uid="uid://ciflhysfuwl6u" path="res://models/Wall_Smashed.glb" id="1_lhpqn"]
+[ext_resource type="Material" uid="uid://b1hw5kibr0tij" path="res://dungeon/materials/stone_wall.tres" id="2_j30wn"]
+[ext_resource type="Material" uid="uid://dbk5wab3gd7of" path="res://effects/background_builder/fake_sky_window.tres" id="3_j30wn"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qwnia"]
+
+[node name="Wall_Smashed2" unique_id=704634079 instance=ExtResource("1_lhpqn")]
+
+[node name="Wall_Smashed" parent="." index="0" unique_id=574639084]
+material_override = ExtResource("2_j30wn")
+surface_material_override/0 = ExtResource("2_j30wn")
+
+[node name="FakeSkyCube" type="MeshInstance3D" parent="Wall_Smashed" index="0" unique_id=1919148364]
+transform = Transform3D(-1.0333385e-07, 1, 0, -2.364003, -4.371139e-08, 0, 0, 0, 2.3000002, 0.11780548, 2.396306, -2.4444172)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_qwnia")
+surface_material_override/0 = ExtResource("3_j30wn")

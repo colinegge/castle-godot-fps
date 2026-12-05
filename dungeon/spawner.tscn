@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://cusv3ge1us8n0"]
+[gd_scene format=3 uid="uid://cusv3ge1us8n0"]
 
 [ext_resource type="Script" uid="uid://pi5h6noirw6i" path="res://dungeon/spawner.gd" id="1_d8qbd"]
 [ext_resource type="Material" uid="uid://cy3gss6ho8iyb" path="res://materials/orange_checker.tres" id="4_bw5d2"]
@@ -7,10 +7,10 @@
 [sub_resource type="CylinderMesh" id="CylinderMesh_hqsdn"]
 height = 0.103
 
-[node name="Spawner" type="Node3D"]
+[node name="Spawner" type="Node3D" unique_id=1568562781]
 script = ExtResource("1_d8qbd")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=742836050]
 mesh = SubResource("CylinderMesh_hqsdn")
 surface_material_override/0 = ExtResource("4_bw5d2")
 script = ExtResource("5_rynk5")
