@@ -20,6 +20,7 @@ radius = 1.7392578
 height = 3.7338922
 
 [node name="BiggestSlime" unique_id=1017302864 instance=ExtResource("1_base")]
+attack_damage = 20.0
 move_speed = 6
 
 [node name="InsideAttackRange" parent="SkeletonBehavior/Chase" parent_id_path=PackedInt32Array(286301534, 245191302) index="0" unique_id=1469673249]

@@ -6,6 +6,7 @@ class_name ProjectileLauncher
 
 func launch_projectile_at_target():
 	var projectile = projectile_scene.instantiate() as Projectile
+	projectile.attacker = enemy
 	get_tree().current_scene.add_child(projectile)
 	
 	projectile.start(global_position, enemy.aggro_target.global_position)

@@ -11,10 +11,13 @@ func _ready() -> void:
 	$CollisionShape3D.shape.radius = radius
 
 func _explode() -> void:
+	var attacker : Node = owner.attacker if owner is Projectile else self
 	for area in get_overlapping_areas():
 		if area is Hitbox:
 			var direction := global_position.direction_to(area.global_position)
-			area.hit(DamageInfo.new(damage, self, area.global_position, direction, DamageInfo.Type.EXPLOSION))
+			var info := DamageInfo.new(damage, self, area.global_position, direction, DamageInfo.Type.EXPLOSION)
+			info.attacker = attacker
+			area.hit(info)
 			
 	var force_dir : Vector3
 	var random_vector : Vector3

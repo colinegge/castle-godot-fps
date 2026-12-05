@@ -13,7 +13,7 @@
 [ext_resource type="CompressedTexture3D" uid="uid://bc1iy4iy2txt4" path="res://dungeon/rooms/sdf/hall.GPUParticlesCollisionSDF3D_data.exr" id="sdf_data"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fenfk"]
-size = Vector3(14.5, 10, 24.5)
+size = Vector3(14.5, 15, 24.5)
 
 [node name="Gen_Hall" type="Node3D" unique_id=1926324043]
 script = ExtResource("1_2ghqp")
@@ -192,6 +192,54 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 4.4674125, -17)
 [node name="ColumnThick12" parent="Geo" unique_id=1317245821 instance=ExtResource("6_p51br")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 4.4674125, -17)
 
+[node name="Wall_Top1" parent="Geo" unique_id=2009184171 instance=ExtResource("3_crrfn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -20)
+
+[node name="Wall_Top2" parent="Geo" unique_id=42882480 instance=ExtResource("3_crrfn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -15)
+
+[node name="Wall_Top3" parent="Geo" unique_id=373455865 instance=ExtResource("3_crrfn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -10)
+
+[node name="Wall_Top4" parent="Geo" unique_id=1695424584 instance=ExtResource("3_crrfn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -5)
+
+[node name="Wall_Top5" parent="Geo" unique_id=1060485606 instance=ExtResource("3_crrfn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+
+[node name="Wall_Top6" parent="Geo" unique_id=446018367 instance=ExtResource("3_crrfn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 10, -25)
+
+[node name="Wall_Top7" parent="Geo" unique_id=1240349939 instance=ExtResource("3_crrfn")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 10, 0)
+
+[node name="Wall_Top8" parent="Geo" unique_id=1979524955 instance=ExtResource("3_crrfn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, 10, -25)
+
+[node name="Wall_Top9" parent="Geo" unique_id=115410671 instance=ExtResource("3_crrfn")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 10, 0)
+
+[node name="Wall_Top10" parent="Geo" unique_id=2102689639 instance=ExtResource("3_crrfn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10, 10, -25)
+
+[node name="Wall_Top11" parent="Geo" unique_id=317866496 instance=ExtResource("3_crrfn")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15, 10, 0)
+
+[node name="Wall_Top12" parent="Geo" unique_id=445617376 instance=ExtResource("3_crrfn")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15, 10, -25)
+
+[node name="Wall_Top13" parent="Geo" unique_id=1548821828 instance=ExtResource("3_crrfn")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15, 10, -20)
+
+[node name="Wall_Top14" parent="Geo" unique_id=250502612 instance=ExtResource("3_crrfn")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15, 10, -15)
+
+[node name="Wall_Top15" parent="Geo" unique_id=1058994340 instance=ExtResource("3_crrfn")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15, 10, -10)
+
+[node name="Wall_Top16" parent="Geo" unique_id=1997888824 instance=ExtResource("3_crrfn")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15, 10, -5)
+
 [node name="Door" parent="." unique_id=1898324002 instance=ExtResource("7_t5epu")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -7.5)
 
@@ -216,6 +264,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -20)
 [node name="Spawner4" parent="." unique_id=713704794 instance=ExtResource("8_hecvo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -21)
 
+[node name="Spawner5" parent="." instance=ExtResource("8_hecvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -14.5)
+
+[node name="Spawner6" parent="." instance=ExtResource("8_hecvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -15)
+
+[node name="Spawner7" parent="." instance=ExtResource("8_hecvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -3)
+
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1336294220]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.5037055, 9.516013, -7.501897)
 light_energy = 6.989
@@ -235,12 +292,12 @@ collision_layer = 8
 collision_mask = 10
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary" unique_id=1881428504]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 5, -12.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 7.5, -12.5)
 shape = SubResource("BoxShape3D_fenfk")
 
 [node name="GPUParticlesCollisionSDF3D" type="GPUParticlesCollisionSDF3D" parent="." unique_id=847100163]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 5, -12.5)
-size = Vector3(15, 10, 25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 7.5, -12.5)
+size = Vector3(15, 15, 25)
 texture = ExtResource("sdf_data")
 
 [node name="Sconces" type="Node3D" parent="." unique_id=395079917]

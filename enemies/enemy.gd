@@ -8,6 +8,7 @@ signal spawned(child: Enemy)
 @export_category("Settings")
 ## degrees per second
 @export var aim_speed := 100.0
+@export var attack_damage := 5.0
 
 @export_category("References")
 @export var ai : EnemyStateMachine
@@ -35,6 +36,9 @@ func _ready():
 	ai.initialize(self)
 	health.damaged.connect(hit)
 	health.health_depleted.connect(die)
+	var hitbox := $Hitbox as Hitbox
+	hitbox.friendly_group = &"enemies"
+	hitbox.friendly_hit.connect(react_to_hit)
 
 func face_player() -> void:
 	if aggro_target == null:
@@ -50,6 +54,11 @@ func hit(info: DamageInfo):
 	if(alive):
 		sfx.on_hit()
 	if not alive or health.hp <= 0:
+		return
+	react_to_hit(info)
+
+func react_to_hit(info: DamageInfo):
+	if not alive:
 		return
 	var stagger := ai.get_state_of_type(StaggerState) as StaggerState
 	if stagger and stagger.can_stagger(info):
@@ -68,7 +77,7 @@ func _on_animation_attackmethod(_name = null):
 	for area in damage_zone.get_overlapping_areas():
 		if area is Hitbox and not area.owner.is_in_group("enemies"):
 			var direction := global_position.direction_to(area.global_position)
-			area.hit(DamageInfo.new(5.0, self, area.global_position, direction, DamageInfo.Type.MELEE))
+			area.hit(DamageInfo.new(attack_damage, self, area.global_position, direction, DamageInfo.Type.MELEE))
 
 func die():
 	$Hitbox.queue_free()

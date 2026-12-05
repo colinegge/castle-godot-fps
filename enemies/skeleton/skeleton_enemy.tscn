@@ -38,6 +38,7 @@ damage_zone = NodePath("DamageZone")
 vfx = NodePath("VisualEffects")
 sfx = NodePath("SoundEffects")
 animation_player = NodePath("Skeleton_Animated/AnimationPlayer")
+attack_damage = 7.0
 move_speed = 8.0
 acceleration_ground = 10.0
 

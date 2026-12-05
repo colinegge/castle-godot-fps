@@ -48,7 +48,7 @@ acceleration_ground = 8.0
 motor = NodePath("..")
 
 [node name="Health" parent="." unique_id=1395807861 instance=ExtResource("5_jcwyc")]
-start_hp = 50.0
+start_hp = 75.0
 
 [node name="Hitbox" parent="." unique_id=1525376302 instance=ExtResource("6_gjoym")]
 
@@ -90,7 +90,6 @@ visual_root = NodePath("../mage_graphics")
 dead_particles = ExtResource("14_gykpn")
 spawn_particles = ExtResource("20_spawnfx")
 hit_color = Color(1.0923645, 1.1120799, 1.0749311, 1)
-hit_duration = 0.1
 
 [node name="mage_graphics" parent="." unique_id=2057482700 instance=ExtResource("14_fllvp")]
 transform = Transform3D(-1.5, 0, -2.2649371e-07, 0, 1.5, 0, 2.2649371e-07, 0, -1.5, 0, 0, 0)

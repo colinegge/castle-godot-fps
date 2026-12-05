@@ -16,6 +16,7 @@ radius = 0.9794922
 height = 2.2390385
 
 [node name="BiggerSlime" unique_id=427961703 instance=ExtResource("3_spawnee")]
+attack_damage = 10.0
 move_speed = 8
 
 [node name="InsideAttackRange" parent="SkeletonBehavior/Chase" parent_id_path=PackedInt32Array(286301534, 245191302) index="0" unique_id=1469673249]

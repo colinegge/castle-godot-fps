@@ -6,6 +6,7 @@
 [ext_resource type="Material" uid="uid://b1hw5kibr0tij" path="res://dungeon/materials/stone_wall.tres" id="15_s2q25"]
 [ext_resource type="Texture2D" uid="uid://dknac41edo05m" path="res://models/Wall_QuarterSmashed_stone_wall_greenish_mulfock_128.png" id="16_4rbgn"]
 [ext_resource type="Material" uid="uid://cfoekyv3df8q" path="res://materials/black.tres" id="18_s2q25"]
+[ext_resource type="CompressedTexture3D" uid="uid://cr6yc66tjb08d" path="res://dungeon/rooms/sdf/boss_arena.GPUParticlesCollisionSDF3D_data.exr" id="19_4rbgn"]
 [ext_resource type="PackedScene" uid="uid://d2bl3jsiye0xf" path="res://enemies/slime/biggest_slime_enemy.tscn" id="biggest_slime"]
 [ext_resource type="Script" uid="uid://r48wav1ta1pc" path="res://dungeon/boss_fight.gd" id="boss_fight"]
 [ext_resource type="PackedScene" uid="uid://bsqu8vlhkjs70" path="res://dungeon/tiles/column_thick.tscn" id="column_thick"]
@@ -66,6 +67,9 @@ shadow_mesh = SubResource("ArrayMesh_mif8t")
 
 [sub_resource type="BoxMesh" id="BoxMesh_hmnv6"]
 size = Vector3(1, 79.74097, 11.8585205)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ogu7p"]
+size = Vector3(11.013733, 1, 10.6936035)
 
 [node name="Gen_BossArena" type="Node3D" unique_id=2089011514 node_paths=PackedStringArray("encounter_trigger", "boss_fight")]
 script = ExtResource("room")
@@ -5300,13 +5304,13 @@ skeleton = NodePath("../..")
 surface_material_override/0 = ExtResource("15_gnp3i")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="Ceiling/MeshInstance3D" unique_id=44658364]
-transform = Transform3D(-4.082186e-08, 0, -0.99999994, 0, 0.99999994, 0, 1, 0, -4.6805447e-08, 6.0763884, 0, 5.8333325)
+transform = Transform3D(-4.082186e-08, 0, -0.9999999, 0, 0.9999999, 0, 1, 0, -4.6805397e-08, 6.076388, 0, 5.8333325)
 mesh = SubResource("BoxMesh_hmnv6")
 skeleton = NodePath("../..")
 surface_material_override/0 = ExtResource("15_gnp3i")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Ceiling" unique_id=85784370]
-transform = Transform3D(-1.0176303, 0, 8.347565e-08, 0, 1, 0, -8.896404e-08, 0, -0.95484996, 7.4984684, 89.084, 0.5993781)
+transform = Transform3D(-1.0176303, 0, 8.347565e-08, 0, 1, 0, -8.896404e-08, 0, -0.95484996, 7.4984703, 91.107605, 0.5993781)
 material_override = ExtResource("18_s2q25")
 mesh = SubResource("BoxMesh_hmnv6")
 surface_material_override/0 = ExtResource("15_gnp3i")
@@ -5327,6 +5331,47 @@ surface_material_override/0 = ExtResource("15_gnp3i")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="Ceiling/MeshInstance3D2" unique_id=720773419]
 transform = Transform3D(-4.082186e-08, 0, -0.99999994, 0, 0.99999994, 0, 1, 0, -4.6805447e-08, 6.0763884, 0, 5.8333325)
+material_override = ExtResource("18_s2q25")
 mesh = SubResource("BoxMesh_hmnv6")
 skeleton = NodePath("../..")
 surface_material_override/0 = ExtResource("15_gnp3i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ceiling/MeshInstance3D2" unique_id=1308971477]
+transform = Transform3D(0.9999999, 0, 1.4210855e-14, 0, 0.9999999, 0, -1.4210855e-14, 0, 1, 6.3145328, 38.053116, 0.21838427)
+mesh = SubResource("BoxMesh_ogu7p")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Ceiling" unique_id=238475109]
+transform = Transform3D(-1.368825, 0, 1.2025464e-07, 0, 2.0573394, 0, -1.196663e-07, 0, -1.3755516, 9.796211, -21.852493, 1.2019196)
+material_override = ExtResource("18_s2q25")
+mesh = SubResource("BoxMesh_hmnv6")
+surface_material_override/0 = ExtResource("15_gnp3i")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Ceiling/MeshInstance3D3" unique_id=1012671274]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, -7.1054274e-15, 0, 1, 12.152776, 0, -9.536743e-07)
+material_override = ExtResource("18_s2q25")
+mesh = SubResource("BoxMesh_hmnv6")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("15_gnp3i")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Ceiling/MeshInstance3D3" unique_id=408941917]
+transform = Transform3D(-4.082186e-08, 0, -0.99999994, 0, 0.99999994, 0, 1, 0, -4.6805447e-08, 6.0763874, 0, -5.833334)
+material_override = ExtResource("18_s2q25")
+mesh = SubResource("BoxMesh_hmnv6")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("15_gnp3i")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Ceiling/MeshInstance3D3" unique_id=1592180754]
+transform = Transform3D(-4.082186e-08, 0, -0.99999994, 0, 0.99999994, 0, 1, 0, -4.6805447e-08, 6.0763884, 0, 5.8333325)
+material_override = ExtResource("18_s2q25")
+mesh = SubResource("BoxMesh_hmnv6")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("15_gnp3i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ceiling/MeshInstance3D3" unique_id=606038818]
+transform = Transform3D(0.9999999, 0, 1.4210855e-14, 0, 0.9999999, 0, -1.4210855e-14, 0, 1, 6.3145328, 38.053116, 0.21838427)
+mesh = SubResource("BoxMesh_ogu7p")
+
+[node name="GPUParticlesCollisionSDF3D" type="GPUParticlesCollisionSDF3D" parent="." unique_id=617661641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.518005, 4.0307617, -15.725098)
+size = Vector3(39.03601, 10.061523, 33.450195)
+texture = ExtResource("19_4rbgn")

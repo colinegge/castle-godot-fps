@@ -7,6 +7,7 @@ signal collided
 @export var gravity := 9.8
 
 var alive := true
+var attacker : Node
 
 func start(_position,_target):
 	look_at_from_position(_position,_target)
