@@ -24,7 +24,7 @@ var weapon_slots:Dictionary = {
 
 var aim_position:Node3D
 
-var current_slot := 0
+var current_slot := -1
 var current_weapon : Weapon
 var switching := false
 
@@ -51,12 +51,9 @@ func init(_position:Node3D):
 		rest_rotations[weapon] = weapon.rotation
 
 	disable_all_weapons()
-	if !is_slot_available(default_weapon):
-		return
-	current_slot = default_weapon
-	current_weapon = weapons[default_weapon]
-	current_weapon.show()
-	weapon_changed.emit(current_weapon)
+
+func equip_default():
+	switch_to_weapon(default_weapon)
 
 func is_slot_available(slot_index:int) -> bool:
 	return slot_index >= 0 and slot_index < weapons.size() and weapon_slots.get(slot_index, false)

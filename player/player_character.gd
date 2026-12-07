@@ -24,6 +24,7 @@ var move_input := Vector2.ZERO
 var camera_offset : Vector3
 var ascending := false
 var ascend_stop_height := INF
+var armed := false
 
 func _ready() -> void:
 	camera_offset = head.position + camera.position
@@ -44,6 +45,8 @@ func _ready() -> void:
 
 	Game.player_spawned.emit(self)
 	Game.state_changed.connect(_on_game_state_changed)
+	if Game.current_state == GameManager.game_state.PLAY:
+		arm()
 
 	player_input.input_direction.connect(update_direction)
 	player_input.input_look.connect(update_camera)
@@ -126,6 +129,12 @@ func release_control() -> void:
 	player_input.input_cycle_weapon.disconnect(weapon_manager.cycle_weapon)
 	weapon_manager.unequip()
 
+func arm() -> void:
+	armed = true
+	weapon_manager.equip_default()
+
 func _on_game_state_changed(state: GameManager.game_state) -> void:
-	if state == GameManager.game_state.VICTORY and not ascending:
+	if state == GameManager.game_state.PLAY and not armed:
+		arm()
+	elif state == GameManager.game_state.VICTORY and not ascending:
 		ascend()

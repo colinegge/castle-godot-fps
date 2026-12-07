@@ -11,10 +11,12 @@ class_name SoundEffects
 @export var bark_interval_min := 4.0
 @export var bark_interval_max := 12.0
 @export var spawn_sound : AudioStream
+@export var hit_cooldown := 0.05
 
 var playback : AudioStreamPlaybackPolyphonic
 var bark_timer : Timer
 var bark_id := -1
+var last_hit_time := -INF
 
 func _ready() -> void:
 	stream = AudioStreamPolyphonic.new()
@@ -34,6 +36,10 @@ func play_sound(sound: AudioStream, sound_volume_db := 0.0) -> int:
 	return playback.play_stream(sound, 0.0, sound_volume_db)
 
 func on_hit() -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - last_hit_time < hit_cooldown:
+		return
+	last_hit_time = now
 	play_sound(hit_sound, hit_volume_db)
 	if randf() < yell_chance:
 		play_sound(yell_sound)
