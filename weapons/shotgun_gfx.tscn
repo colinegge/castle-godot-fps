@@ -8,3 +8,12 @@
 [node name="Shotgun" parent="." index="0" unique_id=250770756]
 material_override = ExtResource("2_seoxn")
 surface_material_override/0 = ExtResource("2_seoxn")
+
+[node name="FiringPinL_001" parent="Shotgun"]
+surface_material_override/0 = ExtResource("2_seoxn")
+
+[node name="FiringPinR" parent="Shotgun"]
+surface_material_override/0 = ExtResource("2_seoxn")
+
+[node name="Trigger" parent="Shotgun"]
+surface_material_override/0 = ExtResource("2_seoxn")

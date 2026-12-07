@@ -1,6 +1,8 @@
 extends Node3D
 class_name Door
 
+signal closed
+
 @export var closed_door : Node3D
 @export var door_frame : Node3D
 @export var light : Light3D
@@ -62,6 +64,7 @@ func _physics_process(_delta: float) -> void:
 	if close_pending:
 		close_pending = false
 		move_to(closed_position, false)
+		tween.finished.connect(closed.emit)
 	elif not tween or not tween.is_running():
 		set_physics_process(false)
 

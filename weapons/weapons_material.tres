@@ -1,10 +1,11 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://b4e1vxr40wk0w"]
 
+[ext_resource type="Texture2D" uid="uid://b1d4rlxmkh4vg" path="res://textures/castle_weapons_toon.png" id="1_1s0s3"]
 [ext_resource type="Texture2D" uid="uid://beuff2qkkbax2" path="res://textures/castle_weapons.png" id="1_6lubn"]
 
 [resource]
-albedo_texture = ExtResource("1_6lubn")
-emission_enabled = true
-emission = Color(0.45581734, 0.45581734, 0.45581716, 1)
+albedo_texture = ExtResource("1_1s0s3")
+emission = Color(0.17641944, 0.17641896, 0.17641908, 1)
+emission_energy_multiplier = 0.0
 emission_operator = 1
 emission_texture = ExtResource("1_6lubn")

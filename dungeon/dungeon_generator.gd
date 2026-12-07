@@ -52,6 +52,10 @@ func generate() -> void:
 	bake_navigation()
 	for room in rooms:
 		room.apply_initial_doors()
+		for light in room.find_children("*", "Light3D", true, false):
+			light.layers |= 2
+	for i in range(1, rooms.size()):
+		rooms[i].entry_closed.connect(rooms[i - 1].cleanup_enemies)
 	hold_start_room()
 	if rooms.size() > 1:
 		rooms.back().cleared.connect(Game.dungeon_cleared.emit)

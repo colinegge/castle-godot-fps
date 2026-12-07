@@ -74,7 +74,8 @@ firing_sounds = ExtResource("8_cqu7j")
 libraries/ = SubResource("AnimationLibrary_b3glj")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1757095282]
-transform = Transform3D(0.99999976, 5.511083e-09, 1.2572855e-08, 2.7325768e-09, 1.0000002, -2.7939677e-09, -2.0954758e-09, 0, 1, -0.00276613, 0.030415447, -1.2342949)
+transform = Transform3D(0.99999976, 4.812591e-09, 1.3038516e-08, 3.4319783e-09, 1.0000002, -2.7939677e-09, -2.561137e-09, 0, 1, -0.0033078005, 0.08676425, -1.3948748)
+layers = 3
 light_color = Color(1, 0.78, 0.55, 1)
 light_energy = 0.0
 light_indirect_energy = 0.0
@@ -85,9 +86,20 @@ omni_range = 6.0
 [node name="MachineGun2" parent="." unique_id=382096643 instance=ExtResource("8_j4qpo")]
 transform = Transform3D(-1.125396, -0.007801, -1.5e-05, -0.007801, 1.125388, 0.004273, -1.5e-05, 0.004273, -1.125415, -0.002339, -0.024678, -0.238674)
 
+[node name="MachineGun" parent="MachineGun2" index="0" unique_id=135780442]
+layers = 2
+
+[node name="Barrels" parent="MachineGun2/MachineGun" index="0" unique_id=2038493924]
+layers = 2
+
+[node name="Trigger_002" parent="MachineGun2/MachineGun" index="1" unique_id=721379642]
+layers = 2
+
 [node name="BarrelSpinner" type="Node" parent="." unique_id=748874367 node_paths=PackedStringArray("weapon", "barrels")]
 script = ExtResource("9_spin")
 weapon = NodePath("..")
 barrels = NodePath("../MachineGun2/MachineGun/Barrels")
 
 [connection signal="fired" from="." to="WeaponSounds" method="on_fired"]
+
+[editable path="MachineGun2"]

@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cd05hwfl6obkj"]
+
+[ext_resource type="Shader" uid="uid://fydg1cv4o16f" path="res://shaders/toon.gdshader" id="1_toon"]
+[ext_resource type="Texture2D" uid="uid://b1d4rlxmkh4vg" path="res://textures/castle_weapons_toon.png" id="2_yum83"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/main_texture = ExtResource("2_yum83")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/emission_color = Color(0.38170314, 0.38170326, 0.38170323, 1)
+shader_parameter/emission_energy = 1.0000000475
+shader_parameter/hue_shift = 0.0
+shader_parameter/band_count = 3
+shader_parameter/lit_threshold = 0.5290000251275
+shader_parameter/mid_threshold = 0.3350000159125
+shader_parameter/mid_brightness = 0.45
+shader_parameter/band_softness = 0.0
+shader_parameter/dither_softness = true
+shader_parameter/dither_pixel_size = 5
+shader_parameter/override_light_color = false
+shader_parameter/light_color = Color(1, 1, 1, 1)
+shader_parameter/real_color_on_lit_band = false

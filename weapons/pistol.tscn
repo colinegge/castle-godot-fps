@@ -96,7 +96,8 @@ firing_sounds = ExtResource("7_n4xbt")
 libraries/ = SubResource("AnimationLibrary_b3glj")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=289292457]
-transform = Transform3D(0.9999997, 6.4424057e-09, 1.1874363e-08, 1.79989e-09, 1.0000002, -2.7939677e-09, -1.3969839e-09, 0, 0.99999994, -0.0022486434, 0.039210938, -0.9800645)
+transform = Transform3D(0.99999976, 6.209575e-09, 1.21071935e-08, 2.0331754e-09, 1.0000002, -2.7939677e-09, -1.6298145e-09, 0, 1, -0.0023137925, 0.039267913, -1.0101966)
+layers = 3
 light_color = Color(1, 0.78, 0.55, 1)
 light_energy = 0.0
 light_indirect_energy = 0.0
@@ -107,4 +108,15 @@ omni_range = 6.0
 [node name="Pistol2" parent="." unique_id=1917133359 instance=ExtResource("8_qvlev")]
 transform = Transform3D(-1.463645, -0.010146, -1.9e-05, -0.010146, 1.463634, 0.005557, -1.9e-05, 0.005557, -1.46367, -0.001734, -0.002474, -0.38552)
 
+[node name="Pistol" parent="Pistol2" index="0" unique_id=1863640982]
+layers = 2
+
+[node name="FiringPinL" parent="Pistol2/Pistol" index="0" unique_id=1465466395]
+layers = 2
+
+[node name="Trigger_001" parent="Pistol2/Pistol" index="1" unique_id=403800650]
+layers = 2
+
 [connection signal="fired" from="." to="WeaponSounds" method="on_fired"]
+
+[editable path="Pistol2"]

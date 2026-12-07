@@ -7,3 +7,9 @@
 
 [node name="Pistol" parent="." index="0" unique_id=1863640982]
 surface_material_override/0 = ExtResource("2_vsl7t")
+
+[node name="FiringPinL" parent="Pistol"]
+surface_material_override/0 = ExtResource("2_vsl7t")
+
+[node name="Trigger_001" parent="Pistol"]
+surface_material_override/0 = ExtResource("2_vsl7t")

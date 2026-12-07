@@ -2,6 +2,7 @@ extends Node3D
 class_name Room
 
 signal cleared
+signal entry_closed
 
 @export var encounter_trigger : Area3D
 ## run the boss fight in place of dungeon's spawns
@@ -16,6 +17,7 @@ var exit_doors : Array[Door]
 var encounter : Array[PackedScene]
 var reward : PackedScene
 var alive_enemies := 0
+var enemies : Array[Enemy]
 
 var hasSpawned := false
 var boss_room_entered := false
@@ -113,11 +115,19 @@ func spawn_reward() -> Node3D:
 
 func track(enemy: Enemy) -> void:
 	alive_enemies += 1
+	enemies.append(enemy)
 	enemy.died.connect(on_enemy_died)
 	enemy.spawned.connect(track)
 
+func cleanup_enemies() -> void:
+	for enemy in enemies:
+		if is_instance_valid(enemy):
+			enemy.queue_free()
+	enemies.clear()
+
 func lock() -> void:
 	if entry_door:
+		entry_door.closed.connect(entry_closed.emit, CONNECT_ONE_SHOT)
 		entry_door.close()
 	for door in exit_doors:
 		door.close()

@@ -37,6 +37,7 @@ transform = Transform3D(1.00172, 0, 0, 0, 1.00172, 0, 0, 0, 1.00172, -0.00056806
 shape = SubResource("SphereShape3D_ls6g5")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1804328016]
+layers = 3
 light_color = Color(0.952941, 0.439216, 0.8, 1)
 light_energy = 2.103
 

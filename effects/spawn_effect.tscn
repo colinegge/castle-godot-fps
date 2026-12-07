@@ -99,6 +99,7 @@ process_material = SubResource("ParticleProcessMaterial_vf8ys")
 draw_pass_1 = SubResource("SphereMesh_4mqj2")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
+layers = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.329342, 0)
 light_color = Color(1.97336e-06, 0.75827, 0.391821, 1)
 light_energy = 5.0
