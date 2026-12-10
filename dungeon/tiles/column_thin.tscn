@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bukg1opntwytt"]
 
-[ext_resource type="PackedScene" uid="uid://b18e1jtnfwibi" path="res://models/updated/Column_Thin_-col.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://b18e1jtnfwibi" path="res://models/tiles/column_thin.glb" id="1_model"]
 [ext_resource type="Material" uid="uid://bo78vx6ylvsj" path="res://dungeon/materials/wood_planks.tres" id="2_material"]
 
 [node name="ColumnThin" instance=ExtResource("1_model")]

@@ -9,10 +9,8 @@ signal damaged(info: DamageInfo)
 @export var start_hp : float = 100
 
 var hp : float
-var hitboxes : Array
 var invulnerable := false
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
 	hp = start_hp
 

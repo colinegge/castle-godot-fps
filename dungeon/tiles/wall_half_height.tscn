@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0qatefxf2jek"]
 
-[ext_resource type="PackedScene" uid="uid://ixsmnvtp7qyd" path="res://models/updated/Wall_Half_Height_-col.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://ixsmnvtp7qyd" path="res://models/tiles/wall_half_height.glb" id="1_model"]
 [ext_resource type="Material" uid="uid://b1hw5kibr0tij" path="res://dungeon/materials/stone_wall.tres" id="2_material"]
 
 [node name="WallHalfHeight" instance=ExtResource("1_model")]

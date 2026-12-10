@@ -6,7 +6,6 @@ extends Area3D
 @export var force : float = 30
 @export var sound : AudioStream
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$CollisionShape3D.shape.radius = radius
 

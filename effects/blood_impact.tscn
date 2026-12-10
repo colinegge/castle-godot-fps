@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://b78ndks4v25tv"]
+
+[ext_resource type="Material" uid="uid://b5po2ktr7exrb" path="res://effects/assets/bloodpoof.tres" id="2_7cwml"]
+[ext_resource type="SphereMesh" uid="uid://byiob61sdgt63" path="res://effects/blood_particle_mesh.tres" id="2_bsioc"]
+[ext_resource type="Material" uid="uid://cvansr7clb407" path="res://effects/assets/mat_blood.tres" id="3_7ek24"]
+[ext_resource type="Script" uid="uid://yxlsihy3bywl" path="res://effects/fx_particle.gd" id="3_ddvd3"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_b5ykv"]
+material = ExtResource("3_7ek24")
+radius = 0.05
+height = 0.01
+radial_segments = 12
+rings = 24
+is_hemisphere = true
+
+[node name="BloodImpact" type="Node3D"]
+
+[node name="Particles_Poof_Simple" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.31134e-07, 1, 0, -1, 1.31134e-07, 0, 0, 0)
+emitting = false
+amount = 30
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+collision_base_size = 0.02
+transform_align = 1
+process_material = ExtResource("2_7cwml")
+draw_pass_1 = ExtResource("2_bsioc")
+script = ExtResource("3_ddvd3")
+
+[node name="Timer" type="Timer" parent="Particles_Poof_Simple"]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="MeshInstance3d" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.00301, 0, 0, 0, -1.19239e-07, 1.00301, 0, -2.72787, -4.38429e-08, 0, 0, 0)
+visible = false
+mesh = SubResource("SphereMesh_b5ykv")
+
+[connection signal="timeout" from="Particles_Poof_Simple/Timer" to="Particles_Poof_Simple" method="_on_timer_timeout"]

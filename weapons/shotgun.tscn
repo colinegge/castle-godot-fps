@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://bxatsqrp314fu" path="res://weapons/weapon.gd" id="1_1rq67"]
 [ext_resource type="Script" uid="uid://ddbacbh2et0s1" path="res://weapons/hitscan.gd" id="2_lohuc"]
 [ext_resource type="PackedScene" uid="uid://dlle8clnyh4c7" path="res://effects/muzzle_flash.tscn" id="3_83ruq"]
-[ext_resource type="PackedScene" uid="uid://c1116ibf8r7p8" path="res://effects/BulletImpact.tscn" id="5_jj2mn"]
-[ext_resource type="PackedScene" uid="uid://b78ndks4v25tv" path="res://effects/BloodImpact.tscn" id="6_8ihyq"]
-[ext_resource type="PackedScene" uid="uid://blfky51s3jnox" path="res://weapons/WeaponSounds.tscn" id="6_wxr38"]
+[ext_resource type="PackedScene" uid="uid://c1116ibf8r7p8" path="res://effects/bullet_impact.tscn" id="5_jj2mn"]
+[ext_resource type="PackedScene" uid="uid://b78ndks4v25tv" path="res://effects/blood_impact.tscn" id="6_8ihyq"]
+[ext_resource type="PackedScene" uid="uid://blfky51s3jnox" path="res://weapons/weapon_sounds.tscn" id="6_wxr38"]
 [ext_resource type="AudioStream" uid="uid://drkrlalp4v5mb" path="res://weapons/shotgun_firing.tres" id="7_nbomp"]
 [ext_resource type="PackedScene" uid="uid://7kuxbksv7piy" path="res://weapons/shotgun_gfx.tscn" id="8_3wis8"]
 

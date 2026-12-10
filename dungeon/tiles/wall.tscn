@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c56odn030mb2y"]
 
-[ext_resource type="PackedScene" uid="uid://c7t7pke0xvhfl" path="res://models/updated/Wall_-col.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://c7t7pke0xvhfl" path="res://models/tiles/wall.glb" id="1_model"]
 [ext_resource type="Material" uid="uid://b1hw5kibr0tij" path="res://dungeon/materials/stone_wall.tres" id="2_material"]
 
 [node name="Wall" instance=ExtResource("1_model")]

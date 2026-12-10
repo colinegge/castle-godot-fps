@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bl7yl083ryv7b"]
 
-[ext_resource type="PackedScene" uid="uid://cdtsfxy8qtyvm" path="res://models/weapons/Sword.glb" id="1_kw320"]
+[ext_resource type="PackedScene" uid="uid://cdtsfxy8qtyvm" path="res://models/weapons/sword.glb" id="1_kw320"]
 [ext_resource type="Material" uid="uid://b4e1vxr40wk0w" path="res://weapons/weapons_material.tres" id="2_ow21c"]
 
 [node name="Sword2" unique_id=430084282 instance=ExtResource("1_kw320")]

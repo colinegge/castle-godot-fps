@@ -1,7 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://fachgfbogyv5"]
-
-[ext_resource type="Script" uid="uid://vgams36rgcdx" path="res://props/center_of_mass.gd" id="1_guio6"]
-
-[node name="CenterOfMass" type="Node3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45791, 0)
-script = ExtResource("1_guio6")

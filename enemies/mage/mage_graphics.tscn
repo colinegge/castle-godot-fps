@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://j7qhx3cybae6"]
 
-[ext_resource type="PackedScene" uid="uid://dwci280ti8ry5" path="res://enemies/Mage_Animated.glb" id="1_glb"]
+[ext_resource type="PackedScene" uid="uid://dwci280ti8ry5" path="res://models/enemies/mage.glb" id="1_glb"]
 [ext_resource type="Script" uid="uid://b4ov84b3hmckb" path="res://enemies/animation_events.gd" id="2_rbxie"]
 [ext_resource type="AnimationLibrary" uid="uid://dnvvk4bxlplo0" path="res://enemies/mage/mage_animations.tres" id="3_lib"]
 

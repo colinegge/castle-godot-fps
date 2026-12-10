@@ -15,7 +15,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_cffcb"]
 size = Vector3(24.5, 15, 24.5)
 
-[node name="Gen_Crossroads" type="Node3D" unique_id=1199592813]
+[node name="Crossroads" type="Node3D" unique_id=1199592813]
 script = ExtResource("1_6f8i4")
 
 [node name="Geo" type="Node3D" parent="." unique_id=477201055]
@@ -309,6 +309,30 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 25, 
 [node name="Wall_Top18" parent="Geo" unique_id=1550575560 instance=ExtResource("3_dm6ii")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 25, 10, -5)
 
+[node name="Wall_QuarterSmashed2" parent="Geo" unique_id=2052325964 instance=ExtResource("11_ten6o")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 5, 0)
+
+[node name="Wall_QuarterSmashed3" parent="Geo" unique_id=1456867296 instance=ExtResource("11_ten6o")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5.00782, -5)
+
+[node name="Wall_QuarterSmashed" parent="Geo/Wall_QuarterSmashed3" index="0" unique_id=243298309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26049566, 0, 0)
+
+[node name="FakeSkyCube" parent="Geo/Wall_QuarterSmashed3" index="1" unique_id=1015177785]
+transform = Transform3D(-1.2206141e-07, -1.1873394, 0, -2.7924392, 5.1900255e-08, 0, 0, 0, 2.6073866, -0.04910815, 2.8187757, -2.6146662)
+
+[node name="Wall_QuarterSmashed4" parent="Geo" unique_id=1948691752 instance=ExtResource("11_ten6o")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, -1.1364132, 0, -1, 0, -4.371139e-08, 5, 15.10237, 0)
+
+[node name="Wall_QuarterSmashed5" parent="Geo" unique_id=1786032933 instance=ExtResource("11_ten6o")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, -0.70000005, 0, 8.742278e-08, 0, -1, 0, 13.001173, -5)
+
+[node name="Wall_QuarterSmashed" parent="Geo/Wall_QuarterSmashed5" index="0" unique_id=243298309]
+transform = Transform3D(1, 0, 0, 0, 1.6234473, 0, 0, 0, 1, -0.26049566, -2.9890156, 0)
+
+[node name="FakeSkyCube" parent="Geo/Wall_QuarterSmashed5" index="1" unique_id=1015177785]
+transform = Transform3D(-1.5365598e-07, -0.69366217, 0, -3.515239, 3.0320933e-08, 0, 0, 0, 2.6073868, -0.04910815, 1.1120644, -2.6146662)
+
 [node name="Door" parent="." unique_id=1898324002 instance=ExtResource("8_g43yh")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -12.5)
 
@@ -383,19 +407,6 @@ shadow_enabled = true
 spot_range = 19.5
 spot_angle = 50.0
 
-[node name="Boundary" type="Area3D" parent="." unique_id=1496252420]
-collision_layer = 8
-collision_mask = 10
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary" unique_id=118933038]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 7.5, -12.5)
-shape = SubResource("BoxShape3D_cffcb")
-
-[node name="GPUParticlesCollisionSDF3D" type="GPUParticlesCollisionSDF3D" parent="." unique_id=1853544467]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 7.5, -12.5)
-size = Vector3(25, 15, 25)
-texture = ExtResource("sdf_data")
-
 [node name="Sconces" type="Node3D" parent="." unique_id=645631766]
 
 [node name="Sconce1" parent="Sconces" unique_id=1077892165 instance=ExtResource("sconce_ext")]
@@ -410,29 +421,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.5, -0.595)
 [node name="Sconce4" parent="Sconces" unique_id=1449058850 instance=ExtResource("sconce_ext")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 2.5, -0.595)
 
-[node name="Wall_QuarterSmashed2" parent="." unique_id=2052325964 instance=ExtResource("11_ten6o")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 5, 0)
+[node name="Boundary" type="Area3D" parent="." unique_id=1496252420]
+collision_layer = 8
+collision_mask = 10
 
-[node name="Wall_QuarterSmashed3" parent="." unique_id=1456867296 instance=ExtResource("11_ten6o")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5.00782, -5)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary" unique_id=118933038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 7.5, -12.5)
+shape = SubResource("BoxShape3D_cffcb")
 
-[node name="Wall_QuarterSmashed" parent="Wall_QuarterSmashed3" index="0" unique_id=1533499645]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26049566, 0, 0)
+[node name="GPUParticlesCollisionSDF3D" type="GPUParticlesCollisionSDF3D" parent="." unique_id=1853544467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 7.5, -12.5)
+size = Vector3(25, 15, 25)
+texture = ExtResource("sdf_data")
 
-[node name="FakeSkyCube" parent="Wall_QuarterSmashed3" index="1" unique_id=1015177785]
-transform = Transform3D(-1.2206141e-07, -1.1873394, 0, -2.7924392, 5.1900255e-08, 0, 0, 0, 2.6073866, -0.04910815, 2.8187757, -2.6146662)
-
-[node name="Wall_QuarterSmashed4" parent="." unique_id=1948691752 instance=ExtResource("11_ten6o")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, -1.1364132, 0, -1, 0, -4.371139e-08, 5, 15.10237, 0)
-
-[node name="Wall_QuarterSmashed5" parent="." unique_id=1786032933 instance=ExtResource("11_ten6o")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, -0.70000005, 0, 8.742278e-08, 0, -1, 0, 13.001173, -5)
-
-[node name="Wall_QuarterSmashed" parent="Wall_QuarterSmashed5" index="0" unique_id=1533499645]
-transform = Transform3D(1, 0, 0, 0, 1.6234473, 0, 0, 0, 1, -0.26049566, -2.9890156, 0)
-
-[node name="FakeSkyCube" parent="Wall_QuarterSmashed5" index="1" unique_id=1015177785]
-transform = Transform3D(-1.5365598e-07, -0.69366217, 0, -3.515239, 3.0320933e-08, 0, 0, 0, 2.6073868, -0.04910815, 1.1120644, -2.6146662)
-
-[editable path="Wall_QuarterSmashed3"]
-[editable path="Wall_QuarterSmashed5"]
+[editable path="Geo/Wall_QuarterSmashed3"]
+[editable path="Geo/Wall_QuarterSmashed5"]

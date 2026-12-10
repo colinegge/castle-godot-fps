@@ -21,10 +21,7 @@ var attack_timer : Timer
 var can_attack := true
 
 signal fired(weapon)
-signal reloaded
-signal empty
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
 	for mesh: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):
 		mesh.layers = view_layers

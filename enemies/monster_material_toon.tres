@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://d36ks8gbslfec"]
 
 [ext_resource type="Shader" uid="uid://fydg1cv4o16f" path="res://shaders/toon.gdshader" id="1_j3ylu"]
-[ext_resource type="Texture2D" uid="uid://d30u2idn2scuq" path="res://shaders/punolite-plus-plus-1x.png" id="2_d2dkx"]
+[ext_resource type="Texture2D" uid="uid://d30u2idn2scuq" path="res://textures/punolite-plus-plus-1x.png" id="2_d2dkx"]
 
 [resource]
 render_priority = 0

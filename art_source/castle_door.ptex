@@ -1,0 +1,876 @@
+{
+	"connections": [
+		{
+			"from": "perlin",
+			"from_port": 0,
+			"to": "warp",
+			"to_port": 0
+		},
+		{
+			"from": "perlin_2",
+			"from_port": 0,
+			"to": "warp",
+			"to_port": 1
+		},
+		{
+			"from": "pixelize",
+			"from_port": 0,
+			"to": "export",
+			"to_port": 0
+		},
+		{
+			"from": "bricks_2",
+			"from_port": 0,
+			"to": "transform2",
+			"to_port": 0
+		},
+		{
+			"from": "bricks",
+			"from_port": 0,
+			"to": "blend2_3",
+			"to_port": 0
+		},
+		{
+			"from": "transform2",
+			"from_port": 0,
+			"to": "occlusion2",
+			"to_port": 0
+		},
+		{
+			"from": "transform2",
+			"from_port": 0,
+			"to": "blend2_3",
+			"to_port": 1
+		},
+		{
+			"from": "transform2",
+			"from_port": 0,
+			"to": "colorize_2",
+			"to_port": 0
+		},
+		{
+			"from": "colorize_2",
+			"from_port": 0,
+			"to": "blend2_3",
+			"to_port": 2
+		},
+		{
+			"from": "blend2_3",
+			"from_port": 0,
+			"to": "blend2_4",
+			"to_port": 0
+		},
+		{
+			"from": "occlusion2",
+			"from_port": 0,
+			"to": "blend2_4",
+			"to_port": 1
+		},
+		{
+			"from": "bricks",
+			"from_port": 1,
+			"to": "fill_to_gradient_2",
+			"to_port": 0
+		},
+		{
+			"from": "bricks_2",
+			"from_port": 1,
+			"to": "fill_to_gradient_3",
+			"to_port": 0
+		},
+		{
+			"from": "fill_to_gradient_3",
+			"from_port": 0,
+			"to": "transform2",
+			"to_port": 1
+		},
+		{
+			"from": "fill_to_gradient_2",
+			"from_port": 0,
+			"to": "blend2_5",
+			"to_port": 1
+		},
+		{
+			"from": "bricks",
+			"from_port": 1,
+			"to": "fill_to_uv",
+			"to_port": 0
+		},
+		{
+			"from": "fill_to_uv",
+			"from_port": 0,
+			"to": "custom_uv2",
+			"to_port": 1
+		},
+		{
+			"from": "transform2_2",
+			"from_port": 0,
+			"to": "custom_uv2",
+			"to_port": 0
+		},
+		{
+			"from": "custom_uv2",
+			"from_port": 0,
+			"to": "blend2_5",
+			"to_port": 0
+		},
+		{
+			"from": "bricks_2",
+			"from_port": 1,
+			"to": "fill_to_uv_2",
+			"to_port": 0
+		},
+		{
+			"from": "fill_to_uv_2",
+			"from_port": 0,
+			"to": "custom_uv2_2",
+			"to_port": 1
+		},
+		{
+			"from": "custom_uv2_2",
+			"from_port": 0,
+			"to": "blend2_6",
+			"to_port": 0
+		},
+		{
+			"from": "fill_to_gradient_3",
+			"from_port": 0,
+			"to": "blend2_6",
+			"to_port": 1
+		},
+		{
+			"from": "colorize_2",
+			"from_port": 0,
+			"to": "blend2_7",
+			"to_port": 2
+		},
+		{
+			"from": "blend2_6",
+			"from_port": 0,
+			"to": "blend2_7",
+			"to_port": 1
+		},
+		{
+			"from": "blend2_5",
+			"from_port": 0,
+			"to": "blend2_7",
+			"to_port": 0
+		},
+		{
+			"from": "blend2_4",
+			"from_port": 0,
+			"to": "blend2_8",
+			"to_port": 1
+		},
+		{
+			"from": "blend2_8",
+			"from_port": 0,
+			"to": "tones",
+			"to_port": 0
+		},
+		{
+			"from": "blend2_3",
+			"from_port": 0,
+			"to": "smooth_curvature_2",
+			"to_port": 0
+		},
+		{
+			"from": "smooth_curvature_2",
+			"from_port": 0,
+			"to": "colorize_4",
+			"to_port": 0
+		},
+		{
+			"from": "blend2_7",
+			"from_port": 0,
+			"to": "blend2_9",
+			"to_port": 0
+		},
+		{
+			"from": "blend2_9",
+			"from_port": 0,
+			"to": "blend2_8",
+			"to_port": 0
+		},
+		{
+			"from": "colorize_4",
+			"from_port": 0,
+			"to": "blend2_10",
+			"to_port": 0
+		},
+		{
+			"from": "perlin_5",
+			"from_port": 0,
+			"to": "blend2_10",
+			"to_port": 1
+		},
+		{
+			"from": "blend2_10",
+			"from_port": 0,
+			"to": "blend2_9",
+			"to_port": 1
+		},
+		{
+			"from": "tones",
+			"from_port": 0,
+			"to": "pixelize",
+			"to_port": 0
+		},
+		{
+			"from": "warp",
+			"from_port": 0,
+			"to": "colorize_5",
+			"to_port": 0
+		},
+		{
+			"from": "colorize_5",
+			"from_port": 0,
+			"to": "transform2_2",
+			"to_port": 0
+		},
+		{
+			"from": "colorize_5",
+			"from_port": 0,
+			"to": "custom_uv2_2",
+			"to_port": 0
+		},
+		{
+			"from": "pixelize",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "_Node_197800",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 1211.79870605469,
+				"y": 189.371276855469
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.5,
+				"emission_energy": 1.0,
+				"flags_transparent": true,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 11.0,
+				"sss": 1.0
+			},
+			"seed_int": 0,
+			"type": "material"
+		},
+		{
+			"name": "perlin",
+			"node_position": {
+				"x": -2080.55688476563,
+				"y": -765.741455078125
+			},
+			"parameters": {
+				"iterations": 3.0,
+				"persistence": 0.5,
+				"scale_x": 0.1,
+				"scale_y": 32.0
+			},
+			"seed_int": 0,
+			"type": "perlin"
+		},
+		{
+			"generic_size": 1,
+			"name": "warp",
+			"node_position": {
+				"x": -1820.90942382813,
+				"y": -694.031799316406
+			},
+			"parameters": {
+				"amount": 0.32,
+				"eps": 2.03,
+				"mode": 0.0
+			},
+			"seed_int": 0,
+			"type": "warp"
+		},
+		{
+			"name": "perlin_2",
+			"node_position": {
+				"x": -2070.34545898438,
+				"y": -615.982604980469
+			},
+			"parameters": {
+				"iterations": 3.0,
+				"persistence": 0.5,
+				"scale_x": 2.0,
+				"scale_y": 2.0
+			},
+			"seed_int": 0,
+			"type": "perlin"
+		},
+		{
+			"name": "pixelize",
+			"node_position": {
+				"x": 829.763671875,
+				"y": 176.591918945313
+			},
+			"parameters": {
+				"c": 32.0,
+				"d": 1.0,
+				"t": 0.0,
+				"x": 128.0,
+				"y": 128.0
+			},
+			"seed_int": 0,
+			"type": "pixelize"
+		},
+		{
+			"name": "export",
+			"node_position": {
+				"x": 1186.83129882813,
+				"y": -31.1307563781738
+			},
+			"parameters": {
+				"format": 0.0,
+				"size": 7.0,
+				"suffix": "$project"
+			},
+			"seed_int": 0,
+			"type": "export"
+		},
+		{
+			"name": "bricks",
+			"node_position": {
+				"x": -1583.63232421875,
+				"y": -4.94785833358765
+			},
+			"parameters": {
+				"bevel": 0.02,
+				"columns": 3.0,
+				"corner": 0.3,
+				"mortar": 0.0,
+				"pattern": 0.0,
+				"repeat": 1.0,
+				"round": 0.0,
+				"row_offset": 0.0,
+				"rows": 1.0
+			},
+			"seed_int": 0,
+			"type": "bricks3"
+		},
+		{
+			"name": "bricks_2",
+			"node_position": {
+				"x": -2033.41809082031,
+				"y": 565.978576660156
+			},
+			"parameters": {
+				"bevel": 0.06,
+				"columns": 1.0,
+				"corner": 0.3,
+				"mortar": 0.4,
+				"pattern": 0.0,
+				"repeat": 1.0,
+				"round": 0.0,
+				"row_offset": 0.0,
+				"rows": 3.0
+			},
+			"seed_int": 0,
+			"type": "bricks3"
+		},
+		{
+			"generic_size": 2,
+			"name": "transform2",
+			"node_position": {
+				"x": -1610.65783691406,
+				"y": 552.929443359375
+			},
+			"parameters": {
+				"mode": 0.0,
+				"rotate": 0.0,
+				"scale_x": 1.35,
+				"scale_y": 1.2,
+				"translate_x": 0.0,
+				"translate_y": 0.0
+			},
+			"seed_int": 0,
+			"type": "transform2"
+		},
+		{
+			"generic_size": 1,
+			"name": "blend2_3",
+			"node_position": {
+				"x": -840.330139160156,
+				"y": 409.624420166016
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 0.0
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"name": "occlusion2",
+			"node_position": {
+				"x": -995.605590820313,
+				"y": 700.0068359375
+			},
+			"parameters": {
+				"param0": 11.0,
+				"param1": 36.0,
+				"param2": 1.5,
+				"param3": 1.0
+			},
+			"seed_int": 0,
+			"type": "occlusion2"
+		},
+		{
+			"name": "colorize_2",
+			"node_position": {
+				"x": -1065.95764160156,
+				"y": 602.871520996094
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 0,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.0,
+							"pos": 0,
+							"r": 0.0
+						},
+						{
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.0,
+							"pos": 0.128185779365406,
+							"r": 0.0
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 0.128205779365406,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"generic_size": 1,
+			"name": "blend2_4",
+			"node_position": {
+				"x": -434.903564453125,
+				"y": 443.75732421875
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 2.0
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"name": "fill_to_gradient_2",
+			"node_position": {
+				"x": -1286.46105957031,
+				"y": 89.5555801391602
+			},
+			"parameters": {
+				"grad": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.42299097776413,
+							"g": 0.42299097776413,
+							"pos": 0.0,
+							"r": 0.42299097776413
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				},
+				"layers": 1.0,
+				"mode": 0.0,
+				"r_offset": 0.0,
+				"r_rotate": 180.0,
+				"rotate": 0.0
+			},
+			"seed_int": 0,
+			"type": "fill_to_gradient2"
+		},
+		{
+			"name": "fill_to_gradient_3",
+			"node_position": {
+				"x": -1829.62133789063,
+				"y": 634.086486816406
+			},
+			"parameters": {
+				"grad": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.0,
+							"pos": 0.0,
+							"r": 0.0
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				},
+				"layers": 1.0,
+				"mode": 0.0,
+				"r_offset": 0.0,
+				"r_rotate": 180.0,
+				"rotate": 0.0
+			},
+			"seed_int": 0,
+			"type": "fill_to_gradient2"
+		},
+		{
+			"generic_size": 1,
+			"name": "transform2_2",
+			"node_position": {
+				"x": -1300.50817871094,
+				"y": -259.14306640625
+			},
+			"parameters": {
+				"mode": 0.0,
+				"rotate": 90.0,
+				"scale_x": 1.0,
+				"scale_y": 1.0,
+				"translate_x": 0.0,
+				"translate_y": 0.0
+			},
+			"seed_int": 0,
+			"type": "transform2"
+		},
+		{
+			"generic_size": 1,
+			"name": "blend2_5",
+			"node_position": {
+				"x": -627.458801269531,
+				"y": -3.61349034309387
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 2.0
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"name": "fill_to_uv",
+			"node_position": {
+				"x": -1291.02819824219,
+				"y": -8.32086372375488
+			},
+			"parameters": {
+				"mode": 0.0
+			},
+			"seed_int": 0,
+			"type": "fill_to_uv2"
+		},
+		{
+			"generic_size": 1,
+			"name": "custom_uv2",
+			"node_position": {
+				"x": -1001.36602783203,
+				"y": -151.764923095703
+			},
+			"parameters": {
+				"inputs": 0.0,
+				"mode": 1.0,
+				"rotate": 0.0,
+				"scale": 1.0,
+				"sx": 2.22,
+				"sy": 1.0,
+				"variations": true
+			},
+			"seed_int": 0,
+			"type": "custom_uv2"
+		},
+		{
+			"name": "fill_to_uv_2",
+			"node_position": {
+				"x": -1349.79541015625,
+				"y": -440.4892578125
+			},
+			"parameters": {
+				"mode": 1.0
+			},
+			"seed_int": 0,
+			"type": "fill_to_uv2"
+		},
+		{
+			"generic_size": 1,
+			"name": "custom_uv2_2",
+			"node_position": {
+				"x": -1032.15686035156,
+				"y": -498.334594726563
+			},
+			"parameters": {
+				"inputs": 0.0,
+				"mode": 1.0,
+				"rotate": 5.7,
+				"scale": 0.48,
+				"sx": 2.22,
+				"sy": 0.45,
+				"variations": true
+			},
+			"seed_int": 0,
+			"type": "custom_uv2"
+		},
+		{
+			"generic_size": 1,
+			"name": "blend2_6",
+			"node_position": {
+				"x": -660.811889648438,
+				"y": -412.256011962891
+			},
+			"parameters": {
+				"amount1": 0.86,
+				"blend_type1": 2.0
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"generic_size": 1,
+			"name": "blend2_7",
+			"node_position": {
+				"x": -337.736419677734,
+				"y": -287.732147216797
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 0.0
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"generic_size": 1,
+			"name": "blend2_8",
+			"node_position": {
+				"x": 124.225105285645,
+				"y": -52.6267166137695
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 2.0
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"name": "tones",
+			"node_position": {
+				"x": 523.538818359375,
+				"y": 42.9174423217773
+			},
+			"parameters": {
+				"in_max": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"in_mid": {
+					"a": 0.5,
+					"b": 0.466361522674561,
+					"g": 0.466361522674561,
+					"r": 0.466361522674561,
+					"type": "Color"
+				},
+				"in_min": {
+					"a": 0.0,
+					"b": 0.0,
+					"g": 0.0,
+					"r": 0.0,
+					"type": "Color"
+				},
+				"out_max": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"out_min": {
+					"a": 0.0,
+					"b": 0.0,
+					"g": 0.0,
+					"r": 0.0,
+					"type": "Color"
+				}
+			},
+			"seed_int": 0,
+			"type": "tones"
+		},
+		{
+			"name": "smooth_curvature_2",
+			"node_position": {
+				"x": -348.228302001953,
+				"y": 260.837310791016
+			},
+			"parameters": {
+				"param0": 9.0,
+				"param2": 0.22
+			},
+			"seed_int": 0,
+			"type": "smooth_curvature"
+		},
+		{
+			"name": "colorize_4",
+			"node_position": {
+				"x": -16.9820117950439,
+				"y": 244.417556762695
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.0,
+							"pos": 0.517544930441338,
+							"r": 0.0
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"generic_size": 1,
+			"name": "blend2_9",
+			"node_position": {
+				"x": -13.1811552047729,
+				"y": -241.068649291992
+			},
+			"parameters": {
+				"amount1": 0.38,
+				"blend_type1": 3.0
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"generic_size": 1,
+			"name": "blend2_10",
+			"node_position": {
+				"x": 150.048095703125,
+				"y": 263.574523925781
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 2.0
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"name": "perlin_5",
+			"node_position": {
+				"x": -139.383590698242,
+				"y": 376.310211181641
+			},
+			"parameters": {
+				"iterations": 3.0,
+				"persistence": 0.5,
+				"scale_x": 8.0,
+				"scale_y": 8.0
+			},
+			"seed_int": 0,
+			"type": "perlin"
+		},
+		{
+			"name": "colorize_5",
+			"node_position": {
+				"x": -1610.5576171875,
+				"y": -692.094543457031
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.147799700498581,
+							"g": 0.252901703119278,
+							"pos": 0.0,
+							"r": 0.34486597776413
+						},
+						{
+							"a": 1.0,
+							"b": 0.335512399673462,
+							"g": 0.474749863147736,
+							"pos": 1.0,
+							"r": 0.582031190395355
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "UklGRm4FAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggtAIAANAOAJ0BKjAAMAA+kTqXSSWjIiEuNAzIsBIJZQCuTwRCGpoAzwo9x3CXDobsnldsAOND/PeOMZC0OfuH7HexL+wCbkZxRp32K0qmgx3nbeAduJ3BteMicVvHLut/wuWujbwaqnvx4FfePSBsnntV15NSX0CpWe1Zr7sYDadzJgAA/v7M0diORRzf8fa6m+6g+cG8jj281+0eptMVaF/70lGZ7WmymYmULTCFwrHdXnBDg6byl/dTE0MZS9VynmQouc5JzQqFtaNafO0KeIZAJXpmgxdX8MSSp2nSfCnvaurwhgWEmoijxHpFRvt561aDr+xzrLs1vfE09TjvqMRt3Vvno6crLf6fkDMJc4X+t7K0Fpe4Zs6y1vmra9PdCcQ4ydH/YS5QgSbcaDRdwD8k1hVSSyRbEHzNNrnW+oxLmwSPVKxjaqnKFo0uWgWXVKAOyaj7c4Ox5eyNIkkwqXzCaeU6j8oYm8gwWtI/XAbUCsOqClCkLv+91e6x7jHHcSzzFVkVuDhNkvXXOHF902BOAGCdw9RyZM4VFc5mMQbk23mJmJ1Q3A6+xGO8MMsJmO8hu9IlcuNcYiVSF8oQqYMq+SGJ0GW5tKhtHc03MP+Zn6R9Lr3Dir2D3MYQjJZCirkhyVIgaFbKf1loy4E+wEs8vd04CRjtOfucoSkEm8R/2QyfSfpd/sQjk+XeA85UJa69i+Oq/x650PBRDsTeFjwU2sIzu2JxfhgdyUdM1mtiaohz5MUK8/Cj4wdlHqwP/Sq8YiBfNGS9thggRmgxuQAIw0Tsb0xFV/fJCzW2iEMzodHxgUvI3l7TqYQHZUWP+1xECeg20i1vH8dFg0VkKSG5isugCNo6bekbL7lWfoRbyd+JVXnfkYhyn8c4dKld/s6Ezao9oYTl4sOZDW4WcExC2c9CAAAA",
+	"scroll_offset": {
+		"x": -1256.11181640625,
+		"y": -383.833862304688
+	},
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

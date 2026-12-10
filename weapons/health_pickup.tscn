@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://brrbmjp8v58jk"]
 
 [ext_resource type="Script" uid="uid://dduwbwrebuyrw" path="res://weapons/health_pickup.gd" id="1_hpick"]
-[ext_resource type="PackedScene" uid="uid://c32igk0tlw2kk" path="res://models/bottle.glb" id="1_rqsed"]
-[ext_resource type="Material" uid="uid://bu5j6hhb17wyi" path="res://materials/bottle.tres" id="2_egoys"]
+[ext_resource type="PackedScene" uid="uid://c32igk0tlw2kk" path="res://models/weapons/bottle.glb" id="1_rqsed"]
+[ext_resource type="Material" uid="uid://bu5j6hhb17wyi" path="res://weapons/bottle.tres" id="2_egoys"]
 [ext_resource type="Material" uid="uid://d3eml4u6q6j6y" path="res://components/red.tres" id="3_d8f41"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_pickup"]

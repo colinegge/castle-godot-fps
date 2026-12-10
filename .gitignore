@@ -23,3 +23,10 @@ mono_crash.*.json
 
 # Godot editor temp saves
 *.tmp
+
+# IDE
+.idea/
+.vscode/
+
+# Blender backups
+*.blend1

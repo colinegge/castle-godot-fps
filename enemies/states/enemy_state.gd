@@ -2,8 +2,6 @@
 class_name EnemyState 
 extends Node
 
-signal transition(state_name)
-
 var enemy : Enemy
 var lock_time := 0.0
 

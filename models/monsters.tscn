@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://cx1qxpnfhd27u"]
-
-[ext_resource type="PackedScene" uid="uid://bhm8e3r2ari78" path="res://models/Monsters.glb" id="1_7a0f8"]
-[ext_resource type="Material" uid="uid://d36ks8gbslfec" path="res://enemies/monster_material_toon.tres" id="2_eclnl"]
-
-[node name="Monsters" unique_id=1249886887 instance=ExtResource("1_7a0f8")]
-
-[node name="Skeleton_Mesh2" parent="." index="7" unique_id=2094194162]
-material_override = ExtResource("2_eclnl")

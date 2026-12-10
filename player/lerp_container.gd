@@ -19,14 +19,12 @@ var sway_position := Vector3.ZERO
 var start_rotation := Quaternion.IDENTITY
 var look_motion := Vector2.ZERO
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	sway_position = target_position.position
 	start_rotation = target_position.transform.basis.get_rotation_quaternion()
 	player_input.input_look.connect(func(motion: Vector2): look_motion += motion)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	update_sway(delta)
 	update_recoil(delta)

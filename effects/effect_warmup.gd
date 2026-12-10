@@ -3,11 +3,11 @@ extends Node3D
 
 const EFFECTS : Array[PackedScene] = [
 	preload("res://effects/muzzle_flash.tscn"),
-	preload("res://effects/BloodImpact.tscn"),
-	preload("res://effects/BulletImpact.tscn"),
-	preload("res://effects/Particles_Blood.tscn"),
-	preload("res://effects/Particles_Poof.tscn"),
-	preload("res://effects/Particles_EnemyDed.tscn"),
+	preload("res://effects/blood_impact.tscn"),
+	preload("res://effects/bullet_impact.tscn"),
+	preload("res://effects/blood_particles.tscn"),
+	preload("res://effects/poof_particles.tscn"),
+	preload("res://effects/enemy_death_particles.tscn"),
 	preload("res://effects/explosion_effect.tscn"),
 	preload("res://effects/spawn_effect.tscn"),
 ]

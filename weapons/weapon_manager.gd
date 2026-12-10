@@ -103,11 +103,6 @@ func on_lowered():
 	current_weapon.rotation = rest_rotations[current_weapon] + lowered_rotation
 	current_weapon.show()
 	weapon_changed.emit(current_weapon)
-#	if cur_weapon.has_method("set_active"):
-#		cur_weapon.set_active()
-#	else:
-#		cur_weapon.show()
-#	emit_ammo_changed_signal()
 	raise_weapon()
 
 func raise_weapon():

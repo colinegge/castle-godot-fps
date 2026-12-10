@@ -5,7 +5,6 @@ extends Node
 signal transitioned(state_name)
 
 @export var initial_state : EnemyState
-@export var any_state : EnemyState
 
 @onready var transitions_dictionary : Dictionary = {}
 
@@ -24,7 +23,6 @@ func _physics_process(delta):
 		if state.can_exit():
 			evaluate_transitions(state)
 		state.tick(delta)
-	#	any_state.tick(delta)
 
 func initialize_states():
 	for child in get_children():

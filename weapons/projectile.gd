@@ -4,7 +4,6 @@ class_name Projectile
 signal collided
 
 @export var speed : float
-@export var gravity := 9.8
 
 var alive := true
 var attacker : Node
@@ -17,7 +16,6 @@ func _physics_process(delta: float) -> void:
 	if not alive:
 		return
 	
-#	velocity += Vector3.DOWN * gravity
 	var collision = move_and_collide(velocity * delta)
 	if collision:
 		velocity = Vector3.ZERO

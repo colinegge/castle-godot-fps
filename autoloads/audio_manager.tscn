@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://3o57u566cy87" path="res://autoloads/audio_manager.gd" id="1_audio"]
 [ext_resource type="AudioStream" uid="uid://dijcwq4cvwsn" path="res://sound/spawn.wav" id="2_spawn"]
 [ext_resource type="AudioStream" uid="uid://crvn3mlw2n2jm" path="res://sound/boom.wav" id="3_boom"]
-[ext_resource type="AudioStream" uid="uid://day1uyutcnfeo" path="res://sound/music/Music_Ambiance.wav" id="4_ambiance"]
-[ext_resource type="AudioStream" uid="uid://otba2babugyb" path="res://sound/music/Music_Gameplay.wav" id="5_gameplay"]
-[ext_resource type="AudioStream" uid="uid://dk7ahhd3pnkt3" path="res://sound/music/Music_Boss.wav" id="6_boss"]
-[ext_resource type="AudioStream" uid="uid://o3clrd320h1b" path="res://sound/music/Music_Victory.wav" id="7_victory"]
-[ext_resource type="AudioStream" uid="uid://bw5dlurrwvf1r" path="res://sound/music/Music_Death.wav" id="8_death"]
+[ext_resource type="AudioStream" uid="uid://day1uyutcnfeo" path="res://sound/music/ambiance.wav" id="4_ambiance"]
+[ext_resource type="AudioStream" uid="uid://otba2babugyb" path="res://sound/music/gameplay.wav" id="5_gameplay"]
+[ext_resource type="AudioStream" uid="uid://dk7ahhd3pnkt3" path="res://sound/music/boss.wav" id="6_boss"]
+[ext_resource type="AudioStream" uid="uid://o3clrd320h1b" path="res://sound/music/victory.wav" id="7_victory"]
+[ext_resource type="AudioStream" uid="uid://bw5dlurrwvf1r" path="res://sound/music/death.wav" id="8_death"]
 
 [node name="AudioManager" type="Node" unique_id=549800074]
 process_mode = 3

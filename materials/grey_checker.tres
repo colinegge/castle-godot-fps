@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://c4kthlx651mnv"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c4kthlx651mnv"]
 
-[ext_resource type="Texture2D" uid="uid://bsp5ix3pqblhk" path="res://textures/KennyPrototyping/dark_checker.png" id="1_6jb42"]
+[ext_resource type="Texture2D" uid="uid://bsp5ix3pqblhk" path="res://textures/kenney_prototyping/dark_checker.png" id="1_6jb42"]
 
 [resource]
 albedo_texture = ExtResource("1_6jb42")

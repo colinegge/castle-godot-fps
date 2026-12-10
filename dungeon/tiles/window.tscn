@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c1m72rctppahv"]
 
-[ext_resource type="PackedScene" uid="uid://dwxxune2vcpet" path="res://models/updated/Window_-col.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://dwxxune2vcpet" path="res://models/tiles/window.glb" id="1_model"]
 [ext_resource type="Material" uid="uid://b1hw5kibr0tij" path="res://dungeon/materials/stone_wall.tres" id="2_material"]
-[ext_resource type="Material" path="res://effects/background_builder/fake_sky_window.tres" id="3_fakesky"]
+[ext_resource type="Material" uid="uid://dbk5wab3gd7of" path="res://effects/background_builder/fake_sky_window.tres" id="3_fakesky"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_hmnv6"]
 

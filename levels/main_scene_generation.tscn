@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://cox5xsmdptqto" path="res://dungeon/rooms/hall.tscn" id="30_gen_hall"]
 [ext_resource type="PackedScene" uid="uid://eorhcx26qjwx" path="res://dungeon/rooms/tower.tscn" id="30_gen_tower"]
 
-[node name="DungeonGeneration2" type="Node3D" unique_id=171356020]
+[node name="DungeonGeneration" type="Node3D" unique_id=171356020]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=705806631]
 environment = ExtResource("1_env")

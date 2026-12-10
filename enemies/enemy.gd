@@ -27,7 +27,6 @@ var aggro_target : PlayerCharacter:
 			aggro_target = get_tree().get_first_node_in_group("Player") as PlayerCharacter
 		return aggro_target
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
 	add_to_group("enemies")
 	# move after the ai picks a direction this tick

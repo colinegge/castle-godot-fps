@@ -6,7 +6,6 @@ signal generation_complete
 @export_group("References")
 @export var start_room_scene : PackedScene
 @export var room_scenes : Array[PackedScene]
-@export var treasure_rooms : Array[PackedScene]
 @export var navigation_region : NavigationRegion3D
 @export var enemy_pool : Array[PackedScene]
 @export var sequence : RoomSequence
@@ -24,7 +23,6 @@ var rooms: Array[Room]
 var rng := RandomNumberGenerator.new()
 var used_seed : int
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if sequence == null:
 		sequence = RoomSequence.new()

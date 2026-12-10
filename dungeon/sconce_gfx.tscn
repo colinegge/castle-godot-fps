@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dsiw7o00rjw6u"]
 
-[ext_resource type="PackedScene" uid="uid://blrr4hfqhorm0" path="res://models/sconce.glb" id="1_lejfx"]
+[ext_resource type="PackedScene" uid="uid://blrr4hfqhorm0" path="res://models/weapons/sconce.glb" id="1_lejfx"]
 [ext_resource type="Material" uid="uid://b4e1vxr40wk0w" path="res://weapons/weapons_material.tres" id="2_dfvwm"]
 
 [node name="sconce" unique_id=1582855295 instance=ExtResource("1_lejfx")]

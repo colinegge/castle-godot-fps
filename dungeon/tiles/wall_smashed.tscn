@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xrivkeg4d6ma"]
 
-[ext_resource type="PackedScene" uid="uid://ciflhysfuwl6u" path="res://models/Wall_Smashed.glb" id="1_lhpqn"]
+[ext_resource type="PackedScene" uid="uid://ciflhysfuwl6u" path="res://models/tiles/wall_smashed.glb" id="1_lhpqn"]
 [ext_resource type="Material" uid="uid://b1hw5kibr0tij" path="res://dungeon/materials/stone_wall.tres" id="2_j30wn"]
 [ext_resource type="Material" uid="uid://dbk5wab3gd7of" path="res://effects/background_builder/fake_sky_window.tres" id="3_j30wn"]
 

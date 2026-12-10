@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://hlfhm0ynh2xj"]
 
-[ext_resource type="PackedScene" uid="uid://contdu5lan1eg" path="res://enemies/Slime_Animated.glb" id="1_glb"]
+[ext_resource type="PackedScene" uid="uid://contdu5lan1eg" path="res://models/enemies/slime.glb" id="1_glb"]
 [ext_resource type="Script" uid="uid://b4ov84b3hmckb" path="res://enemies/animation_events.gd" id="2_events"]
 [ext_resource type="AnimationLibrary" path="res://enemies/slime/slime_animations.tres" id="3_lib"]
 

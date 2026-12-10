@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://djfcu7oc6w4ts"]
 
-[ext_resource type="PackedScene" uid="uid://c1i7bkvt7cdcu" path="res://models/updated/Floor_Wood_-col.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://c1i7bkvt7cdcu" path="res://models/tiles/floor_wood.glb" id="1_model"]
 [ext_resource type="Material" uid="uid://bo78vx6ylvsj" path="res://dungeon/materials/wood_planks.tres" id="2_material"]
 
 [node name="FloorWood" instance=ExtResource("1_model")]

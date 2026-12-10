@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bggc2tpfs6g47"]
 
-[ext_resource type="PackedScene" uid="uid://bk70nai0onxo6" path="res://enemies/Skeleton_Animated.glb" id="1_glb"]
+[ext_resource type="PackedScene" uid="uid://bk70nai0onxo6" path="res://models/enemies/skeleton.glb" id="1_glb"]
 [ext_resource type="AnimationLibrary" path="res://enemies/skeleton/skeleton_animations.tres" id="3_lib"]
 
 [node name="Skeleton_Animated" instance=ExtResource("1_glb")]

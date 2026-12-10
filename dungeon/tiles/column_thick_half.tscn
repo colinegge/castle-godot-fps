@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ba75o6awqwhoj"]
 
-[ext_resource type="PackedScene" uid="uid://c3rycih74ncuy" path="res://models/updated/Column_Thick_Half_-col.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://c3rycih74ncuy" path="res://models/tiles/column_thick_half.glb" id="1_model"]
 [ext_resource type="Material" uid="uid://b1hw5kibr0tij" path="res://dungeon/materials/stone_wall.tres" id="2_material"]
 
 [node name="ColumnThickHalf" instance=ExtResource("1_model")]

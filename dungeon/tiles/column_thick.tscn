@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bsqu8vlhkjs70"]
 
-[ext_resource type="PackedScene" uid="uid://byeck7su7j5i7" path="res://models/updated/Column_Thick_-col.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://byeck7su7j5i7" path="res://models/tiles/column_thick.glb" id="1_model"]
 [ext_resource type="Material" uid="uid://b1hw5kibr0tij" path="res://dungeon/materials/stone_wall.tres" id="2_material"]
 
 [node name="ColumnThick" instance=ExtResource("1_model")]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://7a15e77qrbu6"]
 
-[ext_resource type="PackedScene" uid="uid://r6dhumnuc1k0" path="res://models/updated/Ramp_-col.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://r6dhumnuc1k0" path="res://models/tiles/ramp.glb" id="1_model"]
 [ext_resource type="Material" uid="uid://bo78vx6ylvsj" path="res://dungeon/materials/wood_planks.tres" id="2_material"]
 
 [node name="Ramp" instance=ExtResource("1_model")]

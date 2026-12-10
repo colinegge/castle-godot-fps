@@ -3,8 +3,8 @@ extends Node3D
 
 @export var muzzle_flash : PackedScene
 @export var flash_scale := 1.0
-@export var impact : PackedScene #= preload("res://effects/BulletImpact.tscn")
-@export var blood_impact : PackedScene #= preload("res://effects/BloodImpact.tscn")
+@export var impact : PackedScene
+@export var blood_impact : PackedScene
 @export_flags_3d_physics var physics_layer
 
 @onready var cast_origin = self

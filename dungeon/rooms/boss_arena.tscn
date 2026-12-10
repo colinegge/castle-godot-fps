@@ -30,7 +30,7 @@ size = Vector3(1, 119.31078, 16.715591)
 [sub_resource type="BoxMesh" id="BoxMesh_ogu7p"]
 size = Vector3(10.29578, 11.323669, 12.460451)
 
-[node name="Gen_BossArena" type="Node3D" unique_id=2089011514 node_paths=PackedStringArray("encounter_trigger", "boss_fight")]
+[node name="BossArena" type="Node3D" unique_id=2089011514 node_paths=PackedStringArray("encounter_trigger", "boss_fight")]
 script = ExtResource("room")
 encounter_trigger = NodePath("PitTrigger")
 boss_fight = NodePath("BossFight")

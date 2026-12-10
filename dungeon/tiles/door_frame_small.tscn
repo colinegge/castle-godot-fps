@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bq1inifcluxye"]
 
-[ext_resource type="PackedScene" uid="uid://c57mtl8826rvn" path="res://models/updated/Door_Frame_Small_-col.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://c57mtl8826rvn" path="res://models/tiles/door_frame_small.glb" id="1_model"]
 [ext_resource type="Material" uid="uid://b1hw5kibr0tij" path="res://dungeon/materials/stone_wall.tres" id="2_material"]
 
 [node name="DoorFrameSmall" instance=ExtResource("1_model")]
