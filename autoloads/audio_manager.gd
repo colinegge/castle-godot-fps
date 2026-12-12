@@ -32,7 +32,7 @@ func _ready() -> void:
 	Game.state_changed.connect(on_state_changed)
 	on_state_changed(Game.current_state)
 
-func play_stinger(sound: AudioStream) -> void:
+func play_impact(sound: AudioStream) -> void:
 	if sound == null:
 		return
 	event_sounds.stream = sound
@@ -65,17 +65,17 @@ func on_state_changed(state: GameManager.game_state) -> void:
 			if music.stream == null:
 				play_music(gameplay_music)
 		GameManager.game_state.DEAD:
-			play_jingle(death_music)
+			play_music_onshot(death_music)
 		GameManager.game_state.VICTORY:
-			play_jingle(victory_music)
+			play_music_onshot(victory_music)
 
-func play_jingle(stream: AudioStream) -> void:
+func play_music_onshot(stream: AudioStream) -> void:
 	play_music(menu_music)
 	jingle.stream = stream
 	jingle.play()
 
 func on_encounter_started() -> void:
-	play_stinger(encounter_sound)
+	play_impact(encounter_sound)
 
 func on_exits_opened() -> void:
-	play_stinger(exits_opened_sound)
+	play_impact(exits_opened_sound)

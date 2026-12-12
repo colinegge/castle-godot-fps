@@ -16,15 +16,16 @@ func start(fight_room: Room) -> void:
 	room = fight_room
 	var boss := boss_spawner.spawn(boss_scene)
 	room.track(boss)
-	boss.spawned.connect(on_boss_split)
+	boss.spawned.connect(on_big_split)
 
-func on_boss_split(child: Enemy) -> void:
+func on_big_split(child: Enemy) -> void:
 	if splits.is_empty():
 		spawn_wave.call_deferred(mage_scene, mage_spawners)
 	splits.append(child)
-	child.health.health_depleted.connect(on_split_burst, CONNECT_ONE_SHOT)
+	child.health.health_depleted.connect(on_mid_split, CONNECT_ONE_SHOT)
 
-func on_split_burst() -> void:
+# spawn skellies once all the medium slimes burst
+func on_mid_split() -> void:
 	burst_splits += 1
 	if burst_splits == splits.size():
 		spawn_wave.call_deferred(skeleton_scene, skeleton_spawners)

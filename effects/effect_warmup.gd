@@ -1,4 +1,5 @@
 extends Node3D
+
 ## spawns every particle in view to avoid shader compile stutter
 
 const EFFECTS : Array[PackedScene] = [

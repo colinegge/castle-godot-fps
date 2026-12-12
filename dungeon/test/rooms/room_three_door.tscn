@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://0gdsu0a2x48c"]
 
 [ext_resource type="Script" uid="uid://besqfm0ytafgs" path="res://dungeon/room.gd" id="1_7odhj"]
-[ext_resource type="Material" uid="uid://c4kthlx651mnv" path="res://materials/grey_checker.tres" id="2_el54r"]
+[ext_resource type="Material" path="res://materials/dark_grey.tres" id="2_el54r"]
 [ext_resource type="PackedScene" uid="uid://4ha2io6yj0lw" path="res://dungeon/door.tscn" id="3_vvsmw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e47tj"]

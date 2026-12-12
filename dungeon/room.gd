@@ -94,12 +94,14 @@ func on_boundary_entered(body:PhysicsBody3D):
 		lock()
 		Game.encounter_started.emit()
 
+# i don't like all the boss-room checks in the room script but there's only one boss fight so its ok
 func on_boss_room_entered(body: PhysicsBody3D) -> void:
 	if boss_room_entered or not body is PlayerCharacter:
 		return
 	boss_room_entered = true
 	Game.boss_room_entered.emit()
 
+# place reward at room center
 func spawn_reward() -> Node3D:
 	if reward == null:
 		return null

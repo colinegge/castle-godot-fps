@@ -58,7 +58,10 @@ func generate() -> void:
 	if rooms.size() > 1:
 		rooms.back().cleared.connect(Game.dungeon_cleared.emit)
 	generation_complete.emit()
-
+	
+# Room override functions:
+#
+# assign specific encounters for rooms so we can tutorialize a bit and do boss fights
 func assign_encounters() -> void:
 	for i in range(1, rooms.size()):
 		var room := rooms[i]
@@ -109,6 +112,19 @@ func _on_game_state_changed(state: GameManager.game_state) -> void:
 	if state == GameManager.game_state.PLAY:
 		Game.state_changed.disconnect(_on_game_state_changed)
 		start_room.clear()
+
+## EZ Dungeon Generation:
+#
+# add first room
+# pick a random free door on the newest room
+# add a random room, pick a random free door in that room
+# rotate and move the new room so the two doors meet
+# check for overlaps --- on overlap delete it and retry
+# if no collision, connect the rooms by the shared door
+# after too many retries, remove previous room and try from there
+#
+# this works like 95% of the time
+#
 
 func add_main_rooms() -> void:
 	var attempts := 0
@@ -162,7 +178,7 @@ func remove_last_room() -> void:
 	(rooms.back() as Room).disconnect_exit(room.entry_door)
 	room.queue_free()
 
-# unified navmesh for whole dungeon
+# unified navmesh for whole dungeon replaces individual room navmeshes which only worked by accident
 func bake_navigation() -> void:
 	var exit_doors : Array[Door] = []
 	for room in rooms:

@@ -9,7 +9,7 @@ func _ready():
 	set_emitting(true)
 	for child in find_children("*", "GPUParticles3D"):
 		child.emitting = true
-	
+
 func _process(delta):
 	if frame > 0:
 		visible = true

@@ -17,7 +17,6 @@ func calculate_launch_velocity(_target, _start) -> Vector3:
 	
 	var deltaY = displacement.y
 	var deltaXZ = displacement.length()
-	
 	var gravity = 9.8
 	
 	var throw_force = sqrt(gravity * (deltaY + sqrt(pow(deltaY, 2) + pow(deltaXZ,2))))

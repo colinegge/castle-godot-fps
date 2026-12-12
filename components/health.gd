@@ -14,7 +14,6 @@ var invulnerable := false
 func _ready():
 	hp = start_hp
 
-	
 func take_damage(info: DamageInfo):
 	if hp <= 0 or invulnerable:
 		return

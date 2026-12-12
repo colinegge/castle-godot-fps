@@ -4,7 +4,7 @@ class_name Hitbox
 signal was_hit(info: DamageInfo)
 signal friendly_hit(info: DamageInfo)
 
-## attackers in this group do no damage, emits friendly_hit instead
+## emit friendly-hit for attackers in this group
 @export var friendly_group : StringName
 
 func hit(info: DamageInfo):

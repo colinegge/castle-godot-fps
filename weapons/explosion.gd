@@ -19,7 +19,6 @@ func _explode() -> void:
 			area.hit(info)
 			
 	var force_dir : Vector3
-	var random_vector : Vector3
 	
 	for body in get_overlapping_bodies():
 		if body is RigidBody3D:

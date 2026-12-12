@@ -8,7 +8,7 @@ class_name CharacterMotor
 @export var gravity := 30.0
 @export var jump_velocity := 5.0
 @export var coyote_time := 0.1
-@export var jump_buffer_time := 0.1
+@export var jump_buffer_time := 0.1 #pre grounded coyote time
 @export var turn_speed := 0.1
 
 #movement status

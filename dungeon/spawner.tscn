@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cusv3ge1us8n0"]
 
 [ext_resource type="Script" uid="uid://pi5h6noirw6i" path="res://dungeon/spawner.gd" id="1_d8qbd"]
-[ext_resource type="Material" uid="uid://cy3gss6ho8iyb" path="res://materials/orange_checker.tres" id="4_bw5d2"]
+[ext_resource type="Material" uid="uid://cy3gss6ho8iyb" path="res://materials/orange.tres" id="4_bw5d2"]
 [ext_resource type="Script" uid="uid://dhna2nyjj5me7" path="res://dungeon/remove_on_start.gd" id="5_rynk5"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hqsdn"]

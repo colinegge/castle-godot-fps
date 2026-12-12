@@ -3,13 +3,11 @@ class_name DamageInfo
 
 enum Type { GENERIC, BULLET, MELEE, EXPLOSION }
 
+#damage payload and attacker infos
 var amount : float
-## what dealt the damage (caster, enemy, explosion)
 var source : Node
-## who gets the blame: the source, or whoever fired it
 var attacker : Node
 var position : Vector3
-## direction of the hit, normalized. zero if unknown
 var direction : Vector3
 var type : Type
 

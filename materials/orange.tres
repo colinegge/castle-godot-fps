@@ -1,7 +1,4 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cy3gss6ho8iyb"]
 
-[ext_resource type="Texture2D" uid="uid://fxwqu4171fun" path="res://textures/kenney_prototyping/orange_checker.png" id="1_s4kyn"]
-
 [resource]
-albedo_texture = ExtResource("1_s4kyn")
-uv1_triplanar = true
+albedo_color = Color(0.95, 0.45, 0.1, 1)

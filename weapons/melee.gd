@@ -30,14 +30,17 @@ func fire(_casts: int, _spread: float):
 func strike():
 	if not is_visible_in_tree():
 		return
+	
 	var t : Transform3D = cast_origin.global_transform.orthonormalized()
 	var forward := -t.basis.z
+	
 	for area in damage_zone.get_overlapping_areas():
 		if area is Hitbox and not area.owner.is_in_group("Player"):
 			var hit_position := t.origin + forward * t.origin.distance_to(area.global_position)
 			area.hit(DamageInfo.new(damage, self, hit_position, forward, DamageInfo.Type.MELEE))
 			hit.emit(true, hit_position, -forward, area)
 			spawn_impact_effect(hit_position, area)
+			
 	for body in damage_zone.get_overlapping_bodies():
 		if body is RigidBody3D:
 			body.apply_central_impulse(forward * push_force)
