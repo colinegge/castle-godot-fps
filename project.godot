@@ -31,7 +31,8 @@ Menus="*res://autoloads/menu_manager.tscn"
 
 window/size/viewport_width=2560
 window/size/viewport_height=1440
-window/stretch/mode="viewport"
+window/size/mode=3
+window/stretch/mode="canvas_items"
 
 [editor_plugins]
 

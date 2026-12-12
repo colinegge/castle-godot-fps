@@ -4,16 +4,18 @@ class_name SettingsManager
 signal changed
 
 const PATH := "user://settings.cfg"
-const RETRO_SCALE := 0.25
+const RETRO_HEIGHT := 360.0
 
 var mouse_sensitivity := 0.115
 var quantize := true
-var retro_resolution := true
+var retro_resolution := false
 
 func _ready() -> void:
 	load_settings()
-	changed.connect(apply_resolution.bind(get_tree().root))
-	apply_resolution(get_tree().root)
+	var root := get_tree().root
+	changed.connect(apply_resolution.bind(root))
+	root.size_changed.connect(apply_resolution.bind(root))
+	apply_resolution(root)
 
 func set_mouse_sensitivity(value: float) -> void:
 	mouse_sensitivity = value
@@ -29,14 +31,18 @@ func set_retro_resolution(value: bool) -> void:
 
 func apply_resolution(viewport: Viewport) -> void:
 	viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_NEAREST
-	viewport.scaling_3d_scale = RETRO_SCALE if retro_resolution else 1.0
+	if not retro_resolution:
+		viewport.scaling_3d_scale = 1.0
+		return
+	# fraction of full render esolution to get retro resolution
+	var height: int = (viewport as Window).size.y if viewport is Window else (viewport as SubViewport).size.y
+	viewport.scaling_3d_scale = clampf(RETRO_HEIGHT / height, 0.1, 1.0)
 
 func load_settings() -> void:
 	var config := ConfigFile.new()
 	if config.load(PATH) != OK:
 		return
 	mouse_sensitivity = config.get_value("input", "mouse_sensitivity", mouse_sensitivity)
-	quantize = config.get_value("video", "quantize", quantize)
 	retro_resolution = config.get_value("video", "retro_resolution", retro_resolution)
 
 func save_settings() -> void:
