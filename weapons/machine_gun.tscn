@@ -86,13 +86,13 @@ omni_range = 6.0
 [node name="MachineGun2" parent="." unique_id=382096643 instance=ExtResource("8_j4qpo")]
 transform = Transform3D(-1.125396, -0.007801, -1.5e-05, -0.007801, 1.125388, 0.004273, -1.5e-05, 0.004273, -1.125415, -0.002339, -0.024678, -0.238674)
 
-[node name="MachineGun" parent="MachineGun2" index="0" unique_id=135780442]
+[node name="MachineGun" parent="MachineGun2" index="0" unique_id=793308329]
 layers = 2
 
-[node name="Barrels" parent="MachineGun2/MachineGun" index="0" unique_id=2038493924]
+[node name="Barrels" parent="MachineGun2/MachineGun" index="0" unique_id=1791273898]
 layers = 2
 
-[node name="Trigger_002" parent="MachineGun2/MachineGun" index="1" unique_id=721379642]
+[node name="Trigger_002" parent="MachineGun2/MachineGun" index="1" unique_id=2025125703]
 layers = 2
 
 [node name="BarrelSpinner" type="Node" parent="." unique_id=748874367 node_paths=PackedStringArray("weapon", "barrels")]
