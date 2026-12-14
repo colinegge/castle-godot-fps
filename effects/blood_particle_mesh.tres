@@ -6,3 +6,5 @@ albedo_color = Color(0.699835, 0, 0.124794, 1)
 
 [resource]
 material = SubResource("StandardMaterial3D_jvmr6")
+radial_segments = 6
+rings = 3

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://mhn0lx3yvt8b" path="res://weapons/machine_gun_gfx.tscn" id="2_gfx"]
 
 [node name="MachineGunPickup" instance=ExtResource("1_pickup")]
-weapon = 2
+weapon = 3
 color = Color(1, 0.75, 0.25, 1)
 
 [node name="MachineGun" parent="Model" instance=ExtResource("2_gfx")]

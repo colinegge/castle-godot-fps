@@ -6,6 +6,7 @@ extends Node3D
 @export var impact : PackedScene
 @export var blood_impact : PackedScene
 @export_flags_3d_physics var physics_layer
+@export var max_blood_per_target := 4
 
 @onready var cast_origin = self
 @onready var muzzle = $Muzzle
@@ -28,6 +29,7 @@ func fire(_casts: int, _spread: float):
 	
 	var t : Transform3D = cast_origin.get_global_transform().orthonormalized()
 	var space_state = get_world_3d().direct_space_state
+	var blood_counts := {}
 	
 	for i in _casts:
 		var angle := deg_to_rad(_spread) * sqrt(randf())
@@ -51,7 +53,10 @@ func fire(_casts: int, _spread: float):
 			if result.collider is Hitbox:
 				result.collider.hit(DamageInfo.new(damage, self, result.position, params.to - params.from, DamageInfo.Type.BULLET))
 				hit.emit(true, result.position, result.normal, result.collider)
-				spawn_impact_effect(true, result.position, result.normal, result.collider)
+				var blood_count : int = blood_counts.get(result.collider, 0)
+				if blood_count < max_blood_per_target:
+					blood_counts[result.collider] = blood_count + 1
+					spawn_impact_effect(true, result.position, result.normal, result.collider)
 			else:
 				hit.emit(false, result.position, result.normal, result.collider)
 				spawn_impact_effect(false, result.position, result.normal, result.collider)

@@ -1,13 +1,13 @@
 class_name WeaponManager
 extends Node
 
-enum WEAPONS {MELEE, PISTOL, MACHINEGUN, SHOTGUN}
+enum WEAPONS {MELEE, PISTOL, SHOTGUN, MACHINEGUN}
 
 var weapon_slots:Dictionary = {
 	WEAPONS.MELEE: true,
 	WEAPONS.PISTOL: false,
-	WEAPONS.MACHINEGUN: false,
-	WEAPONS.SHOTGUN: false
+	WEAPONS.SHOTGUN: false,
+	WEAPONS.MACHINEGUN: false
 }
 
 @export var weapon_container : Node3D
