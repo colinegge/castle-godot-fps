@@ -12,10 +12,10 @@ var weapon_slots:Dictionary = {
 
 @export var weapon_container : Node3D
 @export var default_weapon:WEAPONS = WEAPONS.MELEE
+@export var unlock_all := false
 @export var switch_duration := 0.12
 @export var lowered_offset := Vector3(0, -0.45, 0)
 @export var lowered_rotation := Vector3(deg_to_rad(-20.0), 0, 0)
-@export var unlock_all := false
 @export var drop_offset := Vector3(0, -0.9, 0)
 @export var drop_rotation := Vector3(deg_to_rad(-45.0), 0, 0)
 @export var drop_duration := 0.4

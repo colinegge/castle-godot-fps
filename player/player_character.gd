@@ -17,6 +17,7 @@ signal player_died
 @onready var crosshair : Control = $Head/Camera/Crosshair
 
 @export var ascend_acceleration := 4.0
+@export var fall_respawn_height := 1.0
 
 var yaw := 0.0
 var pitch := 0.0
@@ -25,9 +26,11 @@ var camera_offset : Vector3
 var ascending := false
 var ascend_stop_height := INF
 var armed := false
+var last_grounded_position : Vector3
 
 func _ready() -> void:
 	camera_offset = head.position + camera.position
+	last_grounded_position = global_position
 	yaw = head.rotation.y
 	pitch = camera.rotation.x
 	head.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -83,11 +86,24 @@ func _physics_process(delta: float) -> void:
 		ascend_step(delta)
 		return
 	set_direction((Basis(Vector3.UP, yaw) * Vector3(move_input.x, 0, move_input.y)).normalized())
+	var was_on_floor := is_on_floor()
+	var previous_position := global_position
 	super(delta)
+	if was_on_floor and not is_on_floor():
+		last_grounded_position = previous_position
 
 func took_damage(_info: DamageInfo) -> void:
 	sound.on_hit()
 	
+# damage and teleport back to last grounded position
+func handle_fall(damage: float) -> void:
+	health.take_damage(DamageInfo.new(damage, null, global_position))
+	if health.hp <= 0:
+		return
+	global_position = last_grounded_position + Vector3.UP * fall_respawn_height
+	velocity = Vector3.ZERO
+	reset_physics_interpolation()
+
 func die() -> void:
 	Game.player_died.emit()
 	sound.on_die()

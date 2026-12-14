@@ -30,9 +30,9 @@ func _unhandled_input(event) -> void:
 
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			input_cycle_weapon.emit(1)
-		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			input_cycle_weapon.emit(-1)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			input_cycle_weapon.emit(1)
 	
 	if event is InputEventKey and event.pressed:
 		if event.keycode in hotkeys:

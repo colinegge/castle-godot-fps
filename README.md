@@ -58,8 +58,6 @@ Art source files included
 | `models/`, `textures/`, `materials/`, `shaders/`, `sound/` | shared art assets |
 | `icons/` | icons for custom node visuals |
 | `art_source/` | Art source files from Blender and Material Maker |
-| `docs/` | README images (Godot ignores this folder) |
-| `addons/palette_preview/` | editor plugin: preview the palette overlay in the 3D viewport |
 
 ## Credits
 

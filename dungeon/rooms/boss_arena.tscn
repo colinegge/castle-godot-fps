@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://ba0ds38ls8ptk" path="res://dungeon/sconce.tscn" id="sconce"]
 [ext_resource type="PackedScene" uid="uid://bie2wqhba1pdf" path="res://enemies/skeleton/skeleton_enemy.tscn" id="skeleton"]
 [ext_resource type="PackedScene" uid="uid://cusv3ge1us8n0" path="res://dungeon/spawner.tscn" id="spawner"]
+[ext_resource type="Script" uid="uid://c27jyg624xvse" path="res://dungeon/fall_zone.gd" id="fall_zone"]
 [ext_resource type="PackedScene" uid="uid://c56odn030mb2y" path="res://dungeon/tiles/wall.tscn" id="wall"]
 
 [sub_resource type="BoxShape3D" id="boundary_shape"]
@@ -23,6 +24,9 @@ size = Vector3(34.5, 10, 64.80127)
 
 [sub_resource type="BoxShape3D" id="pit_trigger_shape"]
 size = Vector3(25, 3, 25)
+
+[sub_resource type="BoxShape3D" id="fall_zone_shape"]
+size = Vector3(34.5, 4, 64.80127)
 
 [sub_resource type="BoxMesh" id="BoxMesh_hmnv6"]
 size = Vector3(1, 119.31078, 16.715591)
@@ -4128,6 +4132,15 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PitTrigger" unique_id=1293956559]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 1.5, -17.5)
 shape = SubResource("pit_trigger_shape")
+
+[node name="FallZone" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("fall_zone")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FallZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, -10, -1.3493652)
+shape = SubResource("fall_zone_shape")
 
 [node name="Sconces" type="Node3D" parent="." unique_id=1745092361]
 

@@ -77,22 +77,25 @@ func on_boundary_entered(body:PhysicsBody3D):
 		return
 	if body is PlayerCharacter:
 		hasSpawned = true
-		if boss_fight:
-			boss_fight.start(self)
-			lock()
-			Game.encounter_started.emit()
-			Game.boss_fight_started.emit()
-			return
-		if encounter.is_empty():
+		if encounter.is_empty() and not boss_fight:
 			clear()
 			return
-		for i in encounter.size():
-			var ring := floori(float(i) / spawners.size())
-			var angle := TAU * float(i) / float(maxi(encounter.size() - spawners.size(), 1))
-			var offset := Vector3(cos(angle), 0, sin(angle)) * 1.5 * ring
-			track(spawners[i % spawners.size()].spawn(encounter[i], offset, i == 0))
 		lock()
+		if entry_door == null:
+			start_encounter()
+
+func start_encounter() -> void:
+	if boss_fight:
+		boss_fight.start(self)
 		Game.encounter_started.emit()
+		Game.boss_fight_started.emit()
+		return
+	for i in encounter.size():
+		var ring := floori(float(i) / spawners.size())
+		var angle := TAU * float(i) / float(maxi(encounter.size() - spawners.size(), 1))
+		var offset := Vector3(cos(angle), 0, sin(angle)) * 1.5 * ring
+		track(spawners[i % spawners.size()].spawn(encounter[i], offset, i == 0))
+	Game.encounter_started.emit()
 
 # i don't like all the boss-room checks in the room script but there's only one boss fight so its ok
 func on_boss_room_entered(body: PhysicsBody3D) -> void:
@@ -128,11 +131,24 @@ func cleanup_enemies() -> void:
 	enemies.clear()
 
 func lock() -> void:
-	if entry_door:
-		entry_door.closed.connect(entry_closed.emit, CONNECT_ONE_SHOT)
-		entry_door.close()
+	close_entry()
 	for door in exit_doors:
 		door.close()
+
+func close_entry() -> void:
+	if entry_door == null:
+		return
+	entry_door.close_condition = is_player_inside
+	entry_door.closed.connect(on_entry_closed, CONNECT_ONE_SHOT)
+	entry_door.close()
+
+func is_player_inside() -> bool:
+	var player := get_tree().get_first_node_in_group("Player") as PhysicsBody3D
+	return player == null or boundary.overlaps_body(player)
+
+func on_entry_closed() -> void:
+	entry_closed.emit()
+	start_encounter()
 
 func on_enemy_died() -> void:
 	alive_enemies -= 1

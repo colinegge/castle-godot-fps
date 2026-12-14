@@ -134,11 +134,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
 [node name="Pistol" parent="Head/Camera/WeaponContainer" unique_id=1836582365 instance=ExtResource("3_qryiv")]
 transform = Transform3D(1.0000004, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0.095, 0.23, 0.075)
 
+[node name="Shotgun" parent="Head/Camera/WeaponContainer" unique_id=1890371799 instance=ExtResource("6_6jk8n")]
+transform = Transform3D(1.0000004, 0, 0, 0, 0.9999998, 0, 0, 0, 1.0000001, 0.095, 0.14999998, 0.185)
+
 [node name="MachineGun" parent="Head/Camera/WeaponContainer" unique_id=411820765 instance=ExtResource("5_flrvb")]
 transform = Transform3D(1.0000004, 0, 0, 0, 0.9999998, 0, 0, 0, 1.0000001, 0.095, 0.19, 0.245)
-
-[node name="Shotgun" parent="Head/Camera/WeaponContainer" unique_id=1890371799 instance=ExtResource("6_6jk8n")]
-transform = Transform3D(1.0000004, 0, 0, 0, 0.9999998, 0, 0, 0, 1.0000001, 0.095, 0.15, 0.185)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Head/Camera" unique_id=1025799780]
 
@@ -168,7 +168,6 @@ script = ExtResource("2_ql7ik")
 [node name="WeaponManager" type="Node3D" parent="." unique_id=633725036 node_paths=PackedStringArray("weapon_container")]
 script = ExtResource("2_q6m58")
 weapon_container = NodePath("../Head/Camera/WeaponContainer")
-unlock_all = true
 
 [node name="Hitbox" type="Area3D" parent="." unique_id=539773989]
 collision_layer = 256
