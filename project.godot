@@ -20,7 +20,7 @@ config/features=PackedStringArray("4.7")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/stretch_mode=0
 boot_splash/use_filter=false
-boot_splash/image="uid://c5wsr2f30t2rn"
+boot_splash/image="uid://bmb0wdca28yp6"
 config/icon="res://icons/icon_slime.svg"
 
 [autoload]

@@ -18,7 +18,7 @@ script = ExtResource("2_w7iqf")
 
 [node name="InsideChaseRange" type="Node" parent="Idle" unique_id=1863608462 node_paths=PackedStringArray("to_state")]
 script = ExtResource("3_ogoet")
-range = 12.0
+range = 18.0
 to_state = NodePath("../../Chase")
 
 [node name="Chase" type="Node" parent="." unique_id=245191302]
