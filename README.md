@@ -18,6 +18,8 @@ Modular Weapons:
 
 Enemies:
 
+![Skeleton, mage and slime](docs/images/enemies.png)
+
 - Modelled and animated in Blender
 - Node-based finite state machine drives enemy behavior
 
@@ -47,17 +49,7 @@ Art source files included
 | Switch weapon | 1–4, mouse wheel |
 | Pause | Esc |
 
-### Project Organization
-
-| `autoloads/` | `Game`, `Audio`, `Menus`, `Settings` |
-|---|---|
-| `components/` | used in various entities |
-| `player/`, `enemies/`, `weapons/`, `dungeon/` | organized by feature |
-| `effects/`, `ui/` | particles and fx scripts, menus and HUD |
-| `levels/` | main scene, environment, `RoomSequence` resources; `sandboxes/`  test scenes |
-| `models/`, `textures/`, `materials/`, `shaders/`, `sound/` | shared art assets |
-| `icons/` | icons for custom node visuals |
-| `art_source/` | Art source files from Blender and Material Maker |
+### 
 
 ## Credits
 
@@ -73,3 +65,6 @@ Textures created with Material Maker  (https://www.materialmaker.org/)
 - **Code** (`.gd`, `.gdshader`, scenes and resources): [MIT](LICENSE)
 - **Assets** (models, animations, textures, sound, music, `art_source/`): [CC BY 4.0](LICENSE-ASSETS.md)
 - **Skeleton animations** by Quaternius: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+![Screenshot](docs/images/castle_screenshot_8.webp)
+![Screenshot](docs/images/castle_screenshot_7.webp)![Screenshot](docs/images/castle_screenshot_9.webp)
